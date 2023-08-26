@@ -1,7 +1,14 @@
 import React from "react";
 import Container from "./container";
 
-const SectionTitle = (props) => {
+type SectionTitleT = {
+  align?: string,
+  pretitle?: string,
+  title: string,
+  children: React.ReactNode
+}
+
+const SectionTitle = (props: SectionTitleT) => {
   return (
     <Container
       className={`flex w-full flex-col mt-4 ${props.align === "left" ? "" : "items-center justify-center text-center"

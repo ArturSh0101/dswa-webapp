@@ -1,8 +1,18 @@
+
 import Image from "next/image";
 import React from "react";
 import Container from "./container";
+import Benefit from "./benefit";
+import { BenefitT } from "./data";
 
-const Benefits = (props) => {
+
+type BenefitsT = {
+  imgPos?: string,
+  id: string,
+  data: BenefitT
+}
+
+const Benefits = (props: BenefitsT) => {
   const { data } = props;
   return (
     <>
@@ -14,7 +24,7 @@ const Benefits = (props) => {
             <Image
               src={data.image}
               width="521"
-              height="auto"
+              height="548"
               alt="Benefits"
               className={"object-cover"}
               placeholder="blur"
@@ -38,7 +48,7 @@ const Benefits = (props) => {
             </div>
 
             <div className="w-full mt-5">
-              {data.bullets.map((item, index) => (
+              {data.bullets.map((item, index: number) => (
                 <Benefit key={index} title={item.title} icon={item.icon}>
                   {item.desc}
                 </Benefit>
@@ -50,27 +60,5 @@ const Benefits = (props) => {
     </>
   );
 };
-
-function Benefit(props) {
-  return (
-    <>
-      <div className="flex items-start mt-8 space-x-3">
-        <div className="flex items-center justify-center flex-shrink-0 mt-1 bg-indigo-500 rounded-md w-11 h-11 ">
-          {React.cloneElement(props.icon, {
-            className: "w-7 h-7 text-indigo-50",
-          })}
-        </div>
-        <div>
-          <h4 className="text-xl font-medium text-gray-800 dark:text-gray-200">
-            {props.title}
-          </h4>
-          <p className="mt-1 text-gray-500 dark:text-gray-400">
-            {props.children}
-          </p>
-        </div>
-      </div>
-    </>
-  );
-}
 
 export default Benefits;
