@@ -1,9 +1,8 @@
-import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
-export async function POST(req: any) {
+export async function POST(req: Request) {
 
-    const { name, email, message } = await req.json()
+    const { name, email, message } = await req.json();
 
     try {
         const transporter = nodemailer.createTransport({
@@ -17,26 +16,36 @@ export async function POST(req: any) {
         const mailOptions = {
             from: process.env.NODE_MAILER_EMAIL,
             to: process.env.NODE_MAILER_TO,
-            subject: 'new Message',
-            text: `${name}\n${email}\n\n${message}`,
+            subject: 'New Message',
+            html: `
+                    <div>
+                         <p>
+                            Name: <b>${name}</b><br/>
+                            Email: <b>${email}</b><br/>
+                            Message: <b>${message}</b>
+                         </p>
+                    </div>
+            `,
         };
 
         await transporter.sendMail(mailOptions);
-        return new NextResponse(JSON.stringify({ message: '', success: true }), {
+
+        return new Response(
+            JSON.stringify({ message: 'Email sent successfully', success: true}), 
+            {
             status: 200,
-            headers: { "Content-Type": "application/json" },
-        });
+            }
+          )
 
+    } catch (err) {
 
-    } catch (error: any) {
-        const err = {
+        console.log(err);
 
-            success: false,
-            message: error.message,
-        }
-        return new NextResponse(JSON.stringify(err), {
+        return new Response(
+            JSON.stringify({ message: 'Failed to send email', success: false }), 
+            {
             status: 500,
-            headers: { "Content-Type": "application/json" },
-        });;
+            }
+          )
     }
 }

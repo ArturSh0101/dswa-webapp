@@ -5,7 +5,7 @@ import { useForm, useWatch, SubmitHandler, FieldValues } from "react-hook-form";
 import { Disclosure, Transition } from "@headlessui/react";
 import axios from "axios";
 
-type FormDataT = {
+interface IFormData {
   apikey?: string;
   subject?: string;
   from_name?: string;
@@ -15,6 +15,13 @@ type FormDataT = {
   message: string;
 };
 
+interface MailResponse {
+  data: {
+    success: boolean;
+    message: string;
+  }
+}
+
 const PopupWidget = () => {
   const {
     register,
@@ -22,15 +29,15 @@ const PopupWidget = () => {
     reset,
     control,
     formState: { errors, isSubmitSuccessful, isSubmitting },
-  } = useForm<FormDataT>({
+  } = useForm<IFormData>({
     mode: "onTouched",
   });
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [Message, setMessage] = useState("");
+  const [isSuccess, setIsSuccess] = useState<boolean>(false);
+  const [Message, setMessage] = useState<string>("");
 
   const userName = useWatch<any>({ control, name: "name", defaultValue: "Someone" });
 
-  const onSubmit: SubmitHandler<FormDataT> = async (data, e: any) => {
+  const onSubmit: SubmitHandler<IFormData> = async (data, e: any) => {
     console.log(data);
     await axios.post("http://localhost:3000/api/mail", {
       name: data.name,
@@ -41,7 +48,7 @@ const PopupWidget = () => {
         'Content-Type': 'application/json'
       }
     })
-      .then(async (response) => {
+      .then(async (response: MailResponse) => {
 
         let json = await response.data
         if (json.success) {
@@ -54,7 +61,7 @@ const PopupWidget = () => {
           setMessage(json.message);
         }
       })
-      .catch((error) => {
+      .catch((error: Error) => {
         setIsSuccess(false);
         setMessage("Client Error. Please check the console.log for more info");
         console.log(error);

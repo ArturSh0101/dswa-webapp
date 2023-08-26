@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Container from "./container";
+import Container from "./Container";
 import heroImg from "../../public/img/hero.png";
 
 const Hero = () => {
@@ -37,8 +37,7 @@ const Hero = () => {
           </div>
         </div>
       </Container>
-
-    </>
+      </>
   );
 }
 

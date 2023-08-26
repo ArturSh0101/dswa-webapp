@@ -1,14 +1,14 @@
 'use client'
 import { Disclosure } from "@headlessui/react";
 
-type NavigationT = {
+interface INaviGation {
   id: number,
   title: string,
   link: string
 }
 
 const Navbar = () => {
-  const navigation: Array<NavigationT> = [
+  const navigation: Array<INaviGation> = [
     {
       id: 1, title: "About us", link: 'about'
     },
