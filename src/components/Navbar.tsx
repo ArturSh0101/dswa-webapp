@@ -1,10 +1,14 @@
 'use client'
-import Link from "next/link";
-import Image from "next/image"
 import { Disclosure } from "@headlessui/react";
 
+interface INaviGation {
+  id: number,
+  title: string,
+  link: string
+}
+
 const Navbar = () => {
-  const navigation = [
+  const navigation: Array<INaviGation> = [
     {
       id: 1, title: "About us", link: 'about'
     },
@@ -16,7 +20,7 @@ const Navbar = () => {
     },
   ];
 
-  const onNavigate = (link) => {
+  const onNavigate = (link: string) => {
     const elem = document.getElementById(link)
     if (elem) {
       window.scrollTo({

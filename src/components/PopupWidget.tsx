@@ -1,8 +1,26 @@
 'use client'
 
 import React, { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, SubmitHandler, FieldValues } from "react-hook-form";
 import { Disclosure, Transition } from "@headlessui/react";
+import axios from "axios";
+
+interface IFormData {
+  apikey?: string;
+  subject?: string;
+  from_name?: string;
+  botcheck?: string;
+  name: string;
+  email: string;
+  message: string;
+};
+
+interface MailResponse {
+  data: {
+    success: boolean;
+    message: string;
+  }
+}
 
 const PopupWidget = () => {
   const {
@@ -11,26 +29,28 @@ const PopupWidget = () => {
     reset,
     control,
     formState: { errors, isSubmitSuccessful, isSubmitting },
-  } = useForm({
+  } = useForm<IFormData>({
     mode: "onTouched",
   });
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [Message, setMessage] = useState("");
+  const [isSuccess, setIsSuccess] = useState<boolean>(false);
+  const [Message, setMessage] = useState<string>("");
 
-  const userName = useWatch({ control, name: "name", defaultValue: "Someone" });
+  const userName = useWatch<any>({ control, name: "name", defaultValue: "Someone" });
 
-  const onSubmit = async (data, e) => {
+  const onSubmit: SubmitHandler<IFormData> = async (data, e: any) => {
     console.log(data);
-    await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
+    await axios.post("http://localhost:3000/api/mail", {
+      name: data.name,
+      email: data.email,
+      message: data.message
+    }, {
       headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(data, null, 2),
+        'Content-Type': 'application/json'
+      }
     })
-      .then(async (response) => {
-        let json = await response.json();
+      .then(async (response: MailResponse) => {
+
+        let json = await response.data
         if (json.success) {
           setIsSuccess(true);
           setMessage(json.message);
@@ -41,7 +61,7 @@ const PopupWidget = () => {
           setMessage(json.message);
         }
       })
-      .catch((error) => {
+      .catch((error: Error) => {
         setIsSuccess(false);
         setMessage("Client Error. Please check the console.log for more info");
         console.log(error);
@@ -201,7 +221,7 @@ const PopupWidget = () => {
                         </label>
 
                         <textarea
-                          rows="4"
+                          rows={4}
                           id="message"
                           {...register("message", {
                             required: "Enter your Message",

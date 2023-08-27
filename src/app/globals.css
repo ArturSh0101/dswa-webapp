@@ -4,51 +4,51 @@
 
 html,
 body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  background-color: #EDEAEA;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+
 }
 
 #__next {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 main {
-  flex: 1 1 auto;
+    flex: 1 1 auto;
 }
 
 @keyframes fixMenu {
-  0% {
-    position: fixed;
-    margin-top: -200px;
-  }
+    0% {
+        position: fixed;
+        margin-top: -200px;
+    }
 
-  25% {
+    25% {
 
-    margin-top: -150px;
-  }
+        margin-top: -150px;
+    }
 
-  50% {
-    margin-top: -100px;
-  }
+    50% {
+        margin-top: -100px;
+    }
 
-  75% {
-    margin-top: -50px;
-  }
+    75% {
+        margin-top: -50px;
+    }
 
-  100% {
-    margin-top: 0px;
-  }
+    100% {
+        margin-top: 0px;
+    }
 }
 
 .scrolled {
-  position: fixed;
-  width: 100%;
-  -webkit-animation: fixMenu .25s linear;
-  animation: fixMenu .25s linear;
+    position: fixed;
+    width: 100%;
+    -webkit-animation: fixMenu .25s linear;
+    animation: fixMenu .25s linear;
 }
 
 /* .scroll-main {
