@@ -7,12 +7,12 @@ import {
     SunIcon,
 } from "@heroicons/react/24/solid";
 
-import benefitOneImg from "../../public/img/benefit-one.png";
-import benefitTwoImg from "../../public/img/benefit-two.png";
+import benefitOneImg from "../../public/img/product.png";
+import benefitTwoImg from "../../public/img/advantages.png";
 
 type IBullet = {
     title: string,
-    desc: string,
+    desc?: string,
     icon: any,
 }
 
@@ -26,7 +26,7 @@ export interface IBenefit {
 
 const benefitOne: IBenefit = {
     title: "Product",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+    desc: "Diginnovain offers AI-based solutions designed to unlock the power of data insight without the complexities of traditional methods. Our tool overcomes the barriers of technical know-how, ensuring that you easily harness the data-driven decisions based on Holistic Data Fusion potential (which gives strategic advantage).",
     image: benefitOneImg,
     bullets: [
         {
@@ -48,24 +48,45 @@ const benefitOne: IBenefit = {
 };
 
 const benefitTwo: IBenefit = {
-    title: "Services",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+    title: "Advantages",
+    desc: "A data extracting product offers benefits like streamlined insights from diverse data sources and efficient, informed decision-making, bolstering business agility and performance. It simplifies data fusion, enhances strategic planning, and provides a user-friendly interface while accommodating various data ",
     image: benefitTwoImg,
     bullets: [
         {
-            title: "Mobile Responsive Template",
-            desc: "Nextly is designed as a mobile first responsive template.",
-            icon: DevicePhoneMobileIcon,
+            title: "Simplified Data Insight",
+            icon: FaceSmileIcon,
         },
         {
-            title: "Powered by Next.js & TailwindCSS",
-            desc: "This template is powered by latest technologies and tools.",
-            icon: AdjustmentsHorizontalIcon,
+            title: "Holistic Data Fusion",
+            icon: ChartBarSquareIcon,
         },
         {
-            title: "Dark & Light Mode",
-            desc: "Nextly comes with a zero-config light & dark mode. ",
-            icon: SunIcon,
+            title: " Time and Resource Savings",
+            icon: CursorArrowRaysIcon,
+        },
+        {
+            title: "Enhanced Strategic Planning",
+            icon: CursorArrowRaysIcon,
+        },
+        {
+            title: "User-friendly interface",
+            icon: CursorArrowRaysIcon,
+        },
+        {
+            title: "Not Complexity",
+            icon: CursorArrowRaysIcon,
+        },
+        {
+            title: "Real-time Agility",
+            icon: CursorArrowRaysIcon,
+        },
+        {
+            title: "Data-driven decision",
+            icon: CursorArrowRaysIcon,
+        },
+        {
+            title: "Various data format integration",
+            icon: CursorArrowRaysIcon,
         },
     ],
 };

@@ -21,7 +21,7 @@ const SectionTitle: React.FC<SectionTitle> = ({align, pretitle, title, children}
 
             {title && (
                 <h2 id="about"
-                    className="max-w-2xl mt-3 text-3xl font-bold leading-snug tracking-tight text-gray-800 lg:leading-tight lg:text-4xl dark:text-white">
+                    className="max-w-2xl mt-3 text-3xl font-bold leading-snug tracking-tight text-gray-800 lg:leading-tight lg:text-5xl dark:text-white">
                     {title}
                 </h2>
             )}
