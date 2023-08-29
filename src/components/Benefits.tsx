@@ -21,8 +21,8 @@ const Benefits: React.FC<BenefitsProps> = ({imgPos, id, data}) => {
                     <div>
                         <Image
                             src={data.image}
-                            width="521"
-                            height="548"
+                            width="1200"
+                            height="1000"
                             alt="Benefits"
                             className={"object-cover"}
                             placeholder="blur"

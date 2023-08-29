@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from "react";
-import { useForm, useWatch, SubmitHandler, FieldValues } from "react-hook-form";
+import {useForm, useWatch, SubmitHandler, FieldValues, DeepPartialSkipArrayKey, Control} from "react-hook-form";
 import { Disclosure, Transition } from "@headlessui/react";
 import axios from "axios";
 
@@ -22,6 +22,14 @@ interface MailResponse {
   }
 }
 
+interface WatchOptions {
+  defaultValue?: DeepPartialSkipArrayKey<any>
+  ;
+  control?: Control;
+  disabled?: boolean;
+  exact?: boolean;
+}
+
 const PopupWidget = () => {
   const {
     register,
@@ -35,11 +43,11 @@ const PopupWidget = () => {
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [Message, setMessage] = useState<string>("");
 
-  const userName = useWatch<any>({ control, name: "name", defaultValue: "Someone" });
+  const userName = useWatch<WatchOptions>({ control, name: "name", defaultValue: "Someone" });
 
   const onSubmit: SubmitHandler<IFormData> = async (data, e: any) => {
     console.log(data);
-    await axios.post("http://localhost:3000/api/mail", {
+    await axios.post("https://diginnovain.com/api/mail", {
       name: data.name,
       email: data.email,
       message: data.message
