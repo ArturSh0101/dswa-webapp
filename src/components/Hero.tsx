@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Container from "./Container";
-import robo from "../../public/img/robo.jpg";
+import robo from "../../public/img/robo.png";
 
 const Hero = () => {
   return (

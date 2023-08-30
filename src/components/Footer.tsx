@@ -14,13 +14,11 @@ const Footer = () => {
                     className="grid max-w-screen-xl grid-cols-1 gap-10 pt-10 mx-auto mt-5 border-t border-gray-100 dark:border-trueGray-700 lg:grid-cols-5">
                     <div className="lg:col-span-2">
                         <div className="space-x-2 text-2xl font-medium text-indigo-500">
-                            {" "}
-                            Diginovain
+                            {"Diginnovain"}
                         </div>
 
                         <div className="max-w-md mt-4 text-gray-500 dark:text-gray-400">
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-                            been the industry's standard dummy text ever since the 1500s,
+                            Such a product can combine data from different sources, helping you create a more comprehensive and accurate view of your business operations, customers, or any other relevant aspect.
                         </div>
 
                     </div>
@@ -62,7 +60,6 @@ const Footer = () => {
                         </div>
                     </div>
                 </div>
-
                 <div className="mt-10 text-sm text-center text-gray-600 dark:text-gray-400">
                     By Diginovain - © {new Date().getFullYear()} All rights reserved.
                 </div>

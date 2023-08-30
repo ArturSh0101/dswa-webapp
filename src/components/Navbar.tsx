@@ -39,7 +39,7 @@ const Navbar = () => {
             <>
               <div className="flex flex-wrap items-center justify-between w-full lg:w-auto">
                 <span className=" space-x-2 text-2xl font-medium text-indigo-500 ">
-                  Diginovain
+                  Diginnovain
                 </span>
                 <Disclosure.Button
                   aria-label="Toggle Menu"

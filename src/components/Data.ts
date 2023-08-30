@@ -2,9 +2,6 @@ import {
     FaceSmileIcon,
     ChartBarSquareIcon,
     CursorArrowRaysIcon,
-    DevicePhoneMobileIcon,
-    AdjustmentsHorizontalIcon,
-    SunIcon,
 } from "@heroicons/react/24/solid";
 
 import benefitOneImg from "../../public/img/product.png";
@@ -26,22 +23,23 @@ export interface IBenefit {
 
 const benefitOne: IBenefit = {
     title: "Product",
-    desc: "Diginnovain offers AI-based solutions designed to unlock the power of data insight without the complexities of traditional methods. Our tool overcomes the barriers of technical know-how, ensuring that you easily harness the data-driven decisions based on Holistic Data Fusion potential (which gives strategic advantage).",
+    desc: "Diginnovain offers AI-based solutions designed to unlock the power of data insight without the complexities of traditional methods. Our tool breaks down the barriers of technical know-how, ensuring you easily leverage data-driven decisions based on the comprehensive potential of data to deliver a strategic advantage. With our product, you can:",
     image: benefitOneImg,
     bullets: [
         {
-            title: "Understand your customers",
-            desc: "Then explain the first point breifly in one or two lines.",
-            icon: FaceSmileIcon,
+            title: "Extract tabular, non-tabular data",
+            icon: CursorArrowRaysIcon,
         },
         {
-            title: "Improve acquisition",
-            desc: "Here you can add the next benefit point.",
-            icon: ChartBarSquareIcon,
+            title: "Get data from different sources such as pdf, excel, csv, docx, images",
+            icon: CursorArrowRaysIcon,
         },
         {
-            title: "Drive customer retention",
-            desc: "This will be your last bullet point in this section.",
+            title: "Data Cleaning, Standardization, Classification, Sorting",
+            icon: CursorArrowRaysIcon,
+        },
+        {
+            title: "Marge data for making historical data",
             icon: CursorArrowRaysIcon,
         },
     ],
