@@ -4,10 +4,10 @@ import {Inter} from 'next/font/google'
 
 const inter = Inter({subsets: ['latin']})
 
-export const metadata: Metadata = {
-    title: 'Diginnovain',
-    description: 'Diginnovain',
-}
+// export const metadata: Metadata = {
+//     title: 'Diginnovain',
+//     description: 'Diginnovain',
+// }
 
 export default function RootLayout({
                                        children,
@@ -17,8 +17,8 @@ export default function RootLayout({
     return (
         <html lang="en">
         <head>
-            <title>{metadata.title}</title>
-            <meta name="description" content={metadata.description as string}/>
+            <title>Diginnovain</title>
+            <meta name="description" content='Diginnovain'/>
         </head>
         <body className={inter.className}>
         {children}
