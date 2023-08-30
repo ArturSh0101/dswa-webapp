@@ -5,30 +5,30 @@ import {useForm, useWatch, SubmitHandler, FieldValues, DeepPartialSkipArrayKey, 
 import { Disclosure, Transition } from "@headlessui/react";
 import axios from "axios";
 
-interface IFormData {
-  apikey?: string;
-  subject?: string;
-  from_name?: string;
-  botcheck?: string;
-  name: string;
-  email: string;
-  message: string;
-};
+// interface IFormData {
+//   apikey?: string;
+//   subject?: string;
+//   from_name?: string;
+//   botcheck?: string;
+//   name: string;
+//   email: string;
+//   message: string;
+// };
 
-interface MailResponse {
-  data: {
-    success: boolean;
-    message: string;
-  }
-}
+// interface MailResponse {
+//   data: {
+//     success: boolean;
+//     message: string;
+//   }
+// }
 
-interface WatchOptions {
-  defaultValue?: DeepPartialSkipArrayKey<any>
-  ;
-  control?: Control;
-  disabled?: boolean;
-  exact?: boolean;
-}
+// interface WatchOptions {
+//   defaultValue?: DeepPartialSkipArrayKey<any>
+//   ;
+//   control?: Control;
+//   disabled?: boolean;
+//   exact?: boolean;
+// }
 
 const PopupWidget = () => {
   const {
@@ -37,15 +37,15 @@ const PopupWidget = () => {
     reset,
     control,
     formState: { errors, isSubmitSuccessful, isSubmitting },
-  } = useForm<IFormData>({
+  } = useForm({
     mode: "onTouched",
   });
-  const [isSuccess, setIsSuccess] = useState<boolean>(false);
-  const [Message, setMessage] = useState<string>("");
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [Message, setMessage] = useState("");
 
-  const userName = useWatch<WatchOptions>({ control, name: "name", defaultValue: "Someone" });
+  const userName = useWatch({ control, name: "name", defaultValue: "Someone" });
 
-  const onSubmit: SubmitHandler<IFormData> = async (data, e: any) => {
+  const onSubmit = async (data, e) => {
     console.log(data);
     await axios.post("https://diginnovain.com/api/mail", {
       name: data.name,
@@ -56,7 +56,7 @@ const PopupWidget = () => {
         'Content-Type': 'application/json'
       }
     })
-      .then(async (response: MailResponse) => {
+      .then(async (response) => {
 
         let json = await response.data
         if (json.success) {
@@ -69,7 +69,7 @@ const PopupWidget = () => {
           setMessage(json.message);
         }
       })
-      .catch((error: Error) => {
+      .catch((error) => {
         setIsSuccess(false);
         setMessage("Client Error. Please check the console.log for more info");
         console.log(error);
