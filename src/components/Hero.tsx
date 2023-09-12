@@ -5,6 +5,7 @@ import robo from "../../public/img/robo.png";
 import Calendar from 'react-calendar';
 import { useState } from "react";
 import RequestForm from "./requestForm"
+
 interface Data {
   date: Date | string;
   time: string;
@@ -17,7 +18,7 @@ const Hero: React.FC = () => {
   const [data, setData] = useState<Data>({ date: '', time: '', });
   maxDate.setMonth(maxDate.getMonth() + 3);
   const [view, setView] = useState<number>(0);
-
+  console.log(data, 'qehqwe')
   const handleDateClick = (date: any) => {
     const x = { ...data, date };
     setData(x);
@@ -25,7 +26,7 @@ const Hero: React.FC = () => {
   };
 
   const timeOptions: string[] = [
-    '1:00 AM', '1:30 AM', '2:00 AM', '2:30 AM', '3:00 AM', '3:30 AM', '4:00 AM', '4:30 AM', '5:00 AM', '5:30 AM'
+    '1:00', '1:30', '2:00', '2:30', '3:00', '3:30', '4:00', '4:30', '5:00', '5:30'
   ];
 
   const handleTimeClick = (time: string) => {
@@ -65,7 +66,7 @@ const Hero: React.FC = () => {
               key={index}
               onClick={() => handleTimeClick(timeOption)}
             >
-              {timeOption}
+              {timeOption} AM
             </div>
           ))}
         </div>

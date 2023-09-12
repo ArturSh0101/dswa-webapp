@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { useForm, useWatch, SubmitHandler, FieldValues, DeepPartialSkipArrayKey, Control } from "react-hook-form";
 import { Disclosure, Transition } from "@headlessui/react";
 import axios from "axios";
-
+import { getData } from "../../googleDrive";
+// import { google } from "googleapis"
 // interface IFormData {
 //   apikey?: string;
 //   subject?: string;
@@ -45,37 +46,41 @@ const RequestForm = ({ data, setView }) => {
   const [open, setOpen] = useState(true)
   const userName = useWatch({ control, name: "name", defaultValue: "Someone" });
 
+
+
   const onSubmit = async (dataform, e) => {
+    getData(data, dataform)
 
-    await axios.post("https://diginnovain.com/api/demo", {
-      date: data.date,
-      time: data.time,
-      name: dataform.name,
-      email: dataform.email,
-      message: dataform.message
-    }, {
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    })
-      .then(async (response) => {
 
-        let json = await response.data
-        if (json.success) {
-          setIsSuccess(true);
-          setMessage(json.message);
-          e.target.reset();
-          reset();
-        } else {
-          setIsSuccess(false);
-          setMessage(json.message);
-        }
-      })
-      .catch((error) => {
-        setIsSuccess(false);
-        setMessage("Client Error. Please check the console.log for more info");
-        console.log(error);
-      });
+    // await axios.post("https://diginnovain.com/api/demo", {
+    //   date: data.date,
+    //   time: data.time,
+    //   name: dataform.name,
+    //   email: dataform.email,
+    //   message: dataform.message
+    // }, {
+    //   headers: {
+    //     'Content-Type': 'application/json'
+    //   }
+    // })
+    //   .then(async (response) => {
+
+    //     let json = await response.data
+    //     if (json.success) {
+    //       setIsSuccess(true);
+    //       setMessage(json.message);
+    //       e.target.reset();
+    //       reset();
+    //     } else {
+    //       setIsSuccess(false);
+    //       setMessage(json.message);
+    //     }
+    //   })
+    //   .catch((error) => {
+    //     setIsSuccess(false);
+    //     setMessage("Client Error. Please check the console.log for more info");
+    //     console.log(error);
+    //   });
   };
 
   return (
