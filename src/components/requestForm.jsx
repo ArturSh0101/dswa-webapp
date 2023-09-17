@@ -49,8 +49,15 @@ const RequestForm = ({ data, setView }) => {
 
 
   const onSubmit = async (dataform, e) => {
-    getData(data, dataform)
-
+    // getData(data, dataform)
+    const options = {
+      method: 'POST', // HTTP request method
+      headers: {
+        'Content-Type': 'application/json' // Specify the content type as JSON
+      },
+      body: JSON.stringify({ data, dataform }) // Convert the data to a JSON string
+    };
+    await fetch("http://localhost:3000/api/calendar", options)
 
     // await axios.post("https://diginnovain.com/api/demo", {
     //   date: data.date,
