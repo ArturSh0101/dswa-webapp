@@ -5,7 +5,6 @@ import { useForm, useWatch, SubmitHandler, FieldValues, DeepPartialSkipArrayKey,
 import { Disclosure, Transition } from "@headlessui/react";
 import axios from "axios";
 
-// import { google } from "googleapis"
 // interface IFormData {
 //   apikey?: string;
 //   subject?: string;
@@ -49,45 +48,33 @@ const RequestForm = ({ data, setView }) => {
 
 
   const onSubmit = async (dataform, e) => {
-    // getData(data, dataform)
-    const options = {
-      method: 'POST', // HTTP request method
+
+
+    await axios.post("http://localhost:3000/api/calendar", {
+      data, dataform
+    }, {
       headers: {
-        'Content-Type': 'application/json' // Specify the content type as JSON
-      },
-      body: JSON.stringify({ data, dataform }) // Convert the data to a JSON string
-    };
-    await fetch("http://localhost:3000/api/calendar", options)
+        'Content-Type': 'application/json'
+      }
+    })
+      .then(async (response) => {
 
-    // await axios.post("https://diginnovain.com/api/demo", {
-    //   date: data.date,
-    //   time: data.time,
-    //   name: dataform.name,
-    //   email: dataform.email,
-    //   message: dataform.message
-    // }, {
-    //   headers: {
-    //     'Content-Type': 'application/json'
-    //   }
-    // })
-    //   .then(async (response) => {
-
-    //     let json = await response.data
-    //     if (json.success) {
-    //       setIsSuccess(true);
-    //       setMessage(json.message);
-    //       e.target.reset();
-    //       reset();
-    //     } else {
-    //       setIsSuccess(false);
-    //       setMessage(json.message);
-    //     }
-    //   })
-    //   .catch((error) => {
-    //     setIsSuccess(false);
-    //     setMessage("Client Error. Please check the console.log for more info");
-    //     console.log(error);
-    //   });
+        let json = await response.data
+        if (json.success) {
+          setIsSuccess(true);
+          setMessage(json.message);
+          e.target.reset();
+          reset();
+        } else {
+          setIsSuccess(false);
+          setMessage(json.message);
+        }
+      })
+      .catch((error) => {
+        setIsSuccess(false);
+        setMessage("Client Error. Please check the console.log for more info");
+        console.log(error);
+      });
   };
 
   return (
@@ -144,7 +131,7 @@ const RequestForm = ({ data, setView }) => {
         enterFrom="opacity-0 translate-y-5"
         leave="transition duration-200 transform ease"
         leaveTo="opacity-0 translate-y-5">
-        <div className=" flex flex-col  overflow-hidden left-0 h-full w-full sm:w-[350px] min-h-[250px] sm:h-[450px] border border-gray-300 dark:border-gray-800 bg-white shadow-2xl rounded-md sm:max-h-[calc(100vh-120px)]">
+        <div className=" flex flex-col  overflow-hidden left-0 w-full sm:w-[350px] min-h-[180px] h-[225px] border border-gray-300 dark:border-gray-800 bg-white shadow-2xl rounded-md sm:max-h-[calc(100vh-120px)]">
 
           <div className="flex-grow h-full p-6 overflow-auto bg-gray-50 ">
             {!isSubmitSuccessful && (
@@ -170,31 +157,7 @@ const RequestForm = ({ data, setView }) => {
                   style={{ display: "none" }}
                   {...register("botcheck")}></input>
 
-                <div className="mb-4">
-                  <label
-                    htmlFor="full_name"
-                    className="block mb-2 text-sm text-gray-600 dark:text-gray-400">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    id="full_name"
-                    placeholder="John Doe"
-                    {...register("name", {
-                      required: "Full name is required",
-                      maxLength: 80,
-                    })}
-                    className={`w-full px-3 py-2 text-gray-600 placeholder-gray-300 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring   ${errors.name
-                      ? "border-red-600 focus:border-red-600 ring-red-100"
-                      : "border-gray-300 focus:border-indigo-600 ring-indigo-100"
-                      }`}
-                  />
-                  {errors.name && (
-                    <div className="mt-1 text-sm text-red-400 invalid-feedback">
-                      {errors.name.message}
-                    </div>
-                  )}
-                </div>
+
 
                 <div className="mb-4">
                   <label
@@ -226,38 +189,14 @@ const RequestForm = ({ data, setView }) => {
                   )}
                 </div>
 
-                <div className="mb-4">
-                  <label
-                    htmlFor="message"
-                    className="block mb-2 text-sm text-gray-600 dark:text-gray-400">
-                    Your Message
-                  </label>
 
-                  <textarea
-                    rows={4}
-                    id="message"
-                    {...register("message", {
-                      required: "Enter your Message",
-                    })}
-                    placeholder="Your Message"
-                    className={`w-full px-3 py-2 text-gray-600 placeholder-gray-300 bg-white border border-gray-300 rounded-md h-28 focus:outline-none focus:ring   ${errors.message
-                      ? "border-red-600 focus:border-red-600 ring-red-100"
-                      : "border-gray-300 focus:border-indigo-600 ring-indigo-100"
-                      }`}
-                    required></textarea>
-                  {errors.message && (
-                    <div className="mt-1 text-sm text-red-400 invalid-feedback">
-                      {errors.message.message}
-                    </div>
-                  )}
-                </div>
                 <div className="mb-3 w-full flex justify-between">
                   <div className="px-7 py-3 text-red-600 rounded-md border-red-600 border focus:outline-none cursor-pointer select-none" onClick={() => setView(2)}>
                     Back
                   </div>
                   <button
                     type="submit"
-                    className="px-2 py-3 text-white bg-indigo-500 rounded-md focus:bg-indigo-600 focus:outline-none">
+                    className="px-7 py-3 text-white bg-indigo-500 rounded-md focus:bg-indigo-600 focus:outline-none">
                     {isSubmitting ? (
                       <svg
                         className="w-5 h-5 mx-auto text-white animate-spin"
@@ -277,7 +216,7 @@ const RequestForm = ({ data, setView }) => {
                           d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
                     ) : (
-                      "Send Message"
+                      "Send"
                     )}
                   </button>
                 </div>
@@ -302,7 +241,7 @@ const RequestForm = ({ data, setView }) => {
                     />
                   </svg>
                   <h3 className="py-5 text-xl text-green-500">
-                    Message sent successfully
+                    Request sent successfully
                   </h3>
                   <p className="text-gray-700 md:px-3">{Message}</p>
                   <button

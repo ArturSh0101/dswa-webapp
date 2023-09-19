@@ -5,32 +5,33 @@ import robo from "../../public/img/robo.png";
 import Calendar from 'react-calendar';
 import { useState } from "react";
 import RequestForm from "./requestForm"
+import Hourse from "@/helpers/hourse"
 
-interface Data {
-  date: Date | string;
-  time: string;
 
-}
 
 const Hero: React.FC = () => {
   const minDate = new Date();
+  minDate.setDate(minDate.getDate() + 1);
+  minDate.setHours(0, 0, 0, 0);
   const maxDate = new Date();
-  const [data, setData] = useState<Data>({ date: '', time: '', });
+  const [hourse, setHourse] = useState([])
+  const [data, setData] = useState(new Date());
+
   maxDate.setMonth(maxDate.getMonth() + 3);
   const [view, setView] = useState<number>(0);
-  console.log(data, 'qehqwe')
+
   const handleDateClick = (date: any) => {
-    const x = { ...data, date };
-    setData(x);
+    const newDate = new Date(date)
+    const result = Hourse.find((i: any) => i.index === newDate.getDay())
+    setHourse(result.arr)
+    setData(date);
     setView(2);
   };
 
-  const timeOptions: string[] = [
-    '1:00', '1:30', '2:00', '2:30', '3:00', '3:30', '4:00', '4:30', '5:00', '5:30'
-  ];
-
   const handleTimeClick = (time: string) => {
-    const x = { ...data, time };
+    const item = +time.split(":")[0]
+    const x = new Date(data)
+    x.setHours(item)
     setData(x);
     setView(3);
   };
@@ -38,7 +39,7 @@ const Hero: React.FC = () => {
   const renderTimeOptions = () => {
     return (
 
-      <div className=" flex flex-col  overflow-hidden left-0 h-full w-full sm:w-[350px] min-h-[250px] sm:h-[450px] border border-gray-300 dark:border-gray-800 bg-gray-50 p-6 shadow-2xl rounded-md sm:max-h-[calc(100vh-120px)]">
+      <div className=" flex flex-col  overflow-hidden left-0 w-full sm:w-[350px] min-h-[250px] h-[450px] border border-gray-300 dark:border-gray-800 bg-gray-50 p-6 shadow-2xl rounded-md sm:max-h-[calc(100vh-120px)]">
         <div
           onClick={() => setView(0)}
           className="absolute w-6 h-6 left-[3px] top-0 text-gray-500">
@@ -59,14 +60,14 @@ const Hero: React.FC = () => {
           </svg>{" "}
         </div>
         <h2 className="mb-3">Select a Time:</h2>
-        <div className="overflow-scroll">
-          {timeOptions.map((timeOption: string, index: number) => (
+        <div className="overflow-scroll flex flex-col gap-3">
+          {hourse.map((timeOption: string, index: number) => (
             <div
-              className="w-full text-center border border-gray-300 py-2 select-none cursor-pointer"
+              className="w-full text-center py-2 cursor-pointer text-white bg-indigo-600 hover:bg-indigo-400 duration-200  "
               key={index}
               onClick={() => handleTimeClick(timeOption)}
             >
-              {timeOption} AM
+              {timeOption}
             </div>
           ))}
         </div>

@@ -1,56 +1,62 @@
 import { google } from "googleapis";
+const { OAuth2 } = google.auth
 
 export async function POST(req) {
 
 
     try {
 
-        //
+        const oAuth2CLient = new OAuth2('766640659725-vi8m5h6uopfd5s7aqm1p61370eg7pnn5.apps.googleusercontent.com', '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')
+        oAuth2CLient.setCredentials({ refresh_token: '1//04wTJAzuiU89wCgYIARAAGAQSNwF-L9IrExDrbtWJFqAE7uVTA30mo0ruhgJNfExE8QYwlICxhqCgypPuGkPt5Qy9al_rH2OYFaw' })
+        const calendar = google.calendar({ version: 'v3', auth: oAuth2CLient });
         const { data, dataform } = await req.json();
-
         // authenticates the service account to be used in this context
-        console.log(process.cwd() + "/token.json", '11111111111111111111')
-        const auth = new google.auth.GoogleAuth({
-            keyFile: process.cwd() + "/token.json",
 
-            scopes: ["https://www.googleapis.com/auth/calendar"],
-        })
 
         // allows you to use drive API methods e.g. listing files, creating files.
-        console.log(auth, '2222222222222222222222222222222222222')
-        const calendar = google.calendar({ version: 'v3', auth });
-        console.log(calendar, '3333333333333333333333333333333333333')
+        const startDate = new Date(data)
+        const endDate = new Date(data)
+        endDate.setMinutes(endDate.getMinutes() + 30)
         const event = {
-            summary: 'Sample Event',
-            location: 'Somewhere',
+            summary: 'Meeting',
             description: 'This is a sample event description',
             start: {
-                dateTime: `${data.date}`,
+                dateTime: startDate,
                 timeZone: 'America/Los_Angeles',
             },
             end: {
-                dateTime: `${data.date}`,
+                dateTime: endDate,
                 timeZone: 'America/Los_Angeles',
             },
             attendees: [{ email: dataform.email }],
-            reminders: {
-                useDefault: false,
-                overrides: [{ method: 'email', minutes: 24 * 60 }],
-            },
+            colorId: 1
         };
-        console.log(event, '444444444444444444444444444444444444444')
-        calendar.events.insert({
-            calendarId: 'primary',
-            resource: event,
-        }, (err, res) => {
-            if (err) {
-                console.error('Error adding event:', err);
-                return;
-            }
-            console.log('Event created:', res.data);
-        });
 
-        console.log('55555555555555555555555555555555555555')
+        calendar.freebusy.query({
+            resource: {
+                timeMin: startDate,
+                timeMax: endDate,
+                timeZone: 'America/Los_Angeles',
+                items: [{ id: 'primary' }]
+            }
+        },
+            (err, res) => {
+                if (err) return console.error(err)
+                const eventsArr = res.data.calendars.primary.busy
+                if (eventsArr.length === 0) return calendar.events.insert({
+                    calendarId: 'primary',
+                    resource: event,
+                }, (err, res) => {
+                    if (err) {
+                        console.error('Error adding event:', err);
+                        return;
+                    }
+
+                });
+            }
+        )
+
+
         return new Response(
             JSON.stringify({ message: 'Email sent successfully', success: true }),
             {
