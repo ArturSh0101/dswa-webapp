@@ -38,20 +38,20 @@ const RequestForm = ({ data, setView }) => {
     control,
     formState: { errors, isSubmitSuccessful, isSubmitting },
   } = useForm({
-    mode: "onTouched",
+    mode: "onSubmit",
   });
   const [isSuccess, setIsSuccess] = useState(false);
   const [Message, setMessage] = useState("");
   const [open, setOpen] = useState(true)
   const userName = useWatch({ control, name: "name", defaultValue: "Someone" });
-
+  const [emails, setEmails] = useState([{ id: 1, email: '' },]);
 
 
   const onSubmit = async (dataform, e) => {
 
 
     await axios.post("http://localhost:3000/api/calendar", {
-      data, dataform
+      data, emails
     }, {
       headers: {
         'Content-Type': 'application/json'
@@ -76,6 +76,8 @@ const RequestForm = ({ data, setView }) => {
         console.log(error);
       });
   };
+
+
 
   return (
     <div>
@@ -131,7 +133,7 @@ const RequestForm = ({ data, setView }) => {
         enterFrom="opacity-0 translate-y-5"
         leave="transition duration-200 transform ease"
         leaveTo="opacity-0 translate-y-5">
-        <div className=" flex flex-col  overflow-hidden left-0 w-full sm:w-[350px] min-h-[180px] h-[225px] border border-gray-300 dark:border-gray-800 bg-white shadow-2xl rounded-md sm:max-h-[calc(100vh-120px)]">
+        <div className=" flex flex-col  overflow-hidden left-0 w-full sm:w-[350px] min-h-[180px] border border-gray-300 dark:border-gray-800 bg-white shadow-2xl rounded-md sm:max-h-[calc(100vh-120px)]">
 
           <div className="flex-grow h-full p-6 overflow-auto bg-gray-50 ">
             {!isSubmitSuccessful && (
@@ -158,45 +160,80 @@ const RequestForm = ({ data, setView }) => {
                   {...register("botcheck")}></input>
 
 
+                {emails.map((i, k) => (
+                  <div className="mb-4" key={i.id}>
+                    <label
+                      htmlFor={`email${i.id}`}
+                      className="block mb-2 text-sm text-gray-600 dark:text-gray-400">
+                      Email Address
+                    </label>
+                    <div className="flex gap-2 items-center">
+                      <input
+                        type="email"
+                        id={`email${i.id}`}
+                        {...register(`email${i.id}`, {
+                          required: "Enter your email",
+                          pattern: {
+                            value: /^\S+@\S+$/i,
+                            message: "Please enter a valid email",
+                          },
+                        })}
+                        onChange={(e) => {
+                          emails[k].email = e.target.value,
+                            setEmails([...emails])
+                        }}
+                        placeholder="you@company.com"
+                        className={`w-full px-3 py-2 text-gray-600 placeholder-gray-300 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring   ${errors.email
+                          ? "border-red-600 focus:border-red-600 ring-red-100"
+                          : "border-gray-300 focus:border-indigo-600 ring-indigo-100"
+                          }`}
+                      />
+                      {emails.length > 1 && <div
+                        onClick={() => {
+                          const filtered = emails.filter((item) => item.id !== i.id)
+                          setEmails(filtered)
+                        }}
+                        className=" w-6 h-6 text-gray-500 cursor-pointer">
 
-                <div className="mb-4">
-                  <label
-                    htmlFor="email"
-                    className="block mb-2 text-sm text-gray-600 dark:text-gray-400">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    {...register("email", {
-                      required: "Enter your email",
-                      pattern: {
-                        value: /^\S+@\S+$/i,
-                        message: "Please enter a valid email",
-                      },
-                    })}
-                    placeholder="you@company.com"
-                    className={`w-full px-3 py-2 text-gray-600 placeholder-gray-300 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring   ${errors.email
-                      ? "border-red-600 focus:border-red-600 ring-red-100"
-                      : "border-gray-300 focus:border-indigo-600 ring-indigo-100"
-                      }`}
-                  />
-
-                  {errors.email && (
-                    <div className="mt-1 text-sm text-red-400 invalid-feedback">
-                      {errors.email.message}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="w-6 h-6"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round">
+                          <line x1="18" y1="6" x2="6" y2="18"></line>
+                          <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>{" "}
+                      </div>}
                     </div>
-                  )}
-                </div>
+                    {errors[`email${i.id}`] && (
+                      <div className="mt-1 text-sm text-red-400 invalid-feedback">
+                        {errors[`email${i.id}`].message}
+                      </div>
+                    )}
+                  </div>
 
+                ))}
 
+                {emails.length < 5 && <div className=" text-2xl text-white w-9 mb-4 h-9 flex justify-center items-center bg-indigo-500 rounded-md hover:bg-indigo-600 focus:outline-none cursor-pointer"
+                  onClick={() => {
+                    const email = { id: emails[emails.length - 1]?.id + 1, email: '' }
+                    setEmails([...emails, email])
+                  }}>
+                  +
+                </div>}
                 <div className="mb-3 w-full flex justify-between">
                   <div className="px-7 py-3 text-red-600 rounded-md border-red-600 border focus:outline-none cursor-pointer select-none" onClick={() => setView(2)}>
                     Back
                   </div>
                   <button
                     type="submit"
-                    className="px-7 py-3 text-white bg-indigo-500 rounded-md focus:bg-indigo-600 focus:outline-none">
+                    className="px-7 py-3 text-white bg-indigo-500 rounded-md hover:bg-indigo-600 focus:outline-none">
                     {isSubmitting ? (
                       <svg
                         className="w-5 h-5 mx-auto text-white animate-spin"
