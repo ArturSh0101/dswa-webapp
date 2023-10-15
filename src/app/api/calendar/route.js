@@ -81,7 +81,7 @@ export async function POST(req) {
             ]
         };
 
-        transporter.sendMail(mailOptions);
+        await transporter.sendMail(mailOptions);
 
         return new Response(
             JSON.stringify({message: 'Email sent successfully', success: true}),
