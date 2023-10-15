@@ -1,8 +1,8 @@
 import './globals.css'
-import type {Metadata} from 'next'
-import {Inter} from 'next/font/google'
-
-const inter = Inter({subsets: ['latin']})
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+const fs = require('fs')
+const inter = Inter({ subsets: ['latin'] })
 
 // export const metadata: Metadata = {
 //     title: 'Diginnovain',
@@ -10,19 +10,19 @@ const inter = Inter({subsets: ['latin']})
 // }
 
 export default function RootLayout({
-                                       children,
-                                   }: {
+    children,
+}: {
     children: React.ReactNode
 }) {
     return (
         <html lang="en">
-        <head>
-            <title>Diginnovain</title>
-            <meta name="description" content='Diginnovain'/>
-        </head>
-        <body className={inter.className}>
-        {children}
-        </body>
+            <head>
+                <title>Diginnovain</title>
+                <meta name="description" content='Diginnovain' />
+            </head>
+            <body className={inter.className}>
+                {children}
+            </body>
         </html>
     )
 }
