@@ -53,7 +53,7 @@ const RequestForm = ({ data, setView }) => {
 
     const onSubmit = async (dataform, e) => {
 
-        await axios.post("http://localhost:3000/api/calendar", {
+        await axios.post("https://diginnovain.com/api/calendar", {
             data, emails
         }, {
             headers: {
