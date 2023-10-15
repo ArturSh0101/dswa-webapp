@@ -47,7 +47,7 @@ END:VCALENDAR
     return icalContent;
 }
 
-export async function POST(req: Request) {
+export async function POST(req) {
 
     const {data, emails} = await req.json();
 
