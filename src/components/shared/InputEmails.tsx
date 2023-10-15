@@ -2,7 +2,6 @@ import React from 'react';
 import {AiOutlinePlus} from "react-icons/ai";
 import {CiTrash} from "react-icons/ci";
 import {FieldValues, UseFormRegister} from "react-hook-form";
-import {FieldErrors} from "react-hook-form/dist/types/errors";
 
 interface Email {
     label: string,
@@ -12,8 +11,8 @@ interface Email {
 interface Props {
     emails: Email[];
     setFieldValue: (field: string, value: any) => void;
-    errors: FieldErrors;
-    register: UseFormRegister<FieldValues>
+    errors: any;
+    register: any
 };
 
 export const InputEmails: React.FC<Props> = ({emails, setFieldValue, errors, register}) => {
@@ -69,8 +68,7 @@ export const InputEmails: React.FC<Props> = ({emails, setFieldValue, errors, reg
                         <div className='ml-2'>
                             {index < emails.length - 1 ? (
                                 <div
-                                    className='grid-flow-col flex text-red-700 cursor-pointer focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-1 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900 h-full'  // Added h-full class here
-                                    type='button'
+                                    className='grid-flow-col flex text-red-700 cursor-pointer focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-1 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900 h-full'
                                     onClick={() => {
                                         removeEmail(index);
                                     }}
@@ -80,8 +78,7 @@ export const InputEmails: React.FC<Props> = ({emails, setFieldValue, errors, reg
                             ) : (
                                 <div className='flex'>
                                     <div
-                                        className='text-blue-700 focus:ring-4 focus:outline-none font-medium text-sm px-1 py-2.5 text-center dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800 h-full'  // Added h-full class here
-                                        type='button'
+                                        className='text-blue-700 focus:ring-4 focus:outline-none font-medium text-sm px-1 py-2.5 text-center dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800 h-full'
                                         onClick={() => {
                                             addEmail(index);
                                         }}
@@ -90,8 +87,7 @@ export const InputEmails: React.FC<Props> = ({emails, setFieldValue, errors, reg
                                     </div>
                                     {emails.length > 1 && (
                                         <div
-                                            className='text-red-700 cursor-pointer focus:ring-4 focus:outline-none font-medium text-sm px-1 py-2.5 text-center dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900 ms-2 h-full'  // Added h-full class here
-                                            type='button'
+                                            className='text-red-700 cursor-pointer focus:ring-4 focus:outline-none font-medium text-sm px-1 py-2.5 text-center dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900 ms-2 h-full'
                                             onClick={() => {
                                                 removeEmail(index);
                                             }}
