@@ -1,75 +1,87 @@
+"use client";
+
 import React from "react";
 import Container from "./Container";
 import Twitter from "@/assets/svg/twitter";
 import Instagram from "@/assets/svg/instagram";
 import Facebook from "@/assets/svg/facebook";
 import Linkedin from "@/assets/svg/linkedin";
+import MailSvg from "@/assets/svg/mail";
+import onNavigate from "@/utils/helpers/onNavigate";
 
 const Footer = () => {
+  return (
+    <div className="relative">
+      <Container>
+        <div className="grid max-w-screen-xl grid-cols-1 gap-10 pt-10 mx-auto mt-5 border-t border-gray-100 dark:border-trueGray-700 lg:grid-cols-6">
+          <div className="lg:col-span-2">
+            <div className="space-x-2 text-3xl font-bold text-[#719BFF]">
+              {"Diginnovain"}
+            </div>
 
-    return (
-        <div className="relative">
-            <Container>
-                <div
-                    className="grid max-w-screen-xl grid-cols-1 gap-10 pt-10 mx-auto mt-5 border-t border-gray-100 dark:border-trueGray-700 lg:grid-cols-5">
-                    <div className="lg:col-span-2">
-                        <div className="space-x-2 text-2xl font-medium text-indigo-500">
-                            {"Diginnovain"}
-                        </div>
+            <div className="max-w-md mt-4 text-gray-600 flex items-center gap-2">
+              <div className="w-[25px] h-[25px] flex items-center justify-center bg-[#719BFF] rounded-[7px]">
+                <MailSvg />
+              </div>{" "}
+              <p>info@diginovain.com</p>
+            </div>
+          </div>
+          <div className="lg:col-span-2">
+            <div className=" text-lg font-semibold text-[#719BFF] ">
+              Quick Links
+            </div>
+            <div className="flex justify-between mt-3">
+              <div
+                className=" text-sm cursor-pointer"
+                onClick={() => onNavigate("home")}
+              >
+                Home
+              </div>
+              <div
+                className=" text-sm cursor-pointer"
+                onClick={() => onNavigate("product")}
+              >
+                Product
+              </div>
+            </div>
+            <div className="flex justify-between mt-3">
+              <div
+                className=" text-sm cursor-pointer"
+                onClick={() => onNavigate("about")}
+              >
+                About Us
+              </div>
+              <div
+                className=" text-sm cursor-pointer"
+                onClick={() => onNavigate("advantages")}
+              >
+                Advantages
+              </div>
+            </div>
+          </div>
+          <div></div>
+          <div>
+            <div className=" text-lg font-semibold text-[#719BFF]">
+              Follow us
+            </div>
+            <div className="flex mt-5 space-x-5 text-[#719BFF] ">
+              <a href="#" target="_blank" rel="noopener">
+                <Facebook />
+              </a>
 
-                        <div className="max-w-md mt-4 text-gray-500 dark:text-gray-400">
-                            Such a product can combine data from different sources, helping you create a more comprehensive and accurate view of your business operations, customers, or any other relevant aspect.
-                        </div>
-
-                    </div>
-                    <div>
-                    </div>
-                    <div>
-                    </div>
-                    <div className="">
-                        <div>Follow us</div>
-                        <div className="flex mt-5 space-x-5 text-gray-400 dark:text-gray-500">
-                            <a
-                                href="#"
-                                target="_blank"
-                                rel="noopener">
-                                <span className="sr-only">Twitter</span>
-                                <Twitter/>
-                            </a>
-                            <a
-                                href="#"
-                                target="_blank"
-                                rel="noopener">
-                                <span className="sr-only">Facebook</span>
-                                <Facebook/>
-                            </a>
-                            <a
-                                href="#"
-                                target="_blank"
-                                rel="noopener">
-                                <span className="sr-only">Instagram</span>
-                                <Instagram/>
-                            </a>
-                            <a
-                                href="#"
-                                target="_blank"
-                                rel="noopener">
-                                <span className="sr-only">Linkedin</span>
-                                <Linkedin/>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div className="mt-10 text-sm text-center text-gray-600 dark:text-gray-400">
-                    By Diginovain - © {new Date().getFullYear()} All rights reserved.
-                </div>
-            </Container>
+              <a href="#" target="_blank" rel="noopener">
+                <Linkedin />
+              </a>
+            </div>
+          </div>
         </div>
-    );
-}
-
+        <div className="mt-10 text-sm text-center text-gray-600 ">
+          By <span className="text-[#719BFF]">Diginovain</span> - ©{" "}
+          {new Date().getFullYear()} All rights reserved.
+        </div>
+      </Container>
+    </div>
+  );
+};
 
 export default Footer;
-
-
-

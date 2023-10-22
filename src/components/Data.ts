@@ -1,93 +1,113 @@
-import {
-    FaceSmileIcon,
-    ChartBarSquareIcon,
-    CursorArrowRaysIcon,
-} from "@heroicons/react/24/solid";
+import About from "../../public/img/about.png";
+import Product from "../../public/img/product.png";
+import Advantage from "../../public/img/advantage.png";
 
-import benefitOneImg from "../../public/img/product.png";
-import benefitTwoImg from "../../public/img/advantages.png";
+import {
+  Bullet10Svg,
+  Bullet11Svg,
+  Bullet12Svg,
+  Bullet13Svg,
+  Bullet1Svg,
+  Bullet2Svg,
+  Bullet3Svg,
+  Bullet4Svg,
+  Bullet5Svg,
+  Bullet6Svg,
+  Bullet7Svg,
+  Bullet8Svg,
+  Bullet9Svg,
+} from "@/assets/svg/bullets";
 
 type IBullet = {
-    title: string,
-    desc?: string,
-    icon: any,
-}
+  title: string;
+  desc?: string;
+  icon: any;
+};
 
 export interface IBenefit {
-    title: string,
-    desc: string,
-    image: import("next/image").StaticImageData
-    bullets: Array<IBullet>,
-    imgPos?: string
+  title: string;
+  desc: string;
+  image: import("next/image").StaticImageData;
+  bullets?: Array<IBullet>;
+  imgPos?: string;
 }
 
 const benefitOne: IBenefit = {
-    title: "Product",
-    desc: "Diginnovain offers AI-based solutions designed to unlock the power of data insight without the complexities of traditional methods. Our tool breaks down the barriers of technical know-how, ensuring you easily leverage data-driven decisions based on the comprehensive potential of data to deliver a strategic advantage. With our product, you can:",
-    image: benefitOneImg,
-    bullets: [
-        {
-            title: "Extract tabular, non-tabular data",
-            icon: CursorArrowRaysIcon,
-        },
-        {
-            title: "Get data from different sources such as pdf, excel, csv, docx, images",
-            icon: CursorArrowRaysIcon,
-        },
-        {
-            title: "Data Cleaning, Standardization, Classification, Sorting",
-            icon: CursorArrowRaysIcon,
-        },
-        {
-            title: "Marge data for making historical data",
-            icon: CursorArrowRaysIcon,
-        },
-    ],
+  title: "Product",
+  desc: "Diginnovain offers AI-based solutions designed to unlock the power of data insight without the complexities of traditional methods. Our tool breaks down the barriers of technical know-how, ensuring you easily leverage data-driven decisions based on the comprehensive potential of data to deliver a strategic advantage. With our product, you can:",
+  image: Product,
+  bullets: [
+    {
+      title: "Extract tabular, non-tabular data",
+      icon: Bullet1Svg,
+    },
+    {
+      title:
+        "Get data from different sources such as pdf, excel, csv, docx, images",
+      icon: Bullet2Svg,
+    },
+    {
+      title: "Data Cleaning, Standardization, Classification, Sorting",
+      icon: Bullet3Svg,
+    },
+    {
+      title: "Marge data for making historical data",
+      icon: Bullet4Svg,
+    },
+  ],
 };
 
 const benefitTwo: IBenefit = {
-    title: "Advantages",
-    desc: "A data extracting product offers benefits like streamlined insights from diverse data sources and efficient, informed decision-making, bolstering business agility and performance. It simplifies data fusion, enhances strategic planning, and provides a user-friendly interface while accommodating various data ",
-    image: benefitTwoImg,
-    bullets: [
-        {
-            title: "Simplified Data Insight",
-            icon: FaceSmileIcon,
-        },
-        {
-            title: "Holistic Data Fusion",
-            icon: ChartBarSquareIcon,
-        },
-        {
-            title: " Time and Resource Savings",
-            icon: CursorArrowRaysIcon,
-        },
-        {
-            title: "Enhanced Strategic Planning",
-            icon: CursorArrowRaysIcon,
-        },
-        {
-            title: "User-friendly interface",
-            icon: CursorArrowRaysIcon,
-        },
-        {
-            title: "Not Complexity",
-            icon: CursorArrowRaysIcon,
-        },
-        {
-            title: "Real-time Agility",
-            icon: CursorArrowRaysIcon,
-        },
-        {
-            title: "Data-driven decision",
-            icon: CursorArrowRaysIcon,
-        },
-        {
-            title: "Various data format integration",
-            icon: CursorArrowRaysIcon,
-        },
-    ],
+  title: "Advantages",
+  desc: "A data extracting product offers benefits like streamlined insights from diverse data sources and efficient, informed decision-making, bolstering business agility and performance. It simplifies data fusion, enhances strategic planning, and provides a user-friendly interface while accommodating various data ",
+  image: Advantage,
+  bullets: [
+    {
+      title: "Simplified Data Insight",
+      icon: Bullet5Svg,
+    },
+    {
+      title: "Holistic Data Fusion",
+      icon: Bullet6Svg,
+    },
+    {
+      title: " Time and Resource Savings",
+      icon: Bullet7Svg,
+    },
+    {
+      title: "Enhanced Strategic Planning",
+      icon: Bullet8Svg,
+    },
+    {
+      title: "User-friendly interface",
+      icon: Bullet9Svg,
+    },
+    {
+      title: "Not Complexity",
+      icon: Bullet10Svg,
+    },
+    {
+      title: "Real-time Agility",
+      icon: Bullet11Svg,
+    },
+    {
+      title: "Data-driven decision",
+      icon: Bullet12Svg,
+    },
+    {
+      title: "Various data format integration",
+      icon: Bullet13Svg,
+    },
+  ],
 };
 
+const benefitAbout: IBenefit = {
+  title: "About Us",
+  desc: `Welcome to Diginnovain.com where the art of data mastery through AI
+    drives our commitment to extracting different types of data from
+    different sources, bringing it into one format, and creating historical
+    data for business insight.`,
+  image: About,
+};
 
-export {benefitOne, benefitTwo};
+export { benefitOne, benefitTwo, benefitAbout };
