@@ -4,51 +4,50 @@
 
 html,
 body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Inter;
 }
 
 #__next {
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
-    flex: 1 1 auto;
+  flex: 1 1 auto;
 }
 
 @keyframes fixMenu {
-    0% {
-        position: fixed;
-        margin-top: -200px;
-    }
+  0% {
+    position: fixed;
+    margin-top: -200px;
+  }
 
-    25% {
+  25% {
+    margin-top: -150px;
+  }
 
-        margin-top: -150px;
-    }
+  50% {
+    margin-top: -100px;
+  }
 
-    50% {
-        margin-top: -100px;
-    }
+  75% {
+    margin-top: -50px;
+  }
 
-    75% {
-        margin-top: -50px;
-    }
-
-    100% {
-        margin-top: 0px;
-    }
+  100% {
+    margin-top: 0px;
+  }
 }
 
 .scrolled {
-    position: fixed;
-    width: 100%;
-    -webkit-animation: fixMenu .25s linear;
-    animation: fixMenu .25s linear;
+  position: fixed;
+  width: 100%;
+  -webkit-animation: fixMenu 0.25s linear;
+  animation: fixMenu 0.25s linear;
 }
 
 /* .scroll-main {
@@ -56,121 +55,109 @@ main {
 } */
 
 .react-calendar {
-    width: 400px;
-    max-width: 100%;
-    background-color: #fff;
-    color: #222;
-    border-radius: 8px;
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.125em;
+  width: 400px;
+  max-width: 100%;
+  background-color: #fff;
+  color: #222;
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.125em;
 }
-
 .react-calendar__navigation button {
-    color: #6f48eb;
-    min-width: 44px;
-    background: none;
-    font-size: 16px;
-    margin-top: 8px;
+  color: #719bff;
+  min-width: 44px;
+  background: none;
+  font-size: 16px;
+  margin-top: 8px;
 }
-
 .react-calendar__navigation button:enabled:hover,
 .react-calendar__navigation button:enabled:focus {
-    background-color: #f8f8fa;
+  background-color: #f8f8fa;
 }
-
 .react-calendar__navigation button[disabled] {
-    background-color: #f0f0f0;
+  background-color: #f0f0f0;
 }
-
 abbr[title] {
-    text-decoration: none;
+  text-decoration: none;
 }
-
-
+/* .react-calendar__month-view__days__day--weekend {
+  color: #d10000;
+ } */
 .react-calendar__tile:enabled:hover,
 .react-calendar__tile:enabled:focus {
-    background: #f8f8fa;
-    color: #6f48eb;
-    border-radius: 6px;
+  background: #f8f8fa;
+  color: #719bff;
+  border-radius: 6px;
 }
-
 .react-calendar__tile--now {
-    background: #6f48eb33;
-    border-radius: 6px;
-    font-weight: bold;
-    color: #6f48eb;
+  background: #719bff33;
+  border-radius: 6px;
+  font-weight: bold;
+  color: #719bff;
 }
-
 .react-calendar__tile--now:enabled:hover,
 .react-calendar__tile--now:enabled:focus {
-    background: #6f48eb33;
-    border-radius: 6px;
-    font-weight: bold;
-    color: #6f48eb;
+  background: #719bff33;
+  border-radius: 6px;
+  font-weight: bold;
+  color: #719bff;
 }
-
 .react-calendar__tile--hasActive:enabled:hover,
 .react-calendar__tile--hasActive:enabled:focus {
-    background: #f8f8fa;
+  background: #f8f8fa;
 }
-
 .react-calendar__tile--active {
-    background: #6f48eb;
-    border-radius: 6px;
-    font-weight: bold;
-    color: white;
+  background: #719bff;
+  border-radius: 6px;
+  font-weight: bold;
+  color: white;
 }
-
 .react-calendar__tile--active:enabled:hover,
 .react-calendar__tile--active:enabled:focus {
-    background: #6f48eb;
-    color: white;
+  background: #719bff;
+  color: white;
 }
-
 .react-calendar--selectRange .react-calendar__tile--hover {
-    background-color: #f8f8fa;
+  background-color: #f8f8fa;
 }
-
 .react-calendar__tile--range {
-    background: #f8f8fa;
-    color: #6f48eb;
-    border-radius: 0;
+  background: #f8f8fa;
+  color: #719bff;
+  border-radius: 0;
 }
-
 .react-calendar__tile--rangeStart {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    border-top-left-radius: 6px;
-    border-bottom-left-radius: 6px;
-    background: #6f48eb;
-    color: white;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  background: #719bff;
+  color: white;
 }
-
 .react-calendar__tile--rangeEnd {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    background: #6f48eb;
-    color: white;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+  background: #719bff;
+  color: white;
 }
 
 ::-webkit-scrollbar {
-    width: 7px;
+  width: 7px;
 }
 
 /* Track */
 ::-webkit-scrollbar-track {
-    background: white;
+  background: white;
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background: rgb(79 70 229);
+  background: #719BFF;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-    background: rgb(129 140 248);
+  background: rgb(129 140 248);
 }
