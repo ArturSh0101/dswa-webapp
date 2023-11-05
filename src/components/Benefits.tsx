@@ -20,15 +20,15 @@ const Benefits: React.FC<BenefitsProps> = ({
   colored,
 }) => {
   return (
-    <div className={`${colored && "bg-[#F6F9FE]"
-      } `}>
+    <div className={`${colored && "bg-[#F6F9FE]"} `}>
       <Container
         id={id}
-        className='flex flex-wrap mb-20 lg:gap-10 lg:flex-nowrap'
+        className="flex flex-wrap mb-2 md:mb-20 lg:gap-10 lg:flex-nowrap"
       >
         <div
-          className={`flex items-center justify-center w-full lg:w-1/2 ${imgPos === "right" ? "lg:order-1" : ""
-            }`}
+          className={`flex items-center justify-center w-full lg:w-1/2 ${
+            imgPos === "right" ? "lg:order-1" : ""
+          }`}
         >
           <div>
             <Image
@@ -44,14 +44,16 @@ const Benefits: React.FC<BenefitsProps> = ({
         </div>
 
         <div
-          className={`flex flex-wrap items-center w-full lg:w-1/2 ${data.imgPos === "right" ? "lg:justify-end" : ""
-            }`}
+          className={`flex flex-wrap items-center w-full lg:w-1/2 ${
+            data.imgPos === "right" ? "lg:justify-end" : ""
+          }`}
         >
           <div>
             <div className="flex flex-col w-full mt-4">
               <h3
-                className={`max-w-2xl mt-3 text-3xl ${center && "text-center"
-                  } font-bold leading-snug tracking-tight text-[#719BFF] lg:leading-tight lg:text-4xl`}
+                className={`max-w-2xl mt-3 text-3xl ${
+                  center && "text-center"
+                } font-bold leading-snug tracking-tight text-[#719BFF] lg:leading-tight lg:text-4xl`}
               >
                 {data.title}
               </h3>
