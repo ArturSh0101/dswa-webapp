@@ -20,12 +20,10 @@ const Benefits: React.FC<BenefitsProps> = ({
   colored,
 }) => {
   return (
-    <>
+    <div className={`${colored && "bg-[#F6F9FE]"} `}>
       <Container
         id={id}
-        className={`flex flex-wrap mb-20 lg:gap-10 lg:flex-nowrap ${
-          colored && "bg-[#F6F9FE]"
-        }`}
+        className="flex flex-wrap mb-2 md:mb-20 lg:gap-10 lg:flex-nowrap"
       >
         <div
           className={`flex items-center justify-center w-full lg:w-1/2 ${
@@ -75,7 +73,7 @@ const Benefits: React.FC<BenefitsProps> = ({
           </div>
         </div>
       </Container>
-    </>
+    </div>
   );
 };
 

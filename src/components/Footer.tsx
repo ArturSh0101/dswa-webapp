@@ -13,7 +13,7 @@ const Footer = () => {
   return (
     <div className="relative">
       <Container>
-        <div className="grid max-w-screen-xl grid-cols-1 gap-10 pt-10 mx-auto mt-5 border-t border-gray-100 dark:border-trueGray-700 lg:grid-cols-6">
+        <div className="grid max-w-screen-xl grid-cols-1 gap-10 pt-5 md:pt-10 mx-auto mt-0 md:mt-5 border-t border-gray-100 dark:border-trueGray-700 lg:grid-cols-6">
           <div className="lg:col-span-2">
             <div className="space-x-2 text-3xl font-bold text-[#719BFF]">
               {"Diginnovain"}
@@ -23,7 +23,7 @@ const Footer = () => {
               <div className="w-[25px] h-[25px] flex items-center justify-center bg-[#719BFF] rounded-[7px]">
                 <MailSvg />
               </div>{" "}
-              <p>info@diginovain.com</p>
+              <p>info@diginnovain.com</p>
             </div>
           </div>
           <div className="lg:col-span-2">
@@ -76,7 +76,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-10 text-sm text-center text-gray-600 ">
-          By <span className="text-[#719BFF]">Diginovain</span> - ©{" "}
+          By <span className="text-[#719BFF]">Diginnovain</span> - ©{" "}
           {new Date().getFullYear()} All rights reserved.
         </div>
       </Container>

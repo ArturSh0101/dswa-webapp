@@ -41,7 +41,7 @@ const Hero: React.FC = () => {
       <div className="flex items-center w-full lg:w-1/2">
         <div className="max-w-2xl mb-8">
           <h1 className="text-2xl font-bold leading-snug tracking-tight text-gray-800 lg:text-[47px] lg:leading-tight xl:leading-tigh">
-            Welcome to <span className="text-indigo-500">Diginovain</span>
+            Welcome to <span className="text-indigo-500">Diginnovain</span>
           </h1>
           <p className=" text-lg  font-medium mt-4">
             Extracting Varied Data for Informed Decisions: Unifying Insights
