@@ -1,6 +1,6 @@
-import About from "../../public/images/about.png";
-import Product from "../../public/images/product.png";
-import Advantage from "../../public/images/advantage.png";
+import About from "../../../public/images/about.png";
+import Product from "../../../public/images/product.png";
+import Advantage from "../../../public/images/advantage.png";
 
 import {
   Bullet10Svg,

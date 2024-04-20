@@ -1,4 +1,4 @@
-const RenderTimeOptions = ({ setView, handleTimeClick, hourse }: any) => {
+const RenderTimeOptions = ({ setView, handleTimeClick, hours }: any) => {
   return (
     <div className=" flex flex-col  overflow-hidden left-0 w-full sm:w-[350px] min-h-[250px] h-[450px] border border-gray-300 dark:border-gray-800 bg-gray-50 p-6 shadow-2xl rounded-md sm:max-h-[calc(100vh-120px)]">
       <div
@@ -23,7 +23,7 @@ const RenderTimeOptions = ({ setView, handleTimeClick, hourse }: any) => {
       </div>
       <h2 className="mb-3">Select a Time:</h2>
       <div className="overflow-scroll flex flex-col gap-3">
-        {hourse.map((timeOption: string, index: number) => (
+        {hours.map((timeOption: string, index: number) => (
           <div
             className="w-full text-center py-2 cursor-pointer text-white bg-[#719BFF] hover:bg-blue-500 duration-200  "
             key={index}

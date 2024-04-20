@@ -34,7 +34,7 @@ export const InputEmails: React.FC<Props> = ({emails, setFieldValue, errors, reg
 
     return (
         <>
-            {emails.map(({label, value}, index) => {
+            {emails?.map(({label, value}, index) => {
 
                 return <div key={`bankParticipant-${index}`}>
                     <label

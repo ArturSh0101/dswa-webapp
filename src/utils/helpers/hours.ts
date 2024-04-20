@@ -1,6 +1,6 @@
 // indexy shabatva orna sksac 0 ic(kiraki)
 // uste yntrum enq shabatva vor orva hamar inch jamer enq dnum
-const hourse: any = [
+const hours: any = [
     {
         index: 0, arr: ["00:00",
             "01:00",
@@ -186,4 +186,4 @@ const hourse: any = [
 
 ];
 
-export default hourse
+export default hours

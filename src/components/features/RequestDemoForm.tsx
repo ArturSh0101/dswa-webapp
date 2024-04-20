@@ -14,7 +14,7 @@ interface Props {
     setView: (value: (((prevState: number) => number) | number)) => void
 }
 
-const RequestForm: FC<Props> = ({date, setView}) => {
+const RequestDemoForm: FC<Props> = ({date, setView}) => {
     const {
         setValue,
         register,
@@ -24,11 +24,13 @@ const RequestForm: FC<Props> = ({date, setView}) => {
         formState: {errors, isSubmitSuccessful, isSubmitting},
     } = useForm({
         mode: "onSubmit",
+        defaultValues: {emails: [{label: "Email Address", value: ""}]}
     });
 
     const [isSuccess, setIsSuccess] = useState(false);
     const [Message, setMessage] = useState("");
     const [open, setOpen] = useState(true);
+
     const {emails} = useWatch({control});
 
     const onSubmit = async () => {
@@ -242,4 +244,4 @@ const RequestForm: FC<Props> = ({date, setView}) => {
     );
 };
 
-export default RequestForm;
+export default RequestDemoForm;
