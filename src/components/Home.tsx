@@ -14,7 +14,7 @@ const Home: React.FC = () => {
   minDate.setHours(0, 0, 0, 0);
   const maxDate = new Date();
   const [hourse, setHourse] = useState([]);
-  const [data, setData] = useState(new Date());
+  const [date, setData] = useState<Date>(new Date());
 
   maxDate.setMonth(maxDate.getMonth() + 3);
   const [view, setView] = useState<number>(0);
@@ -29,7 +29,7 @@ const Home: React.FC = () => {
 
   const handleTimeClick = (time: string) => {
     const item = +time.split(":")[0];
-    const x = new Date(data);
+    const x = new Date(date);
     x.setHours(item);
     setData(x);
     setView(3);
@@ -91,7 +91,7 @@ const Home: React.FC = () => {
             hourse={hourse}
           />
         ) : view === 3 ? (
-          <RequestForm data={data} setView={setView} />
+          <RequestForm date={date} setView={setView} />
         ) : null}
       </div>
     </Container>

@@ -25,15 +25,15 @@ type IBullet = {
   icon: () => JSX.Element;
 };
 
-export interface IBenefit<I = HTMLImageElement> {
+export interface IBenefit {
   title: string;
   desc: string;
-  image: I;
+  image: any;
   bullets?: Array<IBullet>;
   imgPos?: string;
 }
 
-const benefitProduct: IBenefit<Product> = {
+const benefitProduct: IBenefit = {
   title: "Product",
   desc: "Diginnovain offers AI-based solutions designed to unlock the power of data insight without the complexities of traditional methods. Our tool breaks down the barriers of technical know-how, ensuring you easily leverage data-driven decisions based on the comprehensive potential of data to deliver a strategic advantage. With our product, you can:",
   image: Product,
@@ -58,7 +58,7 @@ const benefitProduct: IBenefit<Product> = {
   ],
 };
 
-const benefitAdvantages: IBenefit<Advantage> = {
+const benefitAdvantages: IBenefit = {
   title: "Advantages",
   desc: "A data extracting product offers benefits like streamlined insights from diverse data sources and efficient, informed decision-making, bolstering business agility and performance. It simplifies data fusion, enhances strategic planning, and provides a user-friendly interface while accommodating various data ",
   image: Advantage,
@@ -102,7 +102,7 @@ const benefitAdvantages: IBenefit<Advantage> = {
   ],
 };
 
-const benefitAbout: IBenefit<About> = {
+const benefitAbout: IBenefit = {
   title: "About Us",
   desc: `Welcome to Diginnovain.com where the art of data mastery through AI
     drives our commitment to extracting different types of data from
