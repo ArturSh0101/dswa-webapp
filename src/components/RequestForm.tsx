@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useState} from "react";
+import React, {FC, useState} from "react";
 import {
     useForm,
     useWatch,
@@ -9,7 +9,12 @@ import {Transition} from "@headlessui/react";
 import axios from "axios";
 import {InputEmails} from "@/components/shared/InputEmails";
 
-const RequestForm = ({data, setView}) => {
+interface Props {
+    date: Date,
+    setView: (value: (((prevState: number) => number) | number)) => void
+}
+
+const RequestForm: FC<Props> = ({date, setView}) => {
     const {
         setValue,
         register,
@@ -26,14 +31,12 @@ const RequestForm = ({data, setView}) => {
     const [open, setOpen] = useState(true);
     const {emails} = useWatch({control});
 
-    console.log('emails', emails);
-
-    const onSubmit = async (dataform, e) => {
+    const onSubmit = async () => {
         await axios
             .post(
                 "https://diginnovain.com/api/calendar",
                 {
-                    data,
+                    date,
                     emails,
                 },
                 {
@@ -47,7 +50,6 @@ const RequestForm = ({data, setView}) => {
                 if (json.success) {
                     setIsSuccess(true);
                     setMessage(json.message);
-                    e.target.reset();
                     reset();
                 } else {
                     setIsSuccess(false);

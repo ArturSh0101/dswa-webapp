@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import {
   useWatch,
-  useForm,
+  useForm, FieldValues,
 } from "react-hook-form";
 import { Disclosure, Transition } from "@headlessui/react";
 import axios from "axios";
@@ -23,7 +23,7 @@ const PopupWidget = () => {
 
   const {name} = useWatch({control});
 
-  const onSubmit = async (data, e) => {
+  const onSubmit = async (data: FieldValues) => {
 
     await axios
       .post(
@@ -44,7 +44,6 @@ const PopupWidget = () => {
         if (json.success) {
           setIsSuccess(true);
           setMessage(json.message);
-          e.target.reset();
           reset();
         } else {
           setIsSuccess(false);
@@ -176,7 +175,7 @@ const PopupWidget = () => {
                         />
                         {errors.name && (
                           <div className="mt-1 text-sm text-red-400 invalid-feedback">
-                            {errors.name.message}
+                            {errors.name.message?.toString()}
                           </div>
                         )}
                       </div>
@@ -208,7 +207,7 @@ const PopupWidget = () => {
 
                         {errors.email && (
                           <div className="mt-1 text-sm text-red-400 invalid-feedback">
-                            {errors.email.message}
+                            {errors.email.message?.toString()}
                           </div>
                         )}
                       </div>
@@ -237,7 +236,7 @@ const PopupWidget = () => {
                         ></textarea>
                         {errors.message && (
                           <div className="mt-1 text-sm text-red-400 invalid-feedback">
-                            {errors.message.message}
+                            {errors.message.message?.toString()}
                           </div>
                         )}
                       </div>

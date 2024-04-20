@@ -1,80 +1,81 @@
 import Image from "next/image";
-import React from "react";
+import React, {Fragment} from "react";
 import Container from "./Container";
 import Benefit from "./Benefit";
-import { IBenefit } from "./Data";
+import {IBenefit} from "./Data";
 
 interface BenefitsProps {
-  imgPos?: string;
-  id: string;
-  data: IBenefit;
-  center?: boolean;
-  colored?: boolean;
+    imgPos?: string;
+    id: string;
+    data: IBenefit;
+    center?: boolean;
+    colored?: boolean;
 }
 
 const Benefits: React.FC<BenefitsProps> = ({
-  imgPos,
-  id,
-  data,
-  center,
-  colored,
-}) => {
-  return (
-    <div className={`${colored && "bg-[#F6F9FE]"} `}>
-      <Container
-        id={id}
-        className="flex flex-wrap mb-2 md:mb-20 lg:gap-10 lg:flex-nowrap"
-      >
-        <div
-          className={`flex items-center justify-center w-full lg:w-1/2 ${
-            imgPos === "right" ? "lg:order-1" : ""
-          }`}
-        >
-          <div>
-            <Image
-              src={data.image}
-              width="1600"
-              height="1600"
-              alt="Benefits"
-              className={"object-cover"}
-              placeholder="blur"
-              blurDataURL={data.image.src}
-            />
-          </div>
+                                               imgPos,
+                                               id,
+                                               data,
+                                               center,
+                                               colored,
+                                           }) => {
+    return (
+        <div className={`${colored && "bg-[#F6F9FE]"} `}>
+            <Container
+                id={id}
+                className="flex flex-wrap mb-2 md:mb-20 lg:gap-10 lg:flex-nowrap"
+            >
+                <div
+                    className={`flex items-center justify-center w-full lg:w-1/2 ${
+                        imgPos === "right" ? "lg:order-1" : ""
+                    }`}
+                >
+                    <div>
+                        <Image
+                            src={data.image}
+                            width="1600"
+                            height="1600"
+                            alt="Benefits"
+                            className={"object-cover"}
+                            placeholder="blur"
+                            blurDataURL={data.image.src}
+                        />
+                    </div>
+                </div>
+
+                <div
+                    className={`flex flex-wrap items-center w-full lg:w-1/2 ${
+                        data.imgPos === "right" ? "lg:justify-end" : ""
+                    }`}
+                >
+                    <div>
+                        <div className="flex flex-col w-full mt-4">
+                            <h3
+                                className={`max-w-2xl mt-3 text-3xl ${
+                                    center && "text-center"
+                                } font-bold leading-snug tracking-tight text-[#719BFF] lg:leading-tight lg:text-4xl`}
+                            >
+                                {data.title}
+                            </h3>
+
+                            <p className="max-w-2xl py-4 text-lg leading-normal text-gray-500 lg:text-xl xl:text-xl ">
+                                {data.desc}
+                            </p>
+                        </div>
+                        <div className="w-full mt-5">
+                            {data?.bullets?.map((item, index: number) => (
+                                <Fragment key={index}>
+                                    <Benefit title={item.title} icon={item.icon}>
+                                        {item.desc}
+                                    </Benefit>
+                                </Fragment>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </Container>
         </div>
-
-        <div
-          className={`flex flex-wrap items-center w-full lg:w-1/2 ${
-            data.imgPos === "right" ? "lg:justify-end" : ""
-          }`}
-        >
-          <div>
-            <div className="flex flex-col w-full mt-4">
-              <h3
-                className={`max-w-2xl mt-3 text-3xl ${
-                  center && "text-center"
-                } font-bold leading-snug tracking-tight text-[#719BFF] lg:leading-tight lg:text-4xl`}
-              >
-                {data.title}
-              </h3>
-
-              <p className="max-w-2xl py-4 text-lg leading-normal text-gray-500 lg:text-xl xl:text-xl ">
-                {data.desc}
-              </p>
-            </div>
-
-            <div className="w-full mt-5">
-              {data?.bullets?.map((item, index: number) => (
-                <Benefit title={item.title} icon={item.icon}>
-                  {item.desc}
-                </Benefit>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Container>
-    </div>
-  );
+    );
 };
 
 export default Benefits;
