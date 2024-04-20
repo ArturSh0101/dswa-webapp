@@ -1,6 +1,6 @@
-import About from "../../public/img/about.png";
-import Product from "../../public/img/product.png";
-import Advantage from "../../public/img/advantage.png";
+import About from "../../public/images/about.png";
+import Product from "../../public/images/product.png";
+import Advantage from "../../public/images/advantage.png";
 
 import {
   Bullet10Svg,
@@ -17,22 +17,23 @@ import {
   Bullet8Svg,
   Bullet9Svg,
 } from "@/assets/svg/bullets";
+import {JSX} from "react";
 
 type IBullet = {
   title: string;
   desc?: string;
-  icon: any;
+  icon: () => JSX.Element;
 };
 
-export interface IBenefit {
+export interface IBenefit<I = HTMLImageElement> {
   title: string;
   desc: string;
-  image: import("next/image").StaticImageData;
+  image: I;
   bullets?: Array<IBullet>;
   imgPos?: string;
 }
 
-const benefitOne: IBenefit = {
+const benefitProduct: IBenefit<Product> = {
   title: "Product",
   desc: "Diginnovain offers AI-based solutions designed to unlock the power of data insight without the complexities of traditional methods. Our tool breaks down the barriers of technical know-how, ensuring you easily leverage data-driven decisions based on the comprehensive potential of data to deliver a strategic advantage. With our product, you can:",
   image: Product,
@@ -57,7 +58,7 @@ const benefitOne: IBenefit = {
   ],
 };
 
-const benefitTwo: IBenefit = {
+const benefitAdvantages: IBenefit<Advantage> = {
   title: "Advantages",
   desc: "A data extracting product offers benefits like streamlined insights from diverse data sources and efficient, informed decision-making, bolstering business agility and performance. It simplifies data fusion, enhances strategic planning, and provides a user-friendly interface while accommodating various data ",
   image: Advantage,
@@ -101,7 +102,7 @@ const benefitTwo: IBenefit = {
   ],
 };
 
-const benefitAbout: IBenefit = {
+const benefitAbout: IBenefit<About> = {
   title: "About Us",
   desc: `Welcome to Diginnovain.com where the art of data mastery through AI
     drives our commitment to extracting different types of data from
@@ -110,4 +111,4 @@ const benefitAbout: IBenefit = {
   image: About,
 };
 
-export { benefitOne, benefitTwo, benefitAbout };
+export { benefitProduct, benefitAdvantages, benefitAbout };
