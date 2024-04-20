@@ -2,40 +2,11 @@
 
 import React, { useState } from "react";
 import {
-  useForm,
   useWatch,
-  SubmitHandler,
-  FieldValues,
-  DeepPartialSkipArrayKey,
-  Control,
+  useForm,
 } from "react-hook-form";
 import { Disclosure, Transition } from "@headlessui/react";
 import axios from "axios";
-
-// interface IFormData {
-//   apikey?: string;
-//   subject?: string;
-//   from_name?: string;
-//   botcheck?: string;
-//   name: string;
-//   email: string;
-//   message: string;
-// };
-
-// interface MailResponse {
-//   data: {
-//     success: boolean;
-//     message: string;
-//   }
-// }
-
-// interface WatchOptions {
-//   defaultValue?: DeepPartialSkipArrayKey<any>
-//   ;
-//   control?: Control;
-//   disabled?: boolean;
-//   exact?: boolean;
-// }
 
 const PopupWidget = () => {
   const {
@@ -50,10 +21,10 @@ const PopupWidget = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [Message, setMessage] = useState("");
 
-  const userName = useWatch({ control, name: "name", defaultValue: "Someone" });
+  const {name} = useWatch({control});
 
   const onSubmit = async (data, e) => {
-    console.log(data);
+
     await axios
       .post(
         "https://diginnovain.com/api/mail",
@@ -167,7 +138,7 @@ const PopupWidget = () => {
                       />
                       <input
                         type="hidden"
-                        value={`${userName} sent a message from Nextly`}
+                        value={`${name} sent a message from Nextly`}
                         {...register("subject")}
                       />
                       <input
