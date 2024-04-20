@@ -35,8 +35,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "src/app/api/calendar/route.js",
-    "src/components/PopupWidget.tsx",
-    "src/components/RequestForm.tsx",
+    "src/components"
   ],
   "exclude": [
     "node_modules"

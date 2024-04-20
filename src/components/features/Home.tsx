@@ -1,11 +1,11 @@
 "use client";
 import Image from "next/image";
 import Container from "./Container";
-import robo from "../../public/images/home.png";
+import robo from "../../../public/images/home.png";
 import Calendar from "react-calendar";
 import { useState } from "react";
-import RequestForm from "./RequestForm";
-import Hourse from "@/utils/helpers/hourse";
+import RequestDemoForm from "./RequestDemoForm";
+import Hours from "@/utils/helpers/hours";
 import RenderTimeOptions from "./RenderTimeOptions";
 
 const Home: React.FC = () => {
@@ -13,7 +13,7 @@ const Home: React.FC = () => {
   minDate.setDate(minDate.getDate() + 1);
   minDate.setHours(0, 0, 0, 0);
   const maxDate = new Date();
-  const [hourse, setHourse] = useState([]);
+  const [hours, setHours] = useState([]);
   const [date, setData] = useState<Date>(new Date());
 
   maxDate.setMonth(maxDate.getMonth() + 3);
@@ -21,8 +21,8 @@ const Home: React.FC = () => {
 
   const handleDateClick = (date: any) => {
     const newDate = new Date(date);
-    const result = Hourse.find((i: any) => i.index === newDate.getDay());
-    setHourse(result.arr);
+    const result = Hours.find((i: any) => i.index === newDate.getDay());
+    setHours(result.arr);
     setData(date);
     setView(2);
   };
@@ -88,10 +88,10 @@ const Home: React.FC = () => {
           <RenderTimeOptions
             setView={setView}
             handleTimeClick={handleTimeClick}
-            hourse={hourse}
+            hours={hours}
           />
         ) : view === 3 ? (
-          <RequestForm date={date} setView={setView} />
+          <RequestDemoForm date={date} setView={setView} />
         ) : null}
       </div>
     </Container>

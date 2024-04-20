@@ -1,9 +1,9 @@
-import Home from "@/components/Home";
-import Navbar from "@/components/Navbar";
-import {benefitAbout, benefitAdvantages, benefitProduct} from "@/components/Data";
-import Benefits from "@/components/Benefits";
-import Footer from "@/components/Footer";
-import PopupWidget from "@/components/PopupWidget";
+import Home from "../components/features/Home";
+import Navbar from "../components/features/Navbar";
+import {benefitAbout, benefitAdvantages, benefitProduct} from "../components/features/Data";
+import Benefits from "../components/features/Benefits";
+import Footer from "../components/features/Footer";
+import PopupWidget from "../components/features/PopupWidget";
 import "react-calendar/dist/Calendar.css";
 
 const Page = () => {
