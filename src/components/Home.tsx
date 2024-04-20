@@ -1,15 +1,14 @@
 "use client";
 import Image from "next/image";
 import Container from "./Container";
-import robo from "../../public/img/home.png";
+import robo from "../../public/images/home.png";
 import Calendar from "react-calendar";
 import { useState } from "react";
-import RequestForm from "./requestForm";
+import RequestForm from "./RequestForm";
 import Hourse from "@/utils/helpers/hourse";
-import VideoSvg from "@/assets/svg/video";
 import RenderTimeOptions from "./RenderTimeOptions";
 
-const Hero: React.FC = () => {
+const Home: React.FC = () => {
   const minDate = new Date();
   minDate.setDate(minDate.getDate() + 1);
   minDate.setHours(0, 0, 0, 0);
@@ -73,7 +72,7 @@ const Hero: React.FC = () => {
           width="616"
           height="617"
           className={"object-cover"}
-          alt="Hero Illustration"
+          alt="Home Illustration"
           loading="eager"
           placeholder="blur"
         />
@@ -99,4 +98,4 @@ const Hero: React.FC = () => {
   );
 };
 
-export default Hero;
+export default Home;

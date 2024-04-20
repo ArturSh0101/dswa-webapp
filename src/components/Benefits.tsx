@@ -65,7 +65,7 @@ const Benefits: React.FC<BenefitsProps> = ({
 
             <div className="w-full mt-5">
               {data?.bullets?.map((item, index: number) => (
-                <Benefit key={index} title={item.title} icon={item.icon}>
+                <Benefit title={item.title} icon={item.icon}>
                   {item.desc}
                 </Benefit>
               ))}

@@ -1,23 +1,23 @@
-import Hero from "@/components/Hero";
+import Home from "@/components/Home";
 import Navbar from "@/components/Navbar";
-import { benefitAbout, benefitOne, benefitTwo } from "@/components/Data";
+import {benefitAbout, benefitAdvantages, benefitProduct} from "@/components/Data";
 import Benefits from "@/components/Benefits";
 import Footer from "@/components/Footer";
 import PopupWidget from "@/components/PopupWidget";
 import "react-calendar/dist/Calendar.css";
 
-const Home = () => {
+const Page = () => {
   return (
     <>
       <Navbar />
-      <Hero />
+      <Home />
       <Benefits imgPos="right" colored center data={benefitAbout} id="about" />
-      <Benefits data={benefitOne} id="product" />
-      <Benefits imgPos="right" data={benefitTwo} id="advantages" />
+      <Benefits data={benefitProduct} id="product" />
+      <Benefits imgPos="right" data={benefitAdvantages} id="advantages" />
       <Footer />
       <PopupWidget />
     </>
   );
 };
 
-export default Home;
+export default Page;
