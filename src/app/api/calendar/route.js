@@ -49,7 +49,7 @@ END:VCALENDAR
 
 export async function POST(req) {
 
-    const {data, emails} = await req.json();
+    const {date, emails} = await req.json();
 
     const _emails = emails.map((email) => {
         return email.value;
@@ -76,7 +76,7 @@ export async function POST(req) {
             attachments: [
                 {
                     filename: 'invite.ics',  // ICS file contains the meeting details
-                    content: generateICal(emails, data)  // Generate ICS content (explained below)
+                    content: generateICal(emails, date)  // Generate ICS content (explained below)
                 }
             ]
         };
