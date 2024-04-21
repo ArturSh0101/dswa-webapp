@@ -1,21 +1,20 @@
 import React from 'react';
 import {AiOutlinePlus} from "react-icons/ai";
 import {CiTrash} from "react-icons/ci";
-import {FieldValues, UseFormRegister} from "react-hook-form";
 
-interface Email {
+export interface Email {
     label: string,
     value: string;
 }
 
-interface Props {
+export interface Props<T>{
     emails: Email[];
-    setFieldValue: (field: string, value: any) => void;
-    errors: any;
-    register: any
-};
+    setFieldValue: T
+    errors: T
+    register: T
+}
 
-export const InputEmails: React.FC<Props> = ({emails, setFieldValue, errors, register}) => {
+export const InputEmails: React.FC<Props<any>> = ({emails, setFieldValue, errors, register}) => {
 
     const removeEmail = (index: number) => {
         const updatedEmails = emails
@@ -28,7 +27,6 @@ export const InputEmails: React.FC<Props> = ({emails, setFieldValue, errors, reg
     };
 
     const addEmail = (index: number) => {
-        setFieldValue('emails', [...emails, {}]);
         setFieldValue(`emails[${index + 1}].label`, `Email Address ${index + 1}`);
     };
 
@@ -45,7 +43,6 @@ export const InputEmails: React.FC<Props> = ({emails, setFieldValue, errors, reg
                     <div className='flex items-center' key={`bankParticipant-${index}`}>
                         <div className='flex-grow'>
                             <input
-                                label={label}
                                 id={`email${index}`}
                                 {...register(`email[${index}]`, {
                                     required: "Enter your email",

@@ -7,7 +7,7 @@ import {
 } from "react-hook-form";
 import {Transition} from "@headlessui/react";
 import axios from "axios";
-import {InputEmails} from "@/components/shared/InputEmails";
+import {Email, InputEmails} from "@/components/shared/InputEmails";
 
 interface Props {
     date: Date,
@@ -64,6 +64,8 @@ const RequestDemoForm: FC<Props> = ({date, setView}) => {
                 console.log(error);
             });
     };
+
+    console.log(emails);
 
     return (
         <div>
@@ -129,7 +131,7 @@ const RequestDemoForm: FC<Props> = ({date, setView}) => {
                         {!isSubmitSuccessful && (
                             <form onSubmit={handleSubmit(onSubmit)} noValidate>
                                 <InputEmails
-                                    emails={emails}
+                                    emails={emails as Email[]}
                                     setFieldValue={setValue}
                                     errors={errors}
                                     register={register}
