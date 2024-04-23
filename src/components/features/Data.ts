@@ -18,6 +18,7 @@ import {
   Bullet9Svg,
 } from "@/assets/svg/bullets";
 import {JSX} from "react";
+import Video from "@/components/features/Video";
 
 type IBullet = {
   title: string;

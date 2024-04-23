@@ -3,6 +3,7 @@ import React, {Fragment} from "react";
 import Container from "./Container";
 import Benefit from "./Benefit";
 import {IBenefit} from "./Data";
+import Video from "@/components/features/Video";
 
 interface BenefitsProps {
     imgPos?: string;
@@ -10,6 +11,7 @@ interface BenefitsProps {
     data: IBenefit;
     center?: boolean;
     colored?: boolean;
+    videoUrl?: string
 }
 
 const Benefits: React.FC<BenefitsProps> = ({
@@ -18,6 +20,7 @@ const Benefits: React.FC<BenefitsProps> = ({
                                                data,
                                                center,
                                                colored,
+                                               videoUrl,
                                            }) => {
     return (
         <div className={`${colored && "bg-[#F6F9FE]"} `}>
@@ -61,9 +64,10 @@ const Benefits: React.FC<BenefitsProps> = ({
                             <p className="max-w-2xl py-4 text-lg leading-normal text-gray-500 lg:text-xl xl:text-xl ">
                                 {data.desc}
                             </p>
+                            {videoUrl && <Video src={videoUrl} width="auto" height="200px"/>}
                         </div>
                         <div className="w-full mt-5">
-                            {data?.bullets?.map((item, index: number) => (
+                            {data?.bullets?.map((item, index) => (
                                 <Fragment key={index}>
                                     <Benefit title={item.title} icon={item.icon}>
                                         {item.desc}
