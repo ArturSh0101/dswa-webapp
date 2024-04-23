@@ -65,8 +65,6 @@ const RequestDemoForm: FC<Props> = ({date, setView}) => {
             });
     };
 
-    console.log(emails);
-
     return (
         <div>
             <span className="sr-only">Open Contact form Widget</span>

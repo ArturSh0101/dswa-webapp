@@ -7,17 +7,24 @@ import PopupWidget from "../components/features/PopupWidget";
 import "react-calendar/dist/Calendar.css";
 
 const Page = () => {
-  return (
-    <>
-      <Navbar />
-      <Home />
-      <Benefits imgPos="right" colored center data={benefitAbout} id="about" />
-      <Benefits data={benefitProduct} id="product" />
-      <Benefits imgPos="right" data={benefitAdvantages} id="advantages" />
-      <Footer />
-      <PopupWidget />
-    </>
-  );
+    return (
+        <>
+            <Navbar/>
+            <Home/>
+            <Benefits
+                imgPos="right"
+                colored
+                center
+                data={benefitAbout}
+                id="about"
+                videoUrl={'../../../videos/howWorks.mp4'}
+            />
+            <Benefits data={benefitProduct} id="product"/>
+            <Benefits imgPos="right" data={benefitAdvantages} id="advantages"/>
+            <Footer/>
+            <PopupWidget/>
+        </>
+    );
 };
 
 export default Page;

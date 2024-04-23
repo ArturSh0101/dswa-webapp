@@ -2,10 +2,9 @@
 
 import React from "react";
 import Container from "./Container";
-import Twitter from "@/assets/svg/twitter";
-import Instagram from "@/assets/svg/instagram";
 import Facebook from "@/assets/svg/facebook";
 import Linkedin from "@/assets/svg/linkedin";
+import Youtube from "@/assets/svg/youtube";
 import MailSvg from "@/assets/svg/mail";
 import onNavigate from "@/utils/helpers/onNavigate";
 
@@ -66,11 +65,13 @@ const Footer = () => {
             </div>
             <div className="flex mt-5 space-x-5 text-[#719BFF] ">
               <a href="#" target="_blank" rel="noopener">
-                <Facebook />
+                <Facebook/>
               </a>
-
               <a href="#" target="_blank" rel="noopener">
-                <Linkedin />
+                <Linkedin/>
+              </a>
+              <a href="https://www.youtube.com/@Diginnovain" target="_blank" rel="noopener">
+                <Youtube/>
               </a>
             </div>
           </div>
