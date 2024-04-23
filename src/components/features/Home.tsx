@@ -2,11 +2,7 @@
 import Image from "next/image";
 import Container from "./Container";
 import robo from "../../../public/images/home.png";
-import Calendar from "react-calendar";
-import RequestDemoForm from "./RequestDemoForm";
-import RenderTimeOptions from "./RenderTimeOptions";
 import Video from "@/components/features/Video";
-import intro from "../../../public/videos/intro.mp4"
 
 const Home: React.FC = () => {
 

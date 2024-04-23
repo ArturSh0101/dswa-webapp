@@ -3,7 +3,7 @@ import React from "react";
 interface Subtitle {
     src: string;
     kind?: "subtitles" | "captions";
-    srclang?: string;
+    srcLang?: string;
     label?: string;
 }
 
@@ -26,8 +26,8 @@ const Video: React.FC<Props> = ({
                                 }) => {
     return (
         <video className={className} id={id} width={width} height={height} controls>
-            {subtitles && subtitles.map(({ src, kind, srclang, label }) => (
-                <track key={src} src={src} kind={kind} srclang={srclang} label={label} />
+            {subtitles && subtitles.map(({src, kind, srcLang, label}) => (
+                <track key={src} src={src} kind={kind} srcLang={srcLang} label={label}/>
             ))}
             <source src={src} type="video/mp4" width={width}/>
             Your browser does not support the video tag.
