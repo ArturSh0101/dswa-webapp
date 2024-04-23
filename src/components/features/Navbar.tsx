@@ -56,9 +56,9 @@ const Navbar = () => {
     maxDate.setMonth(maxDate.getMonth() + 3);
     const [view, setView] = useState<number>(0);
 
-    const handleDateClick = (date: Date) => {
+    const handleDateClick = (date: any) => {
         const newDate = new Date(date);
-        const result = Hours.find((i) => i.index === newDate.getDay());
+        const result = Hours.find((i: any) => i.index === newDate.getDay());
         setHours(result.arr);
         setData(date);
         setView(2);
