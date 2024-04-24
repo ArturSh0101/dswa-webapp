@@ -28,7 +28,7 @@ const Benefits: React.FC<BenefitsProps> = ({
                 id={id}
                 className="flex flex-wrap mb-2 md:mb-20 lg:gap-10 lg:flex-nowrap"
             >
-                <div
+                {data.image && <div
                     className={`flex items-center justify-center w-full lg:w-1/2 ${
                         imgPos === "right" ? "lg:order-1" : ""
                     }`}
@@ -44,7 +44,17 @@ const Benefits: React.FC<BenefitsProps> = ({
                             blurDataURL={data.image.src}
                         />
                     </div>
-                </div>
+                </div>}
+
+                {videoUrl && !data.image &&
+                    <div
+                        className={`flex items-center justify-center w-full lg:w-1/2 ${
+                            imgPos === "right" ? "lg:order-1" : ""
+                        }`}
+                    >
+                        <Video src={videoUrl} width="auto" height="200px"/>
+                    </div>
+                }
 
                 <div
                     className={`flex flex-wrap items-center w-full lg:w-1/2 ${
@@ -64,7 +74,7 @@ const Benefits: React.FC<BenefitsProps> = ({
                             <p className="max-w-2xl py-4 text-lg leading-normal text-gray-500 lg:text-xl xl:text-xl ">
                                 {data.desc}
                             </p>
-                            {videoUrl && <Video src={videoUrl} width="auto" height="200px"/>}
+                            {videoUrl && data.image && <Video src={videoUrl} width="auto" height="200px"/>}
                         </div>
                         <div className="w-full mt-5">
                             {data?.bullets?.map((item, index) => (

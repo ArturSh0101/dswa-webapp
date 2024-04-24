@@ -17,9 +17,8 @@ const Page = () => {
                 center
                 data={benefitAbout}
                 id="about"
-                videoUrl={'../../../videos/howWorks.mp4'}
             />
-            <Benefits data={benefitProduct} id="product"/>
+            <Benefits data={benefitProduct} id="product" videoUrl={'../../../videos/howWorks.mp4'}/>
             <Benefits imgPos="right" data={benefitAdvantages} id="advantages"/>
             <Footer/>
             <PopupWidget/>

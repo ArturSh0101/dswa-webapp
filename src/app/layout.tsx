@@ -19,7 +19,7 @@ export default function RootLayout({
         <head>
             <title>Diginnovain - Extract, Scrape and Structure Web Data</title>
             <meta name="description" content='Diginnovain'/>
-            <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+            <meta httpEquiv="X-UA-Compatible" content="IE=edge"/>
             <meta name="viewport" content="width=device-width,initial-scale=1"/>
             <meta name="application-name" content="diginnovain.com"/>
             <meta name="robots" content="index, follow"/>
@@ -33,7 +33,7 @@ export default function RootLayout({
             <meta name="application-name" content="Diginnovain - Extract, Scrape Web Data, Structure Web Data"/>
             <meta name="url" content="https://diginnovain.com"/>
         </head>
-        <body className={inter.className}>
+        <body>
         {children}
         </body>
         </html>
