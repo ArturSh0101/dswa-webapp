@@ -67,7 +67,7 @@ const Footer = () => {
               <a href="#" target="_blank" rel="noopener">
                 <Facebook/>
               </a>
-              <a href="#" target="_blank" rel="noopener">
+              <a href="https://www.linkedin.com/company/diginnoavin/" target="_blank" rel="noopener">
                 <Linkedin/>
               </a>
               <a href="https://www.youtube.com/@Diginnovain" target="_blank" rel="noopener">
