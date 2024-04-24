@@ -1,37 +1,30 @@
 "use client";
-import Image from "next/image";
-import Container from "./Container";
-import robo from "../../../public/images/home.png";
+
 import Video from "@/components/features/Video";
 
 const Home: React.FC = () => {
 
     return (
-        <Container className="flex flex-wrap relative mt-[86px]" id="home">
+        <div className="px-3 flex flex-wrap relative mt-[75px] bg-[#9dc0fa] pt-[150px]" id="home">
             <div className="flex items-center w-full lg:w-1/2">
                 <div className="max-w-3xl mb-1">
                     <h1 className="text-2xl font-bold leading-snug tracking-tight text-gray-800 lg:text-[47px] lg:leading-tight xl:leading-tigh">
                         Welcome to <span className="text-indigo-500">Diginnovain</span>
                     </h1>
-                    <p className=" text-lg  font-medium mt-4">
-                        Extracting Varied Data for Informed Decisions: Unifying Insights
-                        through Holistic Data Fusion
-                    </p>
-                    <Video src="./videos/intro.mp4" width="100%" height="250px" className={'mt-2'}/>
+                    <h2 className="text-2xl leading-snug tracking-tight text-gray-800 lg:text-[1.2rem] lg:leading-tight xl:leading-tigh">
+                        Automate the Extraction, Scraping, and Structuring of Web Data
+                    </h2>
                 </div>
             </div>
             <div className="flex items-center justify-center w-full lg:w-1/2">
-                <Image
-                    src={robo}
-                    width="616"
-                    height="617"
-                    className={"object-cover"}
-                    alt="Home Illustration"
-                    loading="eager"
-                    placeholder="blur"
-                />
+                <p className=" text-lg font-medium mt-4">
+                    Streamline your workflow by implementing automated systems to effortlessly gather, scrape, and
+                    organize data from various websites. With this approach, you can enhance efficiency and accuracy in
+                    collecting and structuring valuable information sourced from the web.
+                </p>
             </div>
-        </Container>
+            <Video src="./videos/intro.mp4" width="100%" height="100%" className={'mt-10'}/>
+        </div>
     );
 };
 

@@ -9,7 +9,7 @@ import RenderTimeOptions from "@/components/features/RenderTimeOptions";
 import RequestDemoForm from "@/components/features/RequestDemoForm";
 
 const Navbar = () => {
-    const [checkedLink, setCheckedLink] = useState("");
+    const [checkedLink, setCheckedLink] = useState("home");
     const [open, setOpen] = useState(false);
 
     useLayoutEffect(() => {
@@ -72,9 +72,11 @@ const Navbar = () => {
         setView(3);
     };
 
+    const navbarBg = checkedLink === 'home' ? 'bg-[#9dc0fa]' : 'bg-[#ffffff]';
+
     return (
-        <nav className="fixed w-full bg-white  top-0 z-50 px-2 ">
-            <div className="container relative bg-white flex items-center justify-between w-full mx-auto z-20 py-4">
+        <nav className={`fixed w-full top-0 z-50 px-2 ${navbarBg}`}>
+            <div className={`container relative flex items-center justify-between w-full mx-auto z-20 py-4 ${navbarBg}`}>
                 <LogoSvg/>
                 <div className="flex lg:hidden items-center gap-1">
                     <div
@@ -138,7 +140,7 @@ const Navbar = () => {
             <div
                 className={`fixed ${
                     open ? "top-[75px]" : "top-[-150px]"
-                } lg:hidden w-full flex flex-col items-center gap-1 z-10 bg-white duration-200`}
+                } lg:hidden w-full flex flex-col items-center gap-1 z-10 duration-200 ${navbarBg} cursor-pointer`}
             >
                 {navigation.map((item) => (
                     <p
