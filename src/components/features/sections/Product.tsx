@@ -1,8 +1,11 @@
 import React, {Fragment} from "react";
 import Container from "@/components/features/Container";
-import Video from "@/components/features/Video";
 import Bullet from "@/components/features/Bullet";
 import {Bullet1Svg, Bullet2Svg, Bullet3Svg} from "@/assets/svg/bullets";
+import dynamic from "next/dynamic";
+
+
+const Video = dynamic(() => import("@/components/features/Video"), { ssr: false });
 
 interface Props {
     id: string,
