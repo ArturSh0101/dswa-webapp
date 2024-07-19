@@ -8,11 +8,9 @@ import Main from "@/components/features/Main";
 const Page = () => {
     return (
         <>
-            <Navbar/>
+ 
             <Home/>
-            <Main/>
-            <Footer/>
-            <PopupWidget/>
+            
         </>
     );
 };
