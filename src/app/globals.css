@@ -154,12 +154,12 @@ abbr[title] {
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #719BFF;
+  background: black;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(129 140 248);
+  background: black;
 }
 /*<<<<<<< Updated upstream
 =======*/
@@ -192,57 +192,6 @@ abbr[title] {
 }
 
 
-.div1-homeinfo{
-  width: 40%;
-  margin-left: 20%;
-  margin-top: 120px;
-  font-family: "Gill Sans", sans-serif;
-}
-
-.div1-homeinfo>h1{
-  font-size: 40px;
-  font-weight: 700;
-}
-
-.div1-homeinfo>.p-homeinfo-1-1{
-  font-size: 25px;
-}
-
-.btn-homeinfo{
-  background-color: black;
-  color: #fff;
-  border-radius: 25px;
-  padding: 10px 30px 10px 30px;
-  margin-top: 30px;
-  font-size: 17px;
-  font-weight: 300;
-  border: 3px solid black;
-  margin-left: 5%;
-}
-
-.btn-homeinfo:hover{
-  background-color: #fff;
-  color: black;
-}
-
-.video-div-homeinfo>h2{
-  font-size: 40px;
-  margin-top: 100px;
-  text-align: center;
-  font-weight: 50;
-  font-family: cursive
-}
-
-.video-div-homeinfo>h2>span{
-  font-weight: 700;
-}
-@media  screen and (max-width: 900px) {
-  .div1-homeinfo {width: 100%;
-  margin-left: 0;
-  text-align: center;
-}
-  
-}
 
 
 

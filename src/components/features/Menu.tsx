@@ -3,10 +3,11 @@ import { AppBar, Toolbar, Typography, Button, Drawer, List, ListItem, IconButton
 import { Menu as MenuIcon, Close as CloseIcon } from '@mui/icons-material';
 import { styled } from '@mui/system';
 import { grey } from '@mui/material/colors';
-import Logo from '@/assets/svg/logo';
+import Logo from '@/assets/svg/logo'; // Ensure the correct path to your Logo component
 
 const Menu = () => {
-  const isDesktop = useMediaQuery('(min-width:900px)');
+  const isLargeScreen = useMediaQuery('(min-width:1200px)');
+  const isTablet = useMediaQuery('(min-width:900px) and (max-width:1199px)');
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleDrawer = () => {
@@ -17,7 +18,25 @@ const Menu = () => {
 
   return (
     <header>
-      {isDesktop ? (
+      {isLargeScreen ? (
+        <StyledAppBar position="sticky">
+          <StyledToolbar>
+          <StyledTool>
+            <Logo />
+            <StyledTypography variant="h6">
+              Diginnovain
+            </StyledTypography>
+            </StyledTool>
+            <Box sx={{ flexGrow: 1 }} />
+            {menuItems.map((item) => (
+              <MenuItem key={item}>{item}</MenuItem>
+            ))}
+            <StyledButton variant="outlined" sx={{ marginLeft: '4.5rem' }}>
+              REQUEST DEMO
+            </StyledButton>
+          </StyledToolbar>
+        </StyledAppBar>
+      ) : isTablet ? (
         <StyledAppBar position="static">
           <StyledToolbar>
             <Logo />
@@ -28,31 +47,34 @@ const Menu = () => {
             {menuItems.map((item) => (
               <MenuItem key={item}>{item}</MenuItem>
             ))}
-            <StyledButton variant="outlined">Request Demo</StyledButton>
+            <StyledButton variant="outlined">REQUEST DEMO</StyledButton>
           </StyledToolbar>
         </StyledAppBar>
       ) : (
         <StyledAppBar position="sticky">
           <StyledToolbar>
-            <Logo />
-            <StyledTypography variant="h6">
-              Diginnovain
-            </StyledTypography>
+            <StyledTool>
+              <Logo />
+              <StyledTypography variant="h6">
+                Diginnovain
+              </StyledTypography>
+            </StyledTool>
             <IconButton color="inherit" onClick={toggleDrawer} sx={{ marginLeft: 'auto' }}>
               {isOpen ? <CloseIcon /> : <MenuIcon />}
             </IconButton>
           </StyledToolbar>
-          <Drawer anchor="top" open={isOpen} onClose={toggleDrawer}>
+          <Drawer anchor="right" open={isOpen} onClose={toggleDrawer}>
             <StyledDrawerBox
-              role="presentation"
               onClick={toggleDrawer}
               onKeyDown={toggleDrawer}
             >
               <StyledDrawerHeader>
-                <Logo />
-                <StyledDrawerTypography variant="h6">
-                  Diginnovain
-                </StyledDrawerTypography>
+                <StyledTool>
+                  <Logo />
+                  <StyledDrawerTypography variant="h6">
+                    Diginnovain
+                  </StyledDrawerTypography>
+                </StyledTool>
                 <IconButton color="inherit" onClick={toggleDrawer}>
                   <CloseIcon />
                 </IconButton>
@@ -64,7 +86,7 @@ const Menu = () => {
                   </ListItem>
                 ))}
                 <ListItem>
-                  <StyledButton variant="contained">Request Demo</StyledButton>
+                  <StyledButton variant="outlined">REQUEST DEMO</StyledButton>
                 </ListItem>
               </List>
             </StyledDrawerBox>
@@ -75,7 +97,7 @@ const Menu = () => {
   );
 };
 
-const StyledAppBar = styled(AppBar)({
+const StyledAppBar = styled(AppBar)(({ theme }) => ({
   backgroundColor: 'white',
   color: 'black',
   height: '80px',
@@ -83,35 +105,43 @@ const StyledAppBar = styled(AppBar)({
   boxShadow: 'none',
   fontFamily: 'sans-serif',
   width: '80%',
-  boxSizing: 'border-box', 
-});
+  boxSizing: 'border-box',
+  [theme.breakpoints.down('md')]: {
+    width: '100%',
+    height: 'auto',
+  },
+}));
 
-const StyledToolbar = styled(Toolbar)({
+const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',
   width: '100%',
   boxSizing: 'border-box',
-});
+  [theme.breakpoints.down('md')]: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+}));
 
-const StyledTypography = styled(Typography)({
-  flexGrow: 1,
-  marginLeft: '5px',
-  width: '20px',
+const StyledTypography = styled(Typography)(({ theme }) => ({
+  marginLeft: '0.05rem',
   fontSize: '30px',
   fontWeight: 600,
-  textAlign: 'center',
+  textAlign: 'left',
   lineHeight: '80px',
   color: 'black',
   fontFamily: 'sans-serif',
-  boxSizing: 'border-box', 
-});
+  boxSizing: 'border-box',
+  [theme.breakpoints.down('md')]: {
+    fontSize: '24px',
+    lineHeight: '40px',
+  },
+}));
 
-const StyledButton = styled(Button)({
-  marginLeft: '6%',
-  marginTop: '10px',
-  borderRadius: '18px',
-  padding: '10px 15px',
+const StyledButton = styled(Button)(({ theme }) => ({
+  borderRadius: '25px',
+  padding: '10px 20px',
   backgroundColor: 'white',
   fontFamily: 'Ubuntu, Arial, sans-serif',
   fontSize: '12px',
@@ -119,14 +149,19 @@ const StyledButton = styled(Button)({
   color: grey[900],
   borderColor: grey[900],
   borderWidth: '2px',
-  boxSizing: 'border-box', 
+  boxSizing: 'border-box',
   transition: 'background-color 0.3s, color 0.3s, border-color 0.3s',
   '&:hover': {
     backgroundColor: 'black',
     color: 'white',
     borderColor: 'black',
+    borderWidth: '2px',
   },
-});
+  [theme.breakpoints.down('md')]: {
+    width: '100%',
+    margin: '10px 0',
+  },
+}));
 
 const StyledDrawerBox = styled(Box)({
   width: 'auto',
@@ -145,7 +180,7 @@ const StyledDrawerHeader = styled(Box)({
   padding: '10px',
   fontFamily: 'sans-serif',
   border: 'none',
-  boxSizing: 'border-box', 
+  boxSizing: 'border-box',
 });
 
 const StyledDrawerTypography = styled(Typography)({
@@ -153,31 +188,46 @@ const StyledDrawerTypography = styled(Typography)({
   fontWeight: 600,
   color: 'black',
   fontFamily: 'sans-serif',
-  boxSizing: 'border-box', 
+  boxSizing: 'border-box',
 });
 
 const StyledMenuItem = styled(Typography)({
   fontFamily: 'Ubuntu, Arial, sans-serif',
   fontSize: '16px',
-  marginTop: '10px',
+  marginLeft: '1rem',
   color: 'black',
   boxSizing: 'border-box',
+  cursor:'pointer'
 });
 
-const MenuItem = styled(Box)({
+const MenuItem = styled(Box)(({ theme }) => ({
   fontFamily: 'Ubuntu, Arial, sans-serif',
   fontSize: '16px',
   fontWeight: 600,
-  marginTop: '10px',
+  marginLeft: '1rem',
   color: 'black',
-  marginLeft: '6%',
   cursor: 'pointer',
   boxSizing: 'border-box',
-  transition: 'none',
   '&:hover': {
     backgroundColor: 'white',
     color: 'black',
   },
+  [theme.breakpoints.up('lg')]: {
+    marginLeft: '4.5rem',
+  },
+  [theme.breakpoints.down('md')]: {
+    marginLeft: '0',
+    width: '100%',
+    textAlign: 'left',
+    padding: '10px 0',
+  },
+}));
+
+const StyledTool = styled(Box)({
+  display: 'flex',
+  justifyContent: 'flex-start',
+  alignItems: 'center',
+  gap: '1rem',
 });
 
 export default Menu;
