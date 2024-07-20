@@ -16,7 +16,7 @@ const Menu = () => {
   const menuItems = ['Home', 'About us', 'Product', 'Advantages'];
 
   return (
-    <div>
+    <header>
       {isDesktop ? (
         <StyledAppBar position="static">
           <StyledToolbar>
@@ -26,9 +26,9 @@ const Menu = () => {
             </StyledTypography>
             <Box sx={{ flexGrow: 1 }} />
             {menuItems.map((item) => (
-              <MenuItem key={item} color="inherit">{item}</MenuItem>
+              <MenuItem key={item}>{item}</MenuItem>
             ))}
-            <StyledButton variant="outlined" sx={{ color: grey[900], borderColor: grey[900] }}>Request Demo</StyledButton>
+            <StyledButton variant="outlined">Request Demo</StyledButton>
           </StyledToolbar>
         </StyledAppBar>
       ) : (
@@ -64,14 +64,14 @@ const Menu = () => {
                   </ListItem>
                 ))}
                 <ListItem>
-                  <StyledButton variant="outlined" >Request Demo</StyledButton>
+                  <StyledButton variant="contained">Request Demo</StyledButton>
                 </ListItem>
               </List>
             </StyledDrawerBox>
           </Drawer>
         </StyledAppBar>
       )}
-    </div>
+    </header>
   );
 };
 
@@ -83,6 +83,7 @@ const StyledAppBar = styled(AppBar)({
   boxShadow: 'none',
   fontFamily: 'sans-serif',
   width: '80%',
+  boxSizing: 'border-box', 
 });
 
 const StyledToolbar = styled(Toolbar)({
@@ -90,35 +91,40 @@ const StyledToolbar = styled(Toolbar)({
   justifyContent: 'space-between',
   alignItems: 'center',
   width: '100%',
+  boxSizing: 'border-box',
 });
 
 const StyledTypography = styled(Typography)({
   flexGrow: 1,
-  marginLeft: '8px',
+  marginLeft: '5px',
+  width: '20px',
   fontSize: '30px',
   fontWeight: 600,
   textAlign: 'center',
   lineHeight: '80px',
   color: 'black',
   fontFamily: 'sans-serif',
+  boxSizing: 'border-box', 
 });
 
 const StyledButton = styled(Button)({
   marginLeft: '6%',
-  marginTop:'center',
+  marginTop: '10px',
   borderRadius: '18px',
   padding: '10px 15px',
   backgroundColor: 'white',
-  fontFamily: 'Ubuntu,Arial, sans-serif',
-  fontSize: '10px',
-  fontWeight:800,
+  fontFamily: 'Ubuntu, Arial, sans-serif',
+  fontSize: '12px',
+  fontWeight: 800,
   color: grey[900],
   borderColor: grey[900],
   borderWidth: '2px',
+  boxSizing: 'border-box', 
+  transition: 'background-color 0.3s, color 0.3s, border-color 0.3s',
   '&:hover': {
     backgroundColor: 'black',
     color: 'white',
-    borderColor : 'black'
+    borderColor: 'black',
   },
 });
 
@@ -129,6 +135,7 @@ const StyledDrawerBox = styled(Box)({
   color: 'black',
   fontFamily: 'sans-serif',
   border: 'none',
+  boxSizing: 'border-box',
 });
 
 const StyledDrawerHeader = styled(Box)({
@@ -138,6 +145,7 @@ const StyledDrawerHeader = styled(Box)({
   padding: '10px',
   fontFamily: 'sans-serif',
   border: 'none',
+  boxSizing: 'border-box', 
 });
 
 const StyledDrawerTypography = styled(Typography)({
@@ -145,31 +153,31 @@ const StyledDrawerTypography = styled(Typography)({
   fontWeight: 600,
   color: 'black',
   fontFamily: 'sans-serif',
+  boxSizing: 'border-box', 
 });
 
 const StyledMenuItem = styled(Typography)({
-  fontFamily: 'Ubuntu,Arial, sans-serif',
-  fontSize: '14px',
+  fontFamily: 'Ubuntu, Arial, sans-serif',
+  fontSize: '16px',
   marginTop: '10px',
   color: 'black',
+  boxSizing: 'border-box',
+});
+
+const MenuItem = styled(Box)({
+  fontFamily: 'Ubuntu, Arial, sans-serif',
+  fontSize: '16px',
+  fontWeight: 600,
+  marginTop: '10px',
+  color: 'black',
+  marginLeft: '6%',
+  cursor: 'pointer',
+  boxSizing: 'border-box',
+  transition: 'none',
   '&:hover': {
     backgroundColor: 'white',
     color: 'black',
   },
 });
-
-const MenuItem = styled(Box)({
-  fontFamily: 'Ubuntu,Arial, sans-serif',
-  fontSize: '14px',
-  fontWeight:600,
-  marginTop: '10px',
-  color: 'black',
-  marginLeft:'6%',
-  cursor:'pointer',
-  '&:hover': {
-    backgroundColor: 'white',
-    color: 'black',
-  },
-})
 
 export default Menu;
