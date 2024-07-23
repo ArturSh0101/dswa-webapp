@@ -5,9 +5,10 @@ import Homeinfo from "./Homeinfo";
 
 
 //>>>>>>> Stashed changes
-
-import Video from "@/components/features/Video";
 import Menu from "./Menu";
+import { Box } from '@mui/material';
+import { styled } from '@mui/system';
+
 
 const Home: React.FC = () => {
 //<<<<<<< Updated upstream
@@ -36,12 +37,16 @@ const Home: React.FC = () => {
 //    );
 //=======>
   return (
-    <>
+    <StyledBox>
       <Menu/>
       <Homeinfo/>
-    </>
+    </StyledBox>
   );
-
 };
+
+const StyledBox = styled(Box)({
+  backgroundImage: 'url(https://static.tildacdn.net/tild3432-3066-4263-b862-393361653266/shape_blur_center.png)',
+  backgroundSize:'100%',
+})
 
 export default Home;

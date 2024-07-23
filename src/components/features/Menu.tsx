@@ -3,7 +3,7 @@ import { AppBar, Toolbar, Typography, Button, Drawer, List, ListItem, IconButton
 import { Menu as MenuIcon, Close as CloseIcon } from '@mui/icons-material';
 import { styled } from '@mui/system';
 import { grey } from '@mui/material/colors';
-import Logo from '@/assets/svg/logo'; // Ensure the correct path to your Logo component
+import Logo from '@/assets/svg/logo'; 
 
 const Menu = () => {
   const isLargeScreen = useMediaQuery('(min-width:1200px)');
@@ -16,82 +16,79 @@ const Menu = () => {
 
   const menuItems = ['Home', 'About us', 'Product', 'Advantages'];
 
+  let appBarContent;
+
+  if (isLargeScreen) {
+    appBarContent = (
+      <StyledToolbar>
+        <StyledTool>
+          <Logo />
+          <StyledTypography variant="h6">Diginnovain</StyledTypography>
+        </StyledTool>
+        <Box sx={{ flexGrow: 1 }} />
+        {menuItems.map((item) => (
+          <MenuItem key={item}>{item}</MenuItem>
+        ))}
+        <StyledButton variant="outlined" sx={{ marginLeft: '4.5rem' }}>
+          REQUEST DEMO
+        </StyledButton>
+      </StyledToolbar>
+    );
+  } else if (isTablet) {
+    appBarContent = (
+      <StyledToolbar>
+        <Logo />
+        <StyledTypography variant="h6">Diginnovain</StyledTypography>
+        <Box sx={{ flexGrow: 1 }} />
+        {menuItems.map((item) => (
+          <MenuItem key={item}>{item}</MenuItem>
+        ))}
+        <StyledButton variant="outlined">REQUEST DEMO</StyledButton>
+      </StyledToolbar>
+    );
+  } else {
+    appBarContent = (
+      <StyledToolbar>
+        <StyledTool>
+          <Logo />
+          <StyledTypography variant="h6">Diginnovain</StyledTypography>
+        </StyledTool>
+        <IconButton color="inherit" onClick={toggleDrawer} sx={{ marginLeft: 'auto' }}>
+          {isOpen ? <CloseIcon /> : <MenuIcon />}
+        </IconButton>
+      </StyledToolbar>
+    );
+  }
+
   return (
-    <header>
-      {isLargeScreen ? (
-        <StyledAppBar position="sticky">
-          <StyledToolbar>
-          <StyledTool>
-            <Logo />
-            <StyledTypography variant="h6">
-              Diginnovain
-            </StyledTypography>
-            </StyledTool>
-            <Box sx={{ flexGrow: 1 }} />
-            {menuItems.map((item) => (
-              <MenuItem key={item}>{item}</MenuItem>
-            ))}
-            <StyledButton variant="outlined" sx={{ marginLeft: '4.5rem' }}>
-              REQUEST DEMO
-            </StyledButton>
-          </StyledToolbar>
-        </StyledAppBar>
-      ) : isTablet ? (
-        <StyledAppBar position="static">
-          <StyledToolbar>
-            <Logo />
-            <StyledTypography variant="h6">
-              Diginnovain
-            </StyledTypography>
-            <Box sx={{ flexGrow: 1 }} />
-            {menuItems.map((item) => (
-              <MenuItem key={item}>{item}</MenuItem>
-            ))}
-            <StyledButton variant="outlined">REQUEST DEMO</StyledButton>
-          </StyledToolbar>
-        </StyledAppBar>
-      ) : (
-        <StyledAppBar position="sticky">
-          <StyledToolbar>
-            <StyledTool>
-              <Logo />
-              <StyledTypography variant="h6">
-                Diginnovain
-              </StyledTypography>
-            </StyledTool>
-            <IconButton color="inherit" onClick={toggleDrawer} sx={{ marginLeft: 'auto' }}>
-              {isOpen ? <CloseIcon /> : <MenuIcon />}
-            </IconButton>
-          </StyledToolbar>
-          <Drawer anchor="right" open={isOpen} onClose={toggleDrawer}>
-            <StyledDrawerBox
-              onClick={toggleDrawer}
-              onKeyDown={toggleDrawer}
-            >
-              <StyledDrawerHeader>
-                <StyledTool>
-                  <Logo />
-                  <StyledDrawerTypography variant="h6">
-                    Diginnovain
-                  </StyledDrawerTypography>
-                </StyledTool>
-                <IconButton color="inherit" onClick={toggleDrawer}>
-                  <CloseIcon />
-                </IconButton>
-              </StyledDrawerHeader>
-              <List>
-                {menuItems.map((item) => (
-                  <ListItem key={item}>
-                    <StyledMenuItem variant="body1">{item}</StyledMenuItem>
-                  </ListItem>
-                ))}
-                <ListItem>
-                  <StyledButton variant="outlined">REQUEST DEMO</StyledButton>
+    <header style={{ position: 'sticky', top: 0, left: 0 }}>
+      <StyledAppBar position="sticky">
+        {appBarContent}
+      </StyledAppBar>
+      {!isLargeScreen && !isTablet && (
+        <Drawer anchor="right" open={isOpen} onClose={toggleDrawer}>
+          <StyledDrawerBox onClick={toggleDrawer} onKeyDown={toggleDrawer}>
+            <StyledDrawerHeader>
+              <StyledTool>
+                <Logo />
+                <StyledDrawerTypography variant="h6">Diginnovain</StyledDrawerTypography>
+              </StyledTool>
+              <IconButton color="inherit" onClick={toggleDrawer}>
+                <CloseIcon />
+              </IconButton>
+            </StyledDrawerHeader>
+            <List>
+              {menuItems.map((item) => (
+                <ListItem key={item}>
+                  <StyledMenuItem variant="body1">{item}</StyledMenuItem>
                 </ListItem>
-              </List>
-            </StyledDrawerBox>
-          </Drawer>
-        </StyledAppBar>
+              ))}
+              <ListItem>
+                <StyledButton variant="outlined">REQUEST DEMO</StyledButton>
+              </ListItem>
+            </List>
+          </StyledDrawerBox>
+        </Drawer>
       )}
     </header>
   );
@@ -103,9 +100,12 @@ const StyledAppBar = styled(AppBar)(({ theme }) => ({
   height: '80px',
   margin: '0 auto',
   boxShadow: 'none',
-  fontFamily: 'sans-serif',
+  fontFamily: "'Ubuntu', Arial, sans-serif",
   width: '80%',
   boxSizing: 'border-box',
+  position: 'sticky',
+  top: 0,
+  zIndex: 1100,
   [theme.breakpoints.down('md')]: {
     width: '100%',
     height: 'auto',
@@ -131,7 +131,7 @@ const StyledTypography = styled(Typography)(({ theme }) => ({
   textAlign: 'left',
   lineHeight: '80px',
   color: 'black',
-  fontFamily: 'sans-serif',
+  fontFamily: "'Ubuntu', Arial, sans-serif",
   boxSizing: 'border-box',
   [theme.breakpoints.down('md')]: {
     fontSize: '24px',
@@ -143,7 +143,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
   borderRadius: '25px',
   padding: '10px 20px',
   backgroundColor: 'white',
-  fontFamily: 'Ubuntu, Arial, sans-serif',
+  fontFamily: "'Ubuntu', Arial, sans-serif",
   fontSize: '12px',
   fontWeight: 800,
   color: grey[900],
@@ -168,7 +168,7 @@ const StyledDrawerBox = styled(Box)({
   padding: 2,
   backgroundColor: 'white',
   color: 'black',
-  fontFamily: 'sans-serif',
+  fontFamily: "'Ubuntu', Arial, sans-serif",
   border: 'none',
   boxSizing: 'border-box',
 });
@@ -178,7 +178,7 @@ const StyledDrawerHeader = styled(Box)({
   justifyContent: 'space-between',
   alignItems: 'center',
   padding: '10px',
-  fontFamily: 'sans-serif',
+  fontFamily: "'Ubuntu', Arial, sans-serif",
   border: 'none',
   boxSizing: 'border-box',
 });
@@ -187,21 +187,21 @@ const StyledDrawerTypography = styled(Typography)({
   fontSize: '20px',
   fontWeight: 600,
   color: 'black',
-  fontFamily: 'sans-serif',
+  fontFamily: "'Ubuntu', Arial, sans-serif",
   boxSizing: 'border-box',
 });
 
 const StyledMenuItem = styled(Typography)({
-  fontFamily: 'Ubuntu, Arial, sans-serif',
+  fontFamily: "'Ubuntu', Arial, sans-serif",
   fontSize: '16px',
   marginLeft: '1rem',
   color: 'black',
   boxSizing: 'border-box',
-  cursor:'pointer'
+  cursor: 'pointer',
 });
 
 const MenuItem = styled(Box)(({ theme }) => ({
-  fontFamily: 'Ubuntu, Arial, sans-serif',
+  fontFamily: "'Ubuntu', Arial, sans-serif",
   fontSize: '16px',
   fontWeight: 600,
   marginLeft: '1rem',
@@ -216,7 +216,7 @@ const MenuItem = styled(Box)(({ theme }) => ({
     marginLeft: '4.5rem',
   },
   [theme.breakpoints.down('md')]: {
-    marginLeft: '0',
+    marginLeft: '3rem',
     width: '100%',
     textAlign: 'left',
     padding: '10px 0',
