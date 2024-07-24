@@ -1,14 +1,15 @@
 "use client";
 //<<<<<<< Updated upstream
 //=======
-import Homeinfo from "./Homeinfo";
+
 
 
 //>>>>>>> Stashed changes
-import Menu from "./Menu";
 import { Box } from '@mui/material';
 import { styled } from '@mui/system';
-
+import Menu from "./Menu";
+import Homeinfo from "./Homeinfo";
+import Homefooter from './Homefooter';
 
 const Home: React.FC = () => {
 //<<<<<<< Updated upstream
@@ -37,16 +38,20 @@ const Home: React.FC = () => {
 //    );
 //=======>
   return (
+    <div>
     <StyledBox>
       <Menu/>
       <Homeinfo/>
+      <Homefooter/>
     </StyledBox>
+    </div>
   );
 };
 
 const StyledBox = styled(Box)({
   backgroundImage: 'url(https://static.tildacdn.net/tild3432-3066-4263-b862-393361653266/shape_blur_center.png)',
   backgroundSize:'100%',
+  backgroundRepeat:'none'
 })
 
 export default Home;

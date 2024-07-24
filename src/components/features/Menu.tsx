@@ -61,7 +61,7 @@ const Menu = () => {
   }
 
   return (
-    <header style={{ position: 'sticky', top: 0, left: 0 }}>
+    <header style={{ position: 'sticky', top: 0, left: 0, zIndex: 1000 }}>
       <StyledAppBar position="sticky">
         {appBarContent}
       </StyledAppBar>
