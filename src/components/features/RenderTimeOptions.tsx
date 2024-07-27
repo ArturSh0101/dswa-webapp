@@ -1,46 +1,69 @@
-const RenderTimeOptions = ({ setView, handleTimeClick, hours }: any) => {
+import React from 'react';
+import { Box, Button, Typography } from '@mui/material';
+import { styled, Theme } from '@mui/system';
+
+interface RenderTimeOptionsProps {
+  setView: (view: number) => void;
+  handleTimeClick: (time: string) => void;
+  hours: string[];
+}
+
+const RenderTimeOptions: React.FC<RenderTimeOptionsProps> = ({ setView, handleTimeClick, hours }) => {
   return (
-    <div className=" flex flex-col  overflow-hidden left-0 w-full sm:w-[350px] min-h-[250px] h-[450px] border border-gray-300 dark:border-gray-800 bg-gray-50 p-6 shadow-2xl rounded-md sm:max-h-[calc(100vh-120px)]">
-      <div
-        onClick={() => setView(0)}
-        className="absolute w-6 h-6 right-[8px] top-[6px] text-gray-500 cursor-pointer"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-6 h-6"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>{" "}
-      </div>
-      <h2 className="mb-3">Select a Time:</h2>
-      <div className="overflow-scroll flex flex-col gap-3">
-        {hours.map((timeOption: string, index: number) => (
-          <div
-            className="w-full text-center py-2 cursor-pointer text-white bg-[#719BFF] hover:bg-blue-500 duration-200  "
-            key={index}
-            onClick={() => handleTimeClick(timeOption)}
-          >
-            {timeOption}
-          </div>
+    <StyledOptionsContainer>
+      <Typography variant="h6">Select a Time:</Typography>
+      <StyledTimeList>
+        {hours.map((hour) => (
+          <StyledTimeButton key={hour} onClick={() => handleTimeClick(hour)}>
+            {hour}
+          </StyledTimeButton>
         ))}
-      </div>
-      <div
-        className="px-7 py-3 mt-3 w-min  text-red-600 rounded-md border-red-600 border focus:outline-none cursor-pointer select-none"
-        onClick={() => setView(1)}
-      >
-        Back
-      </div>
-    </div>
+      </StyledTimeList>
+      <StyledBackButton onClick={() => setView(1)}>Back</StyledBackButton>
+    </StyledOptionsContainer>
   );
 };
+
+const StyledOptionsContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+  backgroundColor: 'white',
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  textAlign: 'center',
+  width: '300px',
+  maxHeight: '400px',
+  overflowY: 'auto',
+}));
+
+const StyledTimeList = styled(Box)({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+  marginTop: '10px',
+});
+
+const StyledTimeButton = styled(Button)({
+  backgroundColor: 'black',
+  color: 'white',
+  padding: '10px',
+  textTransform: 'none',
+  '&:hover': {
+    backgroundColor: 'white',
+    color: 'black',
+    borderColor: 'black',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+  },
+});
+
+const StyledBackButton = styled(Button)(({ theme }: { theme: Theme }) => ({
+  marginTop: theme.spacing(2),
+  color: 'red',
+  borderColor: 'red',
+  textTransform: 'none',
+  '&:hover': {
+    backgroundColor: 'white',
+    borderColor: 'red',
+  },
+}));
 
 export default RenderTimeOptions;

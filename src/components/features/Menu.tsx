@@ -3,16 +3,18 @@ import { AppBar, Toolbar, Typography, Button, Drawer, List, ListItem, IconButton
 import { Menu as MenuIcon, Close as CloseIcon } from '@mui/icons-material';
 import { styled } from '@mui/system';
 import { grey } from '@mui/material/colors';
-import Logo from '@/assets/svg/logo'; 
+import Logo from '@/assets/svg/logo';
 
-const Menu = () => {
+interface MenuProps {
+  funOpen: () => void;
+}
+
+const Menu: React.FC<MenuProps> = ({ funOpen }) => {
   const isLargeScreen = useMediaQuery('(min-width:1200px)');
   const isTablet = useMediaQuery('(min-width:900px) and (max-width:1199px)');
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleDrawer = () => {
-    setIsOpen(!isOpen);
-  };
+  const toggleDrawer = () => setIsOpen(!isOpen);
 
   const menuItems = ['Home', 'About us', 'Product', 'Advantages'];
 
@@ -29,7 +31,7 @@ const Menu = () => {
         {menuItems.map((item) => (
           <MenuItem key={item}>{item}</MenuItem>
         ))}
-        <StyledButton variant="outlined" sx={{ marginLeft: '4.5rem' }}>
+        <StyledButton variant="outlined" sx={{ marginLeft: '4.5rem' }} onClick={funOpen}>
           REQUEST DEMO
         </StyledButton>
       </StyledToolbar>
@@ -43,7 +45,7 @@ const Menu = () => {
         {menuItems.map((item) => (
           <MenuItem key={item}>{item}</MenuItem>
         ))}
-        <StyledButton variant="outlined">REQUEST DEMO</StyledButton>
+        <StyledButton variant="outlined" onClick={funOpen}>REQUEST DEMO</StyledButton>
       </StyledToolbar>
     );
   } else {
@@ -84,7 +86,7 @@ const Menu = () => {
                 </ListItem>
               ))}
               <ListItem>
-                <StyledButton variant="outlined">REQUEST DEMO</StyledButton>
+                <StyledButton variant="outlined" onClick={funOpen}>REQUEST DEMO</StyledButton>
               </ListItem>
             </List>
           </StyledDrawerBox>
@@ -94,8 +96,9 @@ const Menu = () => {
   );
 };
 
-const StyledAppBar = styled(AppBar)(({ theme }) => ({
-  backgroundColor: 'white',
+const StyledAppBar = styled(Box)(({ theme }) => ({
+  backgroundColor: 'transparent',
+  backgroundImage: 'linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%)',
   color: 'black',
   height: '80px',
   margin: '0 auto',

@@ -113,6 +113,7 @@ const StyledLink = styled('a')({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
+  cursor:'pointer',
   '&:hover': {
     color: '#333',
   },
@@ -121,13 +122,11 @@ const StyledLink = styled('a')({
 const StyledHeading = styled(Typography)({
   fontWeight: 'bold',
   marginBottom: '10px',
-  '&:hover': {
-    color: '#333',
-  },
 });
 
 const StyledParagraph = styled(Typography)({
   marginBottom: '5px',
+  cursor:'pointer',
   '&:hover': {
     color: '#333',
   },

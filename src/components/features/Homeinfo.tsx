@@ -1,8 +1,10 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { Container, Typography, Button, Box } from '@mui/material';
 import { styled } from '@mui/system';
+import RequestDemoForm from './RequestDemoForm';
 
 const Homeinfo = () => {
+
   return (
     <StyledContainer>
       <StyledParentBox>
