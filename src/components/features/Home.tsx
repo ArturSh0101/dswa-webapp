@@ -1,94 +1,89 @@
 "use client";
 
-import React, { useState, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Box } from '@mui/material';
 import { styled } from '@mui/system';
 import Menu from './Menu';
 import Homeinfo from './Homeinfo';
 import Homefooter from './Homefooter';
+import Chat from './Chat';
+import {Openchat }from './Openchat';
 import AddWeekNumber from './AddWeekNumber';
-import RenderTimeOptions from '@/components/features/RenderTimeOptions';
+import RenderTimeOptions from './RenderTimeOptions';
 import RequestDemoForm from './RequestDemoForm';
-import { navigation } from '@/utils/constants';
-import Hours from '@/utils/helpers/hours';
+import ThankYouMessage from './ThankYouMessage';
 
 const Home: React.FC = () => {
-  const [checkedLink, setCheckedLink] = useState('home');
-  const [view, setView] = useState<number>(0);
-  const [date, setDate] = useState<Date>(new Date());
-  const [hours, setHours] = useState<any[]>([]);
+  const [view, setView] = useState<number>(0); // 0: none, 1: Openchat, 2: AddWeekNumber, 3: RenderTimeOptions, 4: RequestDemoForm, 5: ThankYouMessage
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [hours, setHours] = useState<string[]>([]);
+  const modalRef = useRef<HTMLDivElement | null>(null);
 
-  useLayoutEffect(() => {
-    const windowScrollPosition = window.scrollY;
-    navigation.forEach(({ link }: { link: string }) => {
-      const element = document.getElementById(link);
-      if (element) {
-        if (windowScrollPosition >= element.offsetTop - 86) {
-          if (checkedLink !== link) setCheckedLink(link);
-          return;
-        }
-      }
-    });
-  }, [checkedLink]);
+  const handleChatOpen = () => {
+    setView(1); // Show Openchat when the chat icon is clicked
+  };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const windowScrollPosition = window.scrollY;
-      for (let i = navigation.length - 1; i >= 0; i--) {
-        const element = document.getElementById(navigation[i].link);
-        if (element && windowScrollPosition >= element.offsetTop - 86) {
-          setCheckedLink(navigation[i].link);
-          return;
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  const handleRequestDemo = () => {
+    setView(2); // Show AddWeekNumber when Request Demo is clicked
+  };
 
-  const funOpen = () => setView(view === 1 ? 0 : 1);
-
-  const handleDateClick = (date: any) => {
-    const newDate = new Date(date);
-    const result = Hours.find((i: any) => i.index === newDate.getDay());
-    setHours(result.arr);
-    setDate(date);
-    setView(2);
+  const handleDateClick = (date: Date) => {
+    setSelectedDate(date);
+    const availableHours = ['10:00 AM', '11:00 AM', '01:00 PM', '03:00 PM']; // Example times
+    setHours(availableHours);
+    setView(3); // Switch to RenderTimeOptions view
   };
 
   const handleTimeClick = (time: string) => {
-    const item = +time.split(":")[0];
-    const x = new Date(date);
-    x.setHours(item);
-    setDate(x);
-    setView(3);
+    console.log(`Selected time: ${time}`);
+    setView(4); // Switch to RequestDemoForm view
   };
+
+  const handleSendClick = () => {
+    setView(5); // Switch to ThankYouMessage view
+  };
+
+  const handleClose = () => {
+    setView(0); // Close the modal
+  };
+
+  // Close the modal if clicked outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+        handleClose();
+      }
+    };
+
+    if (view !== 0) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [view]);
 
   return (
     <div>
-      <header style={{ position: 'sticky', top: 0, left: 0, zIndex: 1000 }}>
-        <Menu funOpen={funOpen} />
-      </header>
+      <Menu funOpen={handleRequestDemo} />
       <StyledBox>
         <Homeinfo />
-        {view === 1 && (
-          <StyledCalendarContainer>
-            <AddWeekNumber onDateClick={handleDateClick} />
-          </StyledCalendarContainer>
-        )}
+        <Homefooter />
       </StyledBox>
-      <Homefooter />
-      {view === 2 && (
-        <StyledOptionsContainer>
-          <RenderTimeOptions setView={setView} handleTimeClick={handleTimeClick} hours={hours} />
-        </StyledOptionsContainer>
-      )}
-      {view === 3 && (
-        <StyledFormContainer>
-          <RequestDemoForm date={date} setView={setView} />
-        </StyledFormContainer>
+
+      <Chat onClick={handleChatOpen} />
+
+      {view !== 0 && (
+        <StyledOverlay>
+          <StyledModalContent ref={modalRef}>
+            {view === 1 && <Openchat />}
+            {view === 2 && <AddWeekNumber onDateClick={handleDateClick} />}
+            {view === 3 && <RenderTimeOptions setView={setView} handleTimeClick={handleTimeClick} hours={hours} />}
+            {view === 4 && <RequestDemoForm date={selectedDate!} setView={setView} onSendClick={handleSendClick} />}
+            {view === 5 && <ThankYouMessage setView={setView} />}
+          </StyledModalContent>
+        </StyledOverlay>
       )}
     </div>
   );
@@ -97,53 +92,30 @@ const Home: React.FC = () => {
 const StyledBox = styled(Box)({
   backgroundImage: 'url(https://static.tildacdn.net/tild3432-3066-4263-b862-393361653266/shape_blur_center.png)',
   backgroundSize: '100%',
-  backgroundRepeat: 'none',
-  position: 'relative',
+  backgroundRepeat: 'no-repeat',
 });
 
-const StyledCalendarContainer = styled(Box)({
-  display: 'flex',
-  justifyContent: 'center',
-  alignItems: 'center',
+const StyledOverlay = styled(Box)({
   position: 'fixed',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
-  zIndex: 9999,
-  backgroundColor: 'white',
-  padding: '20px',
-  borderRadius: '8px',
-  boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)',
+  top: 0,
+  left: 0,
+  width: '100vw',
+  height: '100vh',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  zIndex: 1300,
 });
 
-const StyledOptionsContainer = styled(Box)({
-  position: 'fixed',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
-  display: 'flex',
-  justifyContent: 'center',
-  alignItems: 'center',
-  zIndex: 9999,
-  backgroundColor: 'white',
+const StyledModalContent = styled(Box)({
   padding: '20px',
   borderRadius: '8px',
-  boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)',
-});
-
-const StyledFormContainer = styled(Box)({
-  position: 'fixed',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
+  minWidth: '300px',
+  maxWidth: '600px',
   display: 'flex',
-  justifyContent: 'center',
+  flexDirection: 'column',
   alignItems: 'center',
-  zIndex: 9999,
-  backgroundColor: 'white',
-  padding: '20px',
-  borderRadius: '8px',
-  boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)',
 });
 
 export default Home;

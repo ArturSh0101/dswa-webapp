@@ -11,7 +11,7 @@ import Twitter from '@/assets/svg/twitter';
 
 const Homefooter: React.FC = () => {
   return (
-    <footer style={{ backgroundColor: 'black', width: '100%' }}>
+    <footer style={{ backgroundColor: '#212121', width: '100%' }}>
       <StyledContainer>
         <StyledLogoDiv>
           <LogoSvg />
@@ -51,7 +51,7 @@ const Homefooter: React.FC = () => {
 };
 
 const StyledContainer = styled(Container)(({ theme }) => ({
-  backgroundColor: 'black',
+  backgroundColor: '#212121',
   paddingTop: '60px',
   paddingBottom: '60px',
   width: '100%',

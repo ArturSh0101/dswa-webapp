@@ -8,9 +8,7 @@ import Main from "@/components/features/Main";
 const Page = () => {
     return (
         <>
- 
             <Home/>
-            
         </>
     );
 };

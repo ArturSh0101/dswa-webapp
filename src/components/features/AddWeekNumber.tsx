@@ -1,43 +1,41 @@
-import * as React from 'react';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import React from 'react';
+import Box from '@mui/material/Box'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
-import { Box } from '@mui/material';
-import { styled, Theme } from '@mui/system';
+import dayjs, { Dayjs } from 'dayjs';
+import { styled } from '@mui/system';
 
 interface AddWeekNumberProps {
-  onDateClick: (date: any) => void;
+  onDateClick: (date: Date) => void;
 }
 
 const AddWeekNumber: React.FC<AddWeekNumberProps> = ({ onDateClick }) => {
-  const handleDateChange = (date: any) => {
-    onDateClick(date);
+  const handleDateChange = (date: Dayjs | null) => {
+    if (date) {
+      onDateClick(date.toDate());
+    }
   };
 
   return (
-    <LocalizationProvider
-      dateAdapter={AdapterDayjs}
-      localeText={{
-        calendarWeekNumberHeaderText: '#',
-        calendarWeekNumberText: (weekNumber: any) => `${weekNumber}.`,
-      }}
-    >
-      <StyledCalendarBox>
-        <DateCalendar
-          displayWeekNumber
-          onChange={handleDateChange}
-        />
-      </StyledCalendarBox>
+    <LocalizationProvider dateAdapter={AdapterDayjs}>
+      <StyledBox>
+        <DateCalendar onChange={handleDateChange} />
+      </StyledBox>
     </LocalizationProvider>
   );
 };
 
-const StyledCalendarBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+const StyledBox = styled(Box)({
   backgroundColor: 'white',
-  padding: theme.spacing(2),
-  borderRadius: theme.shape.borderRadius,
-  position: 'relative',
-  zIndex: 9999,
-}));
+  padding: '20px',
+  borderRadius: '8px',
+  boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+  minWidth: '300px',
+  maxWidth: '600px',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+});
 
 export default AddWeekNumber;

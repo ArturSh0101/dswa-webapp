@@ -26,6 +26,7 @@
     "encoding": "^0.1.13",
     "eslint-config-next": "^13.4.19",
     "eslint-plugin-typescript": "^0.14.0",
+    "formik": "^2.4.6",
     "fs": "^0.0.1-security",
     "google-auth-library": "^9.0.0",
     "googleapis": "^126.0.1",
@@ -38,6 +39,7 @@
     "react-dom": "^18",
     "react-hook-form": "^7.43.9",
     "react-icons": "^4.11.0",
+    "sass": "^1.77.8",
     "webpack": "^5.88.2"
   },
   "devDependencies": {

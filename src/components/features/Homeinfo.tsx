@@ -1,26 +1,25 @@
-import React, {useState} from 'react';
+import React from 'react';
+import dynamic from 'next/dynamic';
 import { Container, Typography, Button, Box } from '@mui/material';
 import { styled } from '@mui/system';
-import RequestDemoForm from './RequestDemoForm';
+
+const Video = dynamic(() => import('@/assets/svg/video'), {
+  loading: () => <p>Loading...</p>,
+});
 
 const Homeinfo = () => {
-
   return (
     <StyledContainer>
       <StyledParentBox>
         <StyledBox>
-          <StyledH1Typography variant="h1">
-            Diginnovain
-          </StyledH1Typography>
+          <StyledH1Typography variant="h1">Diginnovain</StyledH1Typography>
           <StyledH5Typography variant="h5">
             Automate the Extraction, Scraping, and Structuring of Web Data.
           </StyledH5Typography>
           <StyledPTypography variant="body1" paragraph>
             Streamline your workflow by implementing automated systems to effortlessly gather, scrape, and organize data from various websites. With this approach, you can enhance efficiency and accuracy in collecting and structuring valuable information sourced from the web.
           </StyledPTypography>
-          <StyledButton variant="outlined">
-            Start Now
-          </StyledButton>
+          <StyledButton variant="outlined">Start Now</StyledButton>
         </StyledBox>
       </StyledParentBox>
       <TypographyVideo>
@@ -30,10 +29,7 @@ const Homeinfo = () => {
       </TypographyVideo>
       <StyledVideoParentBox>
         <VideoContainer>
-          <video width="auto" height="200px" controls>
-            <source src="../../../videos/howWorks.mp4" type="video/mp4" width="auto" />
-            Your browser does not support the video tag.
-          </video>
+          <Video />
         </VideoContainer>
         <StyledH2>Unlock Your English Potential</StyledH2>
         <StyledP>

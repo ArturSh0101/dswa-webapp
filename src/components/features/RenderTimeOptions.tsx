@@ -1,6 +1,6 @@
 import React from 'react';
-import { Box, Button, Typography } from '@mui/material';
-import { styled, Theme } from '@mui/system';
+import { Box, Typography, Button } from '@mui/material';
+import { styled } from '@mui/system';
 
 interface RenderTimeOptionsProps {
   setView: (view: number) => void;
@@ -10,60 +10,67 @@ interface RenderTimeOptionsProps {
 
 const RenderTimeOptions: React.FC<RenderTimeOptionsProps> = ({ setView, handleTimeClick, hours }) => {
   return (
-    <StyledOptionsContainer>
-      <Typography variant="h6">Select a Time:</Typography>
-      <StyledTimeList>
-        {hours.map((hour) => (
-          <StyledTimeButton key={hour} onClick={() => handleTimeClick(hour)}>
-            {hour}
-          </StyledTimeButton>
+    <StyledContainer>
+      <StyledHeader>
+        <Typography variant="h6">Select a Time:</Typography>
+      </StyledHeader>
+      <StyledGridContainer>
+        {hours.map((time) => (
+          <StyledButton key={time} onClick={() => handleTimeClick(time)}>
+            {time}
+          </StyledButton>
         ))}
-      </StyledTimeList>
-      <StyledBackButton onClick={() => setView(1)}>Back</StyledBackButton>
-    </StyledOptionsContainer>
+      </StyledGridContainer>
+      <StyledBackButton onClick={() => setView(0)}>Back</StyledBackButton>
+    </StyledContainer>
   );
 };
 
-const StyledOptionsContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
-  backgroundColor: 'white',
-  padding: theme.spacing(2),
-  borderRadius: theme.shape.borderRadius,
-  textAlign: 'center',
-  width: '300px',
-  maxHeight: '400px',
-  overflowY: 'auto',
-}));
-
-const StyledTimeList = styled(Box)({
+const StyledContainer = styled(Box)({
   display: 'flex',
   flexDirection: 'column',
+  alignItems: 'center',
+  padding: '20px',
+  backgroundColor: 'white',
+  borderRadius: '8px',
+  boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+  minWidth: '300px',
+  maxWidth: '400px',
+  maxHeight: '70vh', 
+  overflowY: 'auto', 
+});
+
+const StyledHeader = styled(Box)({
+  width: '100%',
+  display: 'flex',
+  justifyContent: 'center',
+  marginBottom: '20px',
+});
+
+const StyledGridContainer = styled(Box)({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))',
   gap: '10px',
-  marginTop: '10px',
+  width: '100%',
+  justifyItems: 'center',
 });
 
-const StyledTimeButton = styled(Button)({
-  backgroundColor: 'black',
-  color: 'white',
-  padding: '10px',
-  textTransform: 'none',
+const StyledButton = styled(Button)({
+  backgroundColor: '#1976d2',
+  color: '#fff',
+  minWidth: '100px',
   '&:hover': {
-    backgroundColor: 'white',
-    color: 'black',
-    borderColor: 'black',
-    borderWidth: '1px',
-    borderStyle: 'solid',
+    backgroundColor: '#1565c0',
   },
 });
 
-const StyledBackButton = styled(Button)(({ theme }: { theme: Theme }) => ({
-  marginTop: theme.spacing(2),
+const StyledBackButton = styled(Button)({
   color: 'red',
-  borderColor: 'red',
-  textTransform: 'none',
+  marginTop: '20px',
+  width: '100%',
   '&:hover': {
-    backgroundColor: 'white',
-    borderColor: 'red',
+    color: 'darkred',
   },
-}));
+});
 
 export default RenderTimeOptions;

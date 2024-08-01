@@ -14,7 +14,7 @@ const VideoComponent = () => {
 };
 
 const VideoContainer = styled(Box)(({ theme }) => ({
-  height: '316px',
+  height: '200px',
   width: '560px',
   margin: '30px auto',
   [theme.breakpoints.down('md')]: {
