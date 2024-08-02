@@ -1,8 +1,7 @@
-import * as React from "react";
-import { useState } from "react";
-import { Formik, Form, Field, FormikHelpers } from "formik";
+import React, { useState } from "react";
+import { useForm, SubmitHandler } from "react-hook-form";
 import axios from "axios";
-import "./Openchat.scss"; // Correctly import the SCSS file
+import { Box, Typography, TextField, Button } from "@mui/material";
 
 interface MyFormValues {
   fullName: string;
@@ -10,44 +9,17 @@ interface MyFormValues {
   yourMessage: string;
 }
 
-const validate = (values: MyFormValues) => {
-  const errors: Partial<MyFormValues> = {};
-
-  if (!values.fullName) {
-    errors.fullName = "Required";
-  } else if (values.fullName.length > 30) {
-    errors.fullName = "Must be 30 characters or less";
-  }
-
-  if (!values.email) {
-    errors.email = "Required";
-  } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(values.email)) {
-    errors.email = "Invalid email address";
-  }
-
-  if (!values.yourMessage) {
-    errors.yourMessage = "Required";
-  }
-
-  return errors;
-};
-
 export const Openchat: React.FC = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<MyFormValues>();
   const [isSuccess, setIsSuccess] = useState(false);
   const [message, setMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const initialValues: MyFormValues = {
-    fullName: "",
-    email: "",
-    yourMessage: "",
-  };
-
-  const onSubmit = async (
-    values: MyFormValues,
-    actions: FormikHelpers<MyFormValues>
-  ) => {
-    setIsSubmitting(true);
+  const onSubmit: SubmitHandler<MyFormValues> = async (values) => {
     try {
       const response = await axios.post(
         "https://diginnovain.com/api/mail",
@@ -68,7 +40,7 @@ export const Openchat: React.FC = () => {
       if (json.success) {
         setIsSuccess(true);
         setMessage(json.message);
-        actions.resetForm();
+        reset(); // Reset the form after successful submission
       } else {
         setIsSuccess(false);
         setMessage(json.message);
@@ -88,93 +60,147 @@ export const Openchat: React.FC = () => {
       }
 
       console.error("Submission Error:", error);
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
   return (
-    <div style={{backgroundColor:'white', width:'330px', borderRadius: '8px 8px 0 0' , position:'fixed' , top:'100px',right:'20px'}}>
-      <div className="header-container">
-        <h1>How can we help?</h1>
-        <p>We usually respond in a few hours</p>
-      </div>
+    <Box
+      sx={{
+        backgroundColor: "white",
+        width: 330,
+        borderRadius: "8px 8px 0 0",
+        position: "fixed",
+        top: 100,
+        right: 20,
+      }}
+    >
+      <Box
+        sx={{
+          backgroundColor: "#4f46e5",
+          color: "white",
+          textAlign: "center",
+          width: "100%",
+          borderRadius: "8px 8px 0 0",
+          paddingBottom: "10px",
+          height: "100px",
+          paddingTop: "20px",
+        }}
+      >
+        <Typography component="h1" sx={{ margin: 0, fontSize: "1.5rem" }}>
+          How can we help?
+        </Typography>
+        <Typography component="p" sx={{ marginTop: "5px", fontSize: "1rem" }}>
+          We usually respond in a few hours
+        </Typography>
+      </Box>
+
       {isSuccess ? (
-        <div className="success-message">
-          <h3 className="text-xl text-green-500">Message sent successfully</h3>
-          <p>{message}</p>
-          <button
-            className="mt-6 text-indigo-600 focus:outline-none"
+        <Box
+          sx={{
+            textAlign: "center",
+            padding: 20,
+            backgroundColor: "#dff0d8",
+            borderRadius: 4,
+          }}
+        >
+          <Typography variant="h6" color="green">
+            Message sent successfully
+          </Typography>
+          <Typography>{message}</Typography>
+          <Button
+            sx={{ marginTop: 2, color: "#4f46e5" }}
             onClick={() => setIsSuccess(false)}
           >
             Go back
-          </button>
-        </div>
+          </Button>
+        </Box>
       ) : (
-        <Formik
-          initialValues={initialValues}
-          validate={validate}
-          onSubmit={onSubmit}
+        <Box
+          component="form"
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          sx={{ p: 2 }}
         >
-          {({ errors, touched }) => (
-            <Form noValidate>
-              <div className="form-group">
-                <label htmlFor="fullName">Full Name</label>
-                <Field
-                  id="fullName"
-                  name="fullName"
-                  placeholder="Full Name"
-                  className={
-                    errors.fullName && touched.fullName ? "input-error" : ""
-                  }
-                />
-                {errors.fullName && touched.fullName && (
-                  <div className="error-text">{errors.fullName}</div>
-                )}
-              </div>
+          <Box sx={{ mb: 2 }}>
+            <TextField
+              fullWidth
+              label="Full Name"
+              variant="outlined"
+              {...register("fullName", {
+                required: "Required",
+                maxLength: {
+                  value: 30,
+                  message: "Must be 30 characters or less",
+                },
+              })}
+              error={!!errors.fullName}
+              helperText={errors.fullName?.message}
+            />
+          </Box>
 
-              <div className="form-group">
-                <label htmlFor="email">Email</label>
-                <Field
-                  id="email"
-                  name="email"
-                  placeholder="Email"
-                  type="email"
-                  className={errors.email && touched.email ? "input-error" : ""}
-                />
-                {errors.email && touched.email && (
-                  <div className="error-text">{errors.email}</div>
-                )}
-              </div>
+          <Box sx={{ mb: 2 }}>
+            <TextField
+              fullWidth
+              label="Email"
+              variant="outlined"
+              type="email"
+              {...register("email", {
+                required: "Required",
+                pattern: {
+                  value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i,
+                  message: "Invalid email address",
+                },
+              })}
+              error={!!errors.email}
+              helperText={errors.email?.message}
+            />
+          </Box>
 
-              <div className="form-group">
-                <label htmlFor="yourMessage">Your Message</label>
-                <Field
-                  as="textarea"
-                  id="yourMessage"
-                  name="yourMessage"
-                  placeholder="Your Message"
-                  className={
-                    errors.yourMessage && touched.yourMessage
-                      ? "input-error"
-                      : ""
-                  }
-                />
-                {errors.yourMessage && touched.yourMessage && (
-                  <div className="error-text">{errors.yourMessage}</div>
-                )}
-              </div>
+          <Box sx={{ mb: 2 }}>
+            <TextField
+              fullWidth
+              label="Your Message"
+              variant="outlined"
+              multiline
+              rows={4}
+              {...register("yourMessage", { required: "Required" })}
+              error={!!errors.yourMessage}
+              helperText={errors.yourMessage?.message}
+            />
+          </Box>
 
-              <button type="submit" disabled={isSubmitting} className="openChatbtn">
-                {isSubmitting ? "Sending..." : "Submit"}
-              </button>
-              {message && !isSuccess && (
-                <div className="error-message">{message}</div>
-              )}
-            </Form>
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            variant="contained"
+            color="primary"
+            sx={{
+              padding: "1rem 7rem",
+              marginLeft: "10px",
+              marginBottom: "10px",
+              borderRadius: 4,
+              border: "3px solid #6366f1",
+              "&:hover": {
+                backgroundColor: "white",
+                color: "#6366f1",
+                borderColor: "#6366f1",
+              },
+              "&:disabled": {
+                backgroundColor: "#ccc",
+                cursor: "not-allowed",
+              },
+            }}
+          >
+            {isSubmitting ? "Sending..." : "Submit"}
+          </Button>
+
+          {message && !isSuccess && (
+            <Typography color="error" sx={{ marginTop: 2 }}>
+              {message}
+            </Typography>
           )}
-        </Formik>
+        </Box>
       )}
-    </div>
+    </Box>
   );
 };

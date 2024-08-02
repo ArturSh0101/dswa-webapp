@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { Container, Box, Typography } from '@mui/material';
-import { styled } from '@mui/system';
 import LogoSvg from '@/assets/svg/logo';
 import Facebook from '@/assets/svg/facebook';
 import Instagram from '@/assets/svg/instagram';
@@ -12,124 +11,115 @@ import Twitter from '@/assets/svg/twitter';
 const Homefooter: React.FC = () => {
   return (
     <footer style={{ backgroundColor: '#212121', width: '100%' }}>
-      <StyledContainer>
-        <StyledLogoDiv>
+      <Container
+        sx={{
+          backgroundColor: '#212121',
+          paddingTop: '60px',
+          paddingBottom: '60px',
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'space-around',
+          alignItems: 'flex-start',
+          flexWrap: 'wrap',
+          color: 'white',
+          textAlign: { md: 'center' }, // Text align center on medium screens and below
+        }}
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            mb: { md: '20px' }, // Margin bottom on medium screens and below
+          }}
+        >
           <LogoSvg />
           <Typography variant="body1">Diginnovain</Typography>
-        </StyledLogoDiv>
-        <StyledSocialMediaDiv>
-          <StyledLink href="#"><Facebook /></StyledLink>
-          <StyledLink href="#"><Instagram /></StyledLink>
-          <StyledLink href="#"><Linkedin /></StyledLink>
-          <StyledLink href="#"><Mail /></StyledLink>
-          <StyledLink href="#"><Youtube /></StyledLink>
-          <StyledLink href="#"><Twitter /></StyledLink>
-        </StyledSocialMediaDiv>
-        <StyledContactDiv>
-          <StyledHeading>CONTACT US</StyledHeading>
-          <StyledParagraph>diginnovain@gmail.com</StyledParagraph>
-        </StyledContactDiv>
-        <StyledFooterColumn>
-          <StyledHeading>PRIVACY & TOS</StyledHeading>
-          <StyledParagraph>Advertiser Agreement</StyledParagraph>
-          <StyledParagraph>Acceptable Use Policy</StyledParagraph>
-          <StyledParagraph>Privacy Policy</StyledParagraph>
-          <StyledParagraph>Technology Privacy</StyledParagraph>
-          <StyledParagraph>Developer Agreement</StyledParagraph>
-        </StyledFooterColumn>
-        <StyledFooterColumn>
-          <StyledHeading>NAVIGATE</StyledHeading>
-          <StyledParagraph>Advertisers</StyledParagraph>
-          <StyledParagraph>Developers</StyledParagraph>
-          <StyledParagraph>Resources</StyledParagraph>
-          <StyledParagraph>Company</StyledParagraph>
-          <StyledParagraph>Connect</StyledParagraph>
-        </StyledFooterColumn>
-      </StyledContainer>
+        </Box>
+
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'row', md: 'column' },
+            alignItems: 'center',
+            gap: '10px',
+            mb: { md: '20px' }, // Margin bottom on medium screens and below
+            justifyContent: { xs: 'center' },
+            flexWrap: { xs: 'wrap' },
+          }}
+        >
+          <LinkComponent href="#"><Facebook /></LinkComponent>
+          <LinkComponent href="#"><Instagram /></LinkComponent>
+          <LinkComponent href="#"><Linkedin /></LinkComponent>
+          <LinkComponent href="#"><Mail /></LinkComponent>
+          <LinkComponent href="#"><Youtube /></LinkComponent>
+          <LinkComponent href="#"><Twitter /></LinkComponent>
+        </Box>
+
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            mb: { md: '20px' }, // Margin bottom on medium screens and below
+          }}
+        >
+          <Typography sx={{ fontWeight: 'bold', mb: '10px' }}>CONTACT US</Typography>
+          <LinkComponent href="mailto:diginnovain@gmail.com">diginnovain@gmail.com</LinkComponent>
+        </Box>
+
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            mb: { md: '20px' }, // Margin bottom on medium screens and below
+          }}
+        >
+          <Typography sx={{ fontWeight: 'bold', mb: '10px' }}>PRIVACY & TOS</Typography>
+          <LinkComponent href="#">Advertiser Agreement</LinkComponent>
+          <LinkComponent href="#">Acceptable Use Policy</LinkComponent>
+          <LinkComponent href="#">Privacy Policy</LinkComponent>
+          <LinkComponent href="#">Technology Privacy</LinkComponent>
+          <LinkComponent href="#">Developer Agreement</LinkComponent>
+        </Box>
+
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            mb: { md: '20px' }, // Margin bottom on medium screens and below
+          }}
+        >
+          <Typography sx={{ fontWeight: 'bold', mb: '10px' }}>NAVIGATE</Typography>
+          <LinkComponent href="#">Advertisers</LinkComponent>
+          <LinkComponent href="#">Developers</LinkComponent>
+          <LinkComponent href="#">Resources</LinkComponent>
+          <LinkComponent href="#">Company</LinkComponent>
+          <LinkComponent href="#">Connect</LinkComponent>
+        </Box>
+      </Container>
     </footer>
   );
 };
 
-const StyledContainer = styled(Container)(({ theme }) => ({
-  backgroundColor: '#212121',
-  paddingTop: '60px',
-  paddingBottom: '60px',
-  width: '100%',
-  display: 'flex',
-  justifyContent: 'space-around',
-  alignItems: 'flex-start',
-  flexWrap: 'wrap',
-  color: 'white',
-  [theme.breakpoints.down('md')]: {
-    flexDirection: 'column',
-    alignItems: 'center',
-    textAlign: 'center',
-  },
-}));
-
-const StyledLogoDiv = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  gap: '10px',
-  [theme.breakpoints.down('md')]: {
-    marginBottom: '20px',
-  },
-}));
-
-const StyledSocialMediaDiv = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  gap: '10px',
-  [theme.breakpoints.down('md')]: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
-    marginBottom: '20px',
-  },
-}));
-
-const StyledContactDiv = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  [theme.breakpoints.down('md')]: {
-    marginBottom: '20px',
-  },
-}));
-
-const StyledFooterColumn = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  color: 'white',
-  [theme.breakpoints.down('md')]: {
-    alignItems: 'center',
-    marginBottom: '20px',
-  },
-}));
-
-const StyledLink = styled('a')({
-  color: 'white',
-  textDecoration: 'none',
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  cursor:'pointer',
-  '&:hover': {
-    color: '#333',
-  },
-});
-
-const StyledHeading = styled(Typography)({
-  fontWeight: 'bold',
-  marginBottom: '10px',
-});
-
-const StyledParagraph = styled(Typography)({
-  marginBottom: '5px',
-  cursor:'pointer',
-  '&:hover': {
-    color: '#333',
-  },
-});
+const LinkComponent: React.FC<{ href: string; children: ReactNode }> = ({ href, children }) => (
+  <Typography
+    component="a"
+    href={href}
+    sx={{
+      color: 'white',
+      textDecoration: 'none',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      cursor: 'pointer',
+      '&:hover': {
+        color: '#333',
+      },
+      mb: '5px',
+    }}
+  >
+    {children}
+  </Typography>
+);
 
 export default Homefooter;

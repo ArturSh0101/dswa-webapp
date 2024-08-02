@@ -1,7 +1,8 @@
-import React from 'react';
-import { Box, Typography, Button, TextField, IconButton } from '@mui/material';
-import { styled } from '@mui/system';
+import React, { useState } from 'react';
+import { Box, Typography, TextField, IconButton, Button } from '@mui/material';
 import { Close as CloseIcon } from '@mui/icons-material';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 
 interface RequestDemoFormProps {
   date: Date;
@@ -10,87 +11,150 @@ interface RequestDemoFormProps {
 }
 
 const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSendClick }) => {
+  const [emails, setEmails] = useState<string[]>(['']);
+  const [errors, setErrors] = useState<boolean[]>([false]); // Array to track errors for each email field
+  
+  const handleAddEmail = () => {
+    setEmails([...emails, '']);
+    setErrors([...errors, false]); // Add a new error state for the new email field
+  };
+
+  const handleRemoveEmail = (index: number) => {
+    const newEmails = emails.filter((_, i) => i !== index);
+    const newErrors = errors.filter((_, i) => i !== index);
+    setEmails(newEmails);
+    setErrors(newErrors);
+  };
+
+  const handleEmailChange = (index: number, value: string) => {
+    const newEmails = [...emails];
+    newEmails[index] = value;
+    setEmails(newEmails);
+
+    // Clear error when email is entered
+    if (value.trim() !== '') {
+      const newErrors = [...errors];
+      newErrors[index] = false;
+      setErrors(newErrors);
+    }
+  };
+
+  const handleSendClick = () => {
+    const newErrors = emails.map((email) => email.trim() === '');
+    setErrors(newErrors);
+
+    if (!newErrors.includes(true)) {
+      onSendClick(); // Only proceed if there are no errors
+    }
+  };
+
   return (
-    <div style={
-      { position: 'fixed',
-      top: 0 ,
-      left:0 , 
-      width:'100vw',
-      height: '100vh', 
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      zIndex: 1300,
-       }}>
-    <StyledContainer>
-      <StyledHeader>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        padding: '20px',
+        borderRadius: '8px',
+        boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+        backgroundColor: 'white',
+      }}
+    >
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          width: '100%',
+          marginBottom: '20px',
+        }}
+      >
         <Typography variant="h6">Request Demo</Typography>
         <IconButton onClick={() => setView(0)}>
           <CloseIcon />
         </IconButton>
-      </StyledHeader>
-      <StyledForm>
-        <Typography variant="body1">Email Address</Typography>
-        <TextField type="email" fullWidth />
-        <StyledButtonContainer>
-          <StyledBackButton onClick={() => setView(2)}>Back</StyledBackButton>
-          <StyledSendButton onClick={onSendClick}>Send</StyledSendButton>
-        </StyledButtonContainer>
-      </StyledForm>
-    </StyledContainer>
-    </div>
+      </Box>
+      <Box
+        sx={{
+          width: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px',
+        }}
+      >
+        {emails.map((email, index) => (
+          <Box
+            key={index}
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+            }}
+          >
+            <TextField
+              type="email"
+              fullWidth
+              value={email}
+              onChange={(e) => handleEmailChange(index, e.target.value)}
+              error={errors[index]}
+              helperText={errors[index] ? 'Email is required' : ''}
+            />
+            <IconButton
+              onClick={() => handleRemoveEmail(index)}
+              sx={{
+                color: 'red',
+                padding: 0,
+                marginLeft: '10px',
+                fontSize: '20px',
+              }}
+            >
+              <DeleteOutlineIcon />
+            </IconButton>
+          </Box>
+        ))}
+        <Button
+          onClick={handleAddEmail}
+          sx={{
+            color: 'red',
+            alignSelf: 'center',
+            marginTop: '10px',
+          }}
+        >
+          <AddCircleOutlineIcon />
+        </Button>
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            marginTop: '20px',
+          }}
+        >
+          <Button
+            onClick={() => setView(2)}
+            sx={{
+              color: 'red',
+              '&:hover': {
+                color: 'darkred',
+              },
+            }}
+          >
+            Back
+          </Button>
+          <Button
+            onClick={handleSendClick}
+            sx={{
+              backgroundColor: '#1976d2',
+              color: '#fff',
+              '&:hover': {
+                backgroundColor: '#1565c0',
+              },
+            }}
+          >
+            Send
+          </Button>
+        </Box>
+      </Box>
+    </Box>
   );
 };
-
-const StyledContainer = styled(Box)({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  padding: '20px',
-  borderRadius: '8px',
-  boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-  position:'sticky',
-  top:"100px",
-  backgroundColor:'white'
-});
-
-const StyledHeader = styled(Box)({
-  display: 'flex',
-  justifyContent: 'space-between',
-  width: '100%',
-  backgroundColor: 'white',
-  alignItems: 'center',
-  marginBottom: '20px',
-});
-
-const StyledForm = styled(Box)({
-  width: '100%',
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '10px',
-});
-
-const StyledButtonContainer = styled(Box)({
-  display: 'flex',
-  justifyContent: 'space-between',
-  marginTop: '20px',
-});
-
-const StyledBackButton = styled(Button)({
-  borderColor: '#111',
-  color: 'red',
-  '&:hover': {
-    borderColor: '#000',
-    color: '#000',
-  },
-});
-
-const StyledSendButton = styled(Button)({
-  backgroundColor: '#1976d2',
-  color: '#fff',
-  '&:hover': {
-    backgroundColor: '#1565c0',
-  },
-});
 
 export default RequestDemoForm;
