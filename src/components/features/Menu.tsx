@@ -36,10 +36,10 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
             variant="h6"
             sx={{
               marginLeft: '0.05rem',
-              fontSize: '30px',
+              fontSize: '1.875rem', 
               fontWeight: 600,
               textAlign: 'left',
-              lineHeight: '80px',
+              lineHeight: '5rem', 
               color: 'black',
             }}
           >
@@ -51,8 +51,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
           <Box
             key={item}
             sx={{
-              fontFamily: "'Ubuntu', Arial, sans-serif",
-              fontSize: '16px',
+              fontSize: '1rem', 
               fontWeight: 600,
               marginLeft: '1rem',
               color: 'black',
@@ -62,7 +61,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
                 backgroundColor: 'white',
                 color: 'black',
               },
-              ml: '4.5rem',
+              ml: '4.5rem', 
             }}
           >
             {item}
@@ -71,11 +70,10 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
         <Button
           variant="outlined"
           sx={{
-            borderRadius: '25px',
-            padding: '10px 20px',
+            borderRadius: '1.5625rem', 
+            padding: '0.625rem 1.25rem', 
             backgroundColor: 'white',
-            fontFamily: "'Ubuntu', Arial, sans-serif",
-            fontSize: '12px',
+            fontSize: '0.75rem', 
             fontWeight: 800,
             color: grey[900],
             borderColor: grey[900],
@@ -88,7 +86,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
               borderColor: 'black',
               borderWidth: '2px',
             },
-            ml: '4.5rem',
+            ml: '4.5rem', 
           }}
           onClick={funOpen}
         >
@@ -111,10 +109,10 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
         <Typography
           variant="h6"
           sx={{
-            fontSize: '30px',
+            fontSize: '1.875rem', 
             fontWeight: 600,
             textAlign: 'left',
-            lineHeight: '80px',
+            lineHeight: '5rem', 
             color: 'black',
           }}
         >
@@ -125,8 +123,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
           <Box
             key={item}
             sx={{
-              fontFamily: "'Ubuntu', Arial, sans-serif",
-              fontSize: '16px',
+              fontSize: '1rem', 
               fontWeight: 600,
               marginLeft: '1rem',
               color: 'black',
@@ -144,11 +141,10 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
         <Button
           variant="outlined"
           sx={{
-            borderRadius: '25px',
-            padding: '10px 20px',
+            borderRadius: '1.5625rem', 
+            padding: '0.625rem 1.25rem',
             backgroundColor: 'white',
-            fontFamily: "'Ubuntu', Arial, sans-serif",
-            fontSize: '12px',
+            fontSize: '0.75rem', 
             fontWeight: 800,
             color: grey[900],
             borderColor: grey[900],
@@ -185,10 +181,10 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
             variant="h6"
             sx={{
               marginLeft: '0.05rem',
-              fontSize: '30px',
+              fontSize: '1.875rem', 
               fontWeight: 600,
               textAlign: 'left',
-              lineHeight: '80px',
+              lineHeight: '5rem', 
               color: 'black',
             }}
           >
@@ -203,16 +199,24 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
   }
 
   return (
-    <header style={{ position: 'sticky', top: 0, left: 0, zIndex: 1000 }}>
+    <Box
+      component="header"
+      sx={{
+        position: 'sticky',
+        top: 0,
+        left: 0,
+        zIndex: 1000,
+        width: '100%', 
+      }}
+    >
       <Box
         sx={{
           backgroundColor: 'transparent',
           backgroundImage: 'linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%)',
           color: 'black',
-          height: '80px',
+          height: '5rem', 
           margin: '0 auto',
           boxShadow: 'none',
-          fontFamily: "'Ubuntu', Arial, sans-serif",
           width: '80%',
           boxSizing: 'border-box',
           position: 'sticky',
@@ -234,7 +238,6 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
               padding: 2,
               backgroundColor: 'white',
               color: 'black',
-              fontFamily: "'Ubuntu', Arial, sans-serif",
               border: 'none',
               boxSizing: 'border-box',
             }}
@@ -246,8 +249,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                padding: '10px',
-                fontFamily: "'Ubuntu', Arial, sans-serif",
+                padding: '0.625rem',
                 border: 'none',
                 boxSizing: 'border-box',
               }}
@@ -257,10 +259,9 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
                 <Typography
                   variant="h6"
                   sx={{
-                    fontSize: '20px',
+                    fontSize: '1.25rem', 
                     fontWeight: 600,
                     color: 'black',
-                    fontFamily: "'Ubuntu', Arial, sans-serif",
                     boxSizing: 'border-box',
                   }}
                 >
@@ -277,8 +278,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
                   <Typography
                     variant="body1"
                     sx={{
-                      fontFamily: "'Ubuntu', Arial, sans-serif",
-                      fontSize: '16px',
+                      fontSize: '1rem', 
                       marginLeft: '1rem',
                       color: 'black',
                       boxSizing: 'border-box',
@@ -293,11 +293,10 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
                 <Button
                   variant="outlined"
                   sx={{
-                    borderRadius: '25px',
-                    padding: '10px 20px',
-                    backgroundColor: 'white',
-                    fontFamily: "'Ubuntu', Arial, sans-serif",
-                    fontSize: '12px',
+                    borderRadius: '1.5625rem',
+                    padding: '0.625rem 1.25rem', 
+                    backgroundColor: 'white',                 
+                    fontSize: '0.75rem', 
                     fontWeight: 800,
                     color: grey[900],
                     borderColor: grey[900],
@@ -320,7 +319,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
           </Box>
         </Drawer>
       )}
-    </header>
+     </Box>
   );
 };
 

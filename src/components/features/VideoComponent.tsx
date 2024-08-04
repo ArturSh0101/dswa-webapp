@@ -5,8 +5,8 @@ import { styled } from '@mui/system';
 const VideoComponent = () => {
   return (
     <VideoContainer>
-      <video width="auto" height="200px" controls>
-        <source src="/videos/howWorks.mp4" type="video/mp4" />
+      <video width="100%" height="auto" controls>
+        <source src="./videos/intro.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
     </VideoContainer>
@@ -14,12 +14,17 @@ const VideoComponent = () => {
 };
 
 const VideoContainer = styled(Box)(({ theme }) => ({
-  height: '200px',
-  width: '560px',
-  margin: '30px auto',
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: '100%', 
+  maxWidth: '800px', 
+  margin: '0 auto', 
+  height: 'auto',
+  padding: '0 20px', 
   [theme.breakpoints.down('md')]: {
-    width: '100%',
     height: 'auto',
+    padding: '0 10px', 
   },
 }));
 

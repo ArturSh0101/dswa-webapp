@@ -14,23 +14,23 @@ const Homefooter: React.FC = () => {
       <Container
         sx={{
           backgroundColor: '#212121',
-          paddingTop: '60px',
-          paddingBottom: '60px',
+          paddingTop: '3.75rem', 
+          paddingBottom: '3.75rem', 
           width: '100%',
           display: 'flex',
           justifyContent: 'space-around',
           alignItems: 'flex-start',
           flexWrap: 'wrap',
           color: 'white',
-          textAlign: { md: 'center' }, // Text align center on medium screens and below
+          textAlign: { md: 'center' }, 
         }}
       >
         <Box
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
-            mb: { md: '20px' }, // Margin bottom on medium screens and below
+            gap: '0.625rem', 
+            mb: { md: '1.25rem' }, 
           }}
         >
           <LogoSvg />
@@ -42,8 +42,8 @@ const Homefooter: React.FC = () => {
             display: 'flex',
             flexDirection: { xs: 'row', md: 'column' },
             alignItems: 'center',
-            gap: '10px',
-            mb: { md: '20px' }, // Margin bottom on medium screens and below
+            gap: '0.625rem', // 10px
+            mb: { md: '1.25rem' }, // 20px on medium screens and below
             justifyContent: { xs: 'center' },
             flexWrap: { xs: 'wrap' },
           }}
@@ -60,10 +60,10 @@ const Homefooter: React.FC = () => {
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            mb: { md: '20px' }, // Margin bottom on medium screens and below
+            mb: { md: '1.25rem' }, // 20px on medium screens and below
           }}
         >
-          <Typography sx={{ fontWeight: 'bold', mb: '10px' }}>CONTACT US</Typography>
+          <Typography sx={{ fontWeight: 'bold', mb: '0.625rem' }}>CONTACT US</Typography> 
           <LinkComponent href="mailto:diginnovain@gmail.com">diginnovain@gmail.com</LinkComponent>
         </Box>
 
@@ -71,10 +71,10 @@ const Homefooter: React.FC = () => {
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            mb: { md: '20px' }, // Margin bottom on medium screens and below
+            mb: { md: '1.25rem' }, 
           }}
         >
-          <Typography sx={{ fontWeight: 'bold', mb: '10px' }}>PRIVACY & TOS</Typography>
+          <Typography sx={{ fontWeight: 'bold', mb: '0.625rem' }}>PRIVACY & TOS</Typography> 
           <LinkComponent href="#">Advertiser Agreement</LinkComponent>
           <LinkComponent href="#">Acceptable Use Policy</LinkComponent>
           <LinkComponent href="#">Privacy Policy</LinkComponent>
@@ -86,10 +86,10 @@ const Homefooter: React.FC = () => {
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            mb: { md: '20px' }, // Margin bottom on medium screens and below
+            mb: { md: '1.25rem' }, 
           }}
         >
-          <Typography sx={{ fontWeight: 'bold', mb: '10px' }}>NAVIGATE</Typography>
+          <Typography sx={{ fontWeight: 'bold', mb: '0.625rem' }}>NAVIGATE</Typography> 
           <LinkComponent href="#">Advertisers</LinkComponent>
           <LinkComponent href="#">Developers</LinkComponent>
           <LinkComponent href="#">Resources</LinkComponent>
@@ -115,7 +115,7 @@ const LinkComponent: React.FC<{ href: string; children: ReactNode }> = ({ href, 
       '&:hover': {
         color: '#333',
       },
-      mb: '5px',
+      mb: '0.3125rem',
     }}
   >
     {children}

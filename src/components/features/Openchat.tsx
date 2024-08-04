@@ -40,7 +40,7 @@ export const Openchat: React.FC = () => {
       if (json.success) {
         setIsSuccess(true);
         setMessage(json.message);
-        reset(); // Reset the form after successful submission
+        reset();
       } else {
         setIsSuccess(false);
         setMessage(json.message);
@@ -58,8 +58,6 @@ export const Openchat: React.FC = () => {
       } else {
         setMessage("An unexpected error occurred.");
       }
-
-      console.error("Submission Error:", error);
     }
   };
 
@@ -67,11 +65,11 @@ export const Openchat: React.FC = () => {
     <Box
       sx={{
         backgroundColor: "white",
-        width: 330,
-        borderRadius: "8px 8px 0 0",
+        width: "20.625rem",
+        borderRadius: "0.5rem 0.5rem 0 0",
         position: "fixed",
-        top: 100,
-        right: 20,
+        top: "6.25rem",
+        right: "1.25rem",
       }}
     >
       <Box
@@ -80,16 +78,16 @@ export const Openchat: React.FC = () => {
           color: "white",
           textAlign: "center",
           width: "100%",
-          borderRadius: "8px 8px 0 0",
-          paddingBottom: "10px",
-          height: "100px",
-          paddingTop: "20px",
+          borderRadius: "0.5rem 0.5rem 0 0",
+          paddingBottom: "0.625rem",
+          height: "6.25rem",
+          paddingTop: "1.25rem",
         }}
       >
         <Typography component="h1" sx={{ margin: 0, fontSize: "1.5rem" }}>
           How can we help?
         </Typography>
-        <Typography component="p" sx={{ marginTop: "5px", fontSize: "1rem" }}>
+        <Typography component="p" sx={{ marginTop: "0.3125rem", fontSize: "1rem" }}>
           We usually respond in a few hours
         </Typography>
       </Box>
@@ -98,9 +96,9 @@ export const Openchat: React.FC = () => {
         <Box
           sx={{
             textAlign: "center",
-            padding: 20,
+            padding: "1.25rem",
             backgroundColor: "#dff0d8",
-            borderRadius: 4,
+            borderRadius: "0.25rem",
           }}
         >
           <Typography variant="h6" color="green">
@@ -108,7 +106,7 @@ export const Openchat: React.FC = () => {
           </Typography>
           <Typography>{message}</Typography>
           <Button
-            sx={{ marginTop: 2, color: "#4f46e5" }}
+            sx={{ marginTop: "0.125rem", color: "#4f46e5" }}
             onClick={() => setIsSuccess(false)}
           >
             Go back
@@ -119,9 +117,9 @@ export const Openchat: React.FC = () => {
           component="form"
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          sx={{ p: 2 }}
+          sx={{ p: "1.25rem" }}
         >
-          <Box sx={{ mb: 2 }}>
+          <Box sx={{ mb: "1.25rem" }}>
             <TextField
               fullWidth
               label="Full Name"
@@ -138,7 +136,7 @@ export const Openchat: React.FC = () => {
             />
           </Box>
 
-          <Box sx={{ mb: 2 }}>
+          <Box sx={{ mb: "1.25rem" }}>
             <TextField
               fullWidth
               label="Email"
@@ -156,7 +154,7 @@ export const Openchat: React.FC = () => {
             />
           </Box>
 
-          <Box sx={{ mb: 2 }}>
+          <Box sx={{ mb: "1.25rem" }}>
             <TextField
               fullWidth
               label="Your Message"
@@ -176,10 +174,10 @@ export const Openchat: React.FC = () => {
             color="primary"
             sx={{
               padding: "1rem 7rem",
-              marginLeft: "10px",
-              marginBottom: "10px",
-              borderRadius: 4,
-              border: "3px solid #6366f1",
+              marginLeft: "0.625rem",
+              marginBottom: "0.625rem",
+              borderRadius: "0.25rem",
+              border: "0.1875rem solid #1976d2",
               "&:hover": {
                 backgroundColor: "white",
                 color: "#6366f1",
@@ -195,7 +193,7 @@ export const Openchat: React.FC = () => {
           </Button>
 
           {message && !isSuccess && (
-            <Typography color="error" sx={{ marginTop: 2 }}>
+            <Typography color="error" sx={{ marginTop: "0.125rem" }}>
               {message}
             </Typography>
           )}

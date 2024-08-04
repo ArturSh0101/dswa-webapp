@@ -21,11 +21,11 @@ const AddWeekNumber: React.FC<AddWeekNumberProps> = ({ onDateClick }) => {
       <Box
         sx={{
           backgroundColor: 'white',
-          padding: '20px',
-          borderRadius: '8px',
-          boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-          minWidth: '300px',
-          maxWidth: '600px',
+          padding: '1.25rem',
+          borderRadius: '0.5rem',
+          boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
+          minWidth: '18.75rem',
+          maxWidth: '37.5rem',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',

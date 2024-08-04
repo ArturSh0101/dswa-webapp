@@ -12,11 +12,11 @@ interface RequestDemoFormProps {
 
 const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSendClick }) => {
   const [emails, setEmails] = useState<string[]>(['']);
-  const [errors, setErrors] = useState<boolean[]>([false]); // Array to track errors for each email field
-  
+  const [errors, setErrors] = useState<boolean[]>([false]);
+
   const handleAddEmail = () => {
     setEmails([...emails, '']);
-    setErrors([...errors, false]); // Add a new error state for the new email field
+    setErrors([...errors, false]);
   };
 
   const handleRemoveEmail = (index: number) => {
@@ -31,7 +31,6 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
     newEmails[index] = value;
     setEmails(newEmails);
 
-    // Clear error when email is entered
     if (value.trim() !== '') {
       const newErrors = [...errors];
       newErrors[index] = false;
@@ -44,7 +43,7 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
     setErrors(newErrors);
 
     if (!newErrors.includes(true)) {
-      onSendClick(); // Only proceed if there are no errors
+      onSendClick();
     }
   };
 
@@ -54,9 +53,9 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: '20px',
-        borderRadius: '8px',
-        boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+        padding: '1.25rem',
+        borderRadius: '0.5rem',
+        boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
         backgroundColor: 'white',
       }}
     >
@@ -65,7 +64,7 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
           display: 'flex',
           justifyContent: 'space-between',
           width: '100%',
-          marginBottom: '20px',
+          marginBottom: '1.25rem',
         }}
       >
         <Typography variant="h6">Request Demo</Typography>
@@ -78,7 +77,7 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
           width: '100%',
           display: 'flex',
           flexDirection: 'column',
-          gap: '10px',
+          gap: '0.625rem',
         }}
       >
         {emails.map((email, index) => (
@@ -87,11 +86,12 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
             sx={{
               display: 'flex',
               alignItems: 'center',
-              gap: '10px',
+              gap: '0.625rem',
             }}
           >
             <TextField
               type="email"
+              label="Email address"
               fullWidth
               value={email}
               onChange={(e) => handleEmailChange(index, e.target.value)}
@@ -103,8 +103,8 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
               sx={{
                 color: 'red',
                 padding: 0,
-                marginLeft: '10px',
-                fontSize: '20px',
+                marginLeft: '0.625rem',
+                fontSize: '1.25rem',
               }}
             >
               <DeleteOutlineIcon />
@@ -116,7 +116,7 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
           sx={{
             color: 'red',
             alignSelf: 'center',
-            marginTop: '10px',
+            marginTop: '0.625rem',
           }}
         >
           <AddCircleOutlineIcon />
@@ -125,11 +125,11 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
           sx={{
             display: 'flex',
             justifyContent: 'space-between',
-            marginTop: '20px',
+            marginTop: '1.25rem',
           }}
         >
           <Button
-            onClick={() => setView(2)}
+            onClick={() => setView(3)}
             sx={{
               color: 'red',
               '&:hover': {

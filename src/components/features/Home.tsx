@@ -13,17 +13,17 @@ import RequestDemoForm from './RequestDemoForm';
 import ThankYouMessage from './ThankYouMessage';
 
 const Home: React.FC = () => {
-  const [view, setView] = useState<number>(0); // 0: none, 1: Openchat, 2: AddWeekNumber, 3: RenderTimeOptions, 4: RequestDemoForm, 5: ThankYouMessage
+  const [view, setView] = useState<number>(0);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [hours, setHours] = useState<string[]>([]);
   const modalRef = useRef<HTMLDivElement | null>(null);
 
   const handleChatOpen = () => {
-    setView(1); // Show Openchat when the chat icon is clicked
+    setView(1);
   };
 
   const handleRequestDemo = () => {
-    setView(2); // Show AddWeekNumber when Request Demo is clicked
+    setView(2);
   };
 
   const handleDateClick = (date: Date) => {
@@ -39,19 +39,17 @@ const Home: React.FC = () => {
   };
 
   const handleTimeClick = (time: string) => {
-    console.log(`Selected time: ${time}`);
-    setView(4); // Switch to RequestDemoForm view
+    setView(4);
   };
 
   const handleSendClick = () => {
-    setView(5); // Switch to ThankYouMessage view
+    setView(5);
   };
 
   const handleClose = () => {
-    setView(0); // Close the modal
+    setView(0);
   };
 
-  // Close the modal if clicked outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
@@ -74,7 +72,7 @@ const Home: React.FC = () => {
       <Box
         sx={{
           backgroundImage: 'url(https://static.tildacdn.net/tild3432-3066-4263-b862-393361653266/shape_blur_center.png)',
-          backgroundSize: '1300px 450px',
+          backgroundSize: '81.25rem 28.125rem',
           backgroundRepeat: 'no-repeat',
         }}
       >
@@ -102,14 +100,13 @@ const Home: React.FC = () => {
           <Box
             ref={modalRef}
             sx={{
-              padding: '20px',
-              borderRadius: '8px',
-              minWidth: '300px',
-              maxWidth: '600px',
+              padding: '1.25rem',
+              borderRadius: '0.5rem',
+              minWidth: '18.75rem',
+              maxWidth: '37.5rem',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-
             }}
           >
             {view === 1 && <Openchat />}

@@ -14,12 +14,12 @@ const RenderTimeOptions: React.FC<RenderTimeOptionsProps> = ({ setView, handleTi
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: '20px',
+        padding: '1.25rem',
         backgroundColor: 'white',
-        borderRadius: '8px',
-        boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-        minWidth: '300px',
-        maxWidth: '400px',
+        borderRadius: '0.5rem',
+        boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
+        minWidth: '18.75rem',
+        maxWidth: '25rem',
         maxHeight: '70vh',
         overflowY: 'auto',
       }}
@@ -29,7 +29,7 @@ const RenderTimeOptions: React.FC<RenderTimeOptionsProps> = ({ setView, handleTi
           width: '100%',
           display: 'flex',
           justifyContent: 'center',
-          marginBottom: '20px',
+          marginBottom: '1.25rem',
         }}
       >
         <Typography variant="h6">Select a Time:</Typography>
@@ -37,8 +37,8 @@ const RenderTimeOptions: React.FC<RenderTimeOptionsProps> = ({ setView, handleTi
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(80px, 1fr))',
-          gap: '10px',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(5rem, 1fr))',
+          gap: '0.625rem',
           width: '100%',
           justifyItems: 'center',
         }}
@@ -50,7 +50,7 @@ const RenderTimeOptions: React.FC<RenderTimeOptionsProps> = ({ setView, handleTi
             sx={{
               backgroundColor: '#1976d2',
               color: '#fff',
-              minWidth: '80px',
+              minWidth: '5rem',
               '&:hover': {
                 backgroundColor: '#1565c0',
               },
@@ -61,10 +61,10 @@ const RenderTimeOptions: React.FC<RenderTimeOptionsProps> = ({ setView, handleTi
         ))}
       </Box>
       <Button
-        onClick={() => setView(0)}
+        onClick={() => setView(2)}
         sx={{
           color: 'red',
-          marginTop: '20px',
+          marginTop: '1.25rem',
           width: '100%',
           '&:hover': {
             color: 'darkred',
