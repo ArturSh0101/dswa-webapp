@@ -1,4 +1,5 @@
 import React from "react";
+import { Box } from "@mui/material";
 
 interface Subtitle {
   src: string;
@@ -25,14 +26,30 @@ const Video: React.FC<Props> = ({
   subtitles,
 }) => {
   return (
-    <video className={className} id={id} width={width} height={height} controls>
-      {subtitles &&
-        subtitles.map(({ src, kind, srcLang, label }) => (
-          <track key={src} src={src} kind={kind} srcLang={srcLang} label={label} />
-        ))}
-      <source src={src} type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
+    <Box 
+      className={className} 
+      id={id} 
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        width: width || "100%",
+        height: height || "auto",
+        overflow: "hidden",
+        backgroundColor: "black",
+        borderRadius: "8px",
+        boxShadow: 3,
+      }}
+    >
+      <video width="100%" height="auto" controls>
+        {subtitles &&
+          subtitles.map(({ src, kind, srcLang, label }) => (
+            <track key={src} src={src} kind={kind} srcLang={srcLang} label={label} />
+          ))}
+        <source src={src} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </Box>
   );
 };
 

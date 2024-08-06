@@ -1,6 +1,7 @@
 import React from "react";
 import { Container, Typography, Button, Box } from "@mui/material";
-import VideoComponent from "./VideoComponent";
+import { styled } from "@mui/system";
+import Video from "./Video";  
 
 const Homeinfo = () => {
   return (
@@ -13,7 +14,6 @@ const Homeinfo = () => {
           display: "flex",
         }}
       >
-        {/* 610px -> 38.125rem */}
         <Box
           sx={{
             width: { md: "100%", lg: "40%" },
@@ -111,13 +111,21 @@ const Homeinfo = () => {
             },
             width: {
               xs: "100%",
-              md: "60rem", // Increase the width to make the video larger on larger screens
+              md: "60rem", 
             },
             maxWidth: "90rem",
             margin: "1.875rem auto",
           }}
         >
-          <VideoComponent />
+          <Video 
+            src="./videos/intro.mp4" 
+            width="100%" 
+            height="auto" 
+            subtitles={[
+              { src: "./videos/subtitles_en.vtt", kind: "subtitles", srcLang: "en", label: "English" },
+              { src: "./videos/subtitles_es.vtt", kind: "subtitles", srcLang: "es", label: "Spanish" }
+            ]}
+          />
         </Box>
         <Typography
           sx={{
@@ -190,31 +198,13 @@ const Homeinfo = () => {
             src="https://static.tildacdn.net/tild3365-3464-4861-a635-303237336237/01.svg"
             alt=""
           />
-          <Typography
-            sx={{
-              fontSize: "1.375rem",
-              fontWeight: 700,
-              textAlign: "center",
-              width: "16.25rem",
-              height: "3.25rem",
-              marginTop: "0.3125rem",
-            }}
-          >
+          <StyleTypography>
             Monitor Your English Level
-          </Typography>
-          <Typography
-            sx={{
-              width: "16.25rem",
-              height: "4.75rem",
-              color: "#0a0812",
-              fontSize: "1rem",
-              textAlign: "center",
-              marginTop: "1.25rem",
-            }}
-          >
+          </StyleTypography>
+          <StyledTypography>
             Automated Spoken English Level Test evaluates your CEFR level with
             95% accuracy. Take it again whenever you like.
-          </Typography>
+          </StyledTypography>
         </Box>
         <Box
           sx={{
@@ -226,31 +216,13 @@ const Homeinfo = () => {
             src="https://static.tildacdn.net/tild3866-3665-4931-a432-386566363765/02.svg"
             alt=""
           />
-          <Typography
-            sx={{
-              fontSize: "1.375rem",
-              fontWeight: 700,
-              textAlign: "center",
-              width: "16.25rem",
-              height: "3.25rem",
-              marginTop: "0.3125rem",
-            }}
-          >
+          <StyleTypography>
             Prepare for the IELTS Speaking Test
-          </Typography>
-          <Typography
-            sx={{
-              width: "16.25rem",
-              height: "4.75rem",
-              color: "#0a0812",
-              fontSize: "1rem",
-              textAlign: "center",
-              marginTop: "1.25rem",
-            }}
-          >
+          </StyleTypography>
+          <StyledTypography>
             The IELTS Speaking Test Simulator instantly provides you with a band
             score and a detailed report.
-          </Typography>
+          </StyledTypography>
         </Box>
         <Box
           sx={{
@@ -262,31 +234,13 @@ const Homeinfo = () => {
             src="https://static.tildacdn.net/tild3937-6438-4861-b964-613262383661/03.svg"
             alt=""
           />
-          <Typography
-            sx={{
-              fontSize: "1.375rem",
-              fontWeight: 700,
-              textAlign: "center",
-              width: "16.25rem",
-              height: "3.25rem",
-              marginTop: "0.3125rem",
-            }}
-          >
+          <StyleTypography>
             Impress in a Job Interview
-          </Typography>
-          <Typography
-            sx={{
-              width: "16.25rem",
-              height: "4.75rem",
-              color: "#0a0812",
-              fontSize: "1rem",
-              textAlign: "center",
-              marginTop: "1.25rem",
-            }}
-          >
+          </StyleTypography>
+          <StyledTypography>
             Mock-up interviews enable you to practice commonly asked questions
             and get instant feedback on your performance.
-          </Typography>
+          </StyledTypography>
         </Box>
         <Box
           sx={{
@@ -298,31 +252,13 @@ const Homeinfo = () => {
             src="https://static.tildacdn.net/tild6464-3833-4438-b961-623534623431/Group_365.svg"
             alt=""
           />
-          <Typography
-            sx={{
-              fontSize: "1.375rem",
-              fontWeight: 700,
-              textAlign: "center",
-              width: "16.25rem",
-              height: "3.25rem",
-              marginTop: "0.3125rem",
-            }}
-          >
+          <StyleTypography>
             Practice Your Spoken English Every Day
-          </Typography>
-          <Typography
-            sx={{
-              width: "16.25rem",
-              height: "4.75rem",
-              color: "#0a0812",
-              fontSize: "1rem",
-              textAlign: "center",
-              marginTop: "1.25rem",
-            }}
-          >
+          </StyleTypography>
+          <StyledTypography>
             With Daily Stories and Courses, you can practice every day to break
             through language barriers.
-          </Typography>
+          </StyledTypography>
         </Box>
       </Box>
       <Box
@@ -337,91 +273,60 @@ const Homeinfo = () => {
           textAlign: "center",
         }}
       >
-        <Box
-          sx={{
-            width: "28.125rem",
-            marginTop: "3.125rem",
-            height: "5.25rem",
-            boxShadow: "0.25rem 0.25rem 0.125rem 0.25rem #e1e5fd",
-            borderRadius: "0.75rem",
-            padding: "0.625rem",
-            textAlign: "center",
-          }}
-        >
+        <StyledBox>
           "I don't have to spend too much money for this daily speaking I have"
-        </Box>
-        <Box
-          sx={{
-            width: "28.125rem",
-            marginTop: "3.125rem",
-            height: "5.25rem",
-            boxShadow: "0.25rem 0.25rem 0.125rem 0.25rem #e1e5fd",
-            borderRadius: "0.75rem",
-            padding: "0.625rem",
-            textAlign: "center",
-          }}
-        >
+        </StyledBox>
+        <StyledBox>
           "It can evaluate my pronunciation and reveal my grammar mistakes and
           sometimes pronunciation mistakes for my speaking"
-        </Box>
-        <Box
-          sx={{
-            width: "28.125rem",
-            marginTop: "3.125rem",
-            height: "5.25rem",
-            boxShadow: "0.25rem 0.25rem 0.125rem 0.25rem #e1e5fd",
-            borderRadius: "0.75rem",
-            padding: "0.625rem",
-            textAlign: "center",
-          }}
-        >
+        </StyledBox>
+        <StyledBox>
           "The most important benefit from SmallTalk2Me is about the privacy. I
           can record my voice and don't be afraid of judgment"
-        </Box>
-        <Box
-          sx={{
-            width: "28.125rem",
-            marginTop: "3.125rem",
-            height: "5.25rem",
-            boxShadow: "0.25rem 0.25rem 0.125rem 0.25rem #e1e5fd",
-            borderRadius: "0.75rem",
-            padding: "0.625rem",
-            textAlign: "center",
-          }}
-        >
+        </StyledBox>
+        <StyledBox>
           "The possibility to record my speech and get feedback without the need
           to arrange appointments is the main benefit I get from SmallTalk"
-        </Box>
-        <Box
-          sx={{
-            width: "28.125rem",
-            marginTop: "3.125rem",
-            height: "5.25rem",
-            boxShadow: "0.25rem 0.25rem 0.125rem 0.25rem #e1e5fd",
-            borderRadius: "0.75rem",
-            padding: "0.625rem",
-            textAlign: "center",
-          }}
-        >
+        </StyledBox>
+        <StyledBox>
           "I can practice my language anywhere by my smartphone"
-        </Box>
-        <Box
-          sx={{
-            width: "28.125rem",
-            marginTop: "3.125rem",
-            height: "5.25rem",
-            boxShadow: "0.25rem 0.25rem 0.125rem 0.25rem #e1e5fd",
-            borderRadius: "0.75rem",
-            padding: "0.625rem",
-            textAlign: "center",
-          }}
-        >
+        </StyledBox>
+        <StyledBox>
           "I get the results within a few minutes. I have used many other apps
           which take more than two or 3 weeks to analyze our recordings"
+        </StyledBox>
         </Box>
-      </Box>
     </Container>
   );
 };
+
+
+const StyledBox = styled(Box)({
+  width: "28.125rem",
+  marginTop: "3.125rem",
+  height: "5.25rem",
+  boxShadow: "0.25rem 0.25rem 0.125rem 0.25rem #e1e5fd",
+  borderRadius: "0.75rem",
+  padding: "0.625rem",
+  textAlign: "center",
+})
+
+const StyledTypography = styled(Typography)({
+  width: "16.25rem",
+  height: "4.75rem",
+  color: "#0a0812",
+  fontSize: "1rem",
+  textAlign: "center",
+  marginTop: "1.25rem",
+})
+
+const StyleTypography = styled(Typography)({
+  fontSize: "1.375rem",
+  fontWeight: 700,
+  textAlign: "center",
+  width: "16.25rem",
+  height: "3.25rem",
+  marginTop: "0.3125rem",
+})
 
 export default Homeinfo;
