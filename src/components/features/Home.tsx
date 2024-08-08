@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Box } from '@mui/material';
+import { Box, Typography, Button } from '@mui/material';
 import Menu from './Menu';
 import Homeinfo from './Homeinfo';
 import Homefooter from './Homefooter';
 import Chat from './Chat';
 import { Openchat } from './Openchat';
-import AddWeekNumber from './AddWeekNumber';
 import RenderTimeOptions from './RenderTimeOptions';
 import RequestDemoForm from './RequestDemoForm';
-import ThankYouMessage from './ThankYouMessage';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider/LocalizationProvider';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs/AdapterDayjs';
+import { DateCalendar } from '@mui/x-date-pickers/DateCalendar/DateCalendar';
 
 const Home: React.FC = () => {
   const [view, setView] = useState<number>(0);
@@ -72,8 +73,8 @@ const Home: React.FC = () => {
       <Box
         sx={{
           backgroundImage: 'url(https://static.tildacdn.net/tild3432-3066-4263-b862-393361653266/shape_blur_center.png)',
-          backgroundSize: '81.25rem 28.125rem',
           backgroundRepeat: 'no-repeat',
+          backgroundSize: 'contain',
         }}
       >
         <Homeinfo />
@@ -110,10 +111,48 @@ const Home: React.FC = () => {
             }}
           >
             {view === 1 && <Openchat />}
-            {view === 2 && <AddWeekNumber onDateClick={handleDateClick} />}
+            {view === 2 && (
+              <Box
+                sx={{
+                  padding: '1.25rem',
+                  borderRadius: '0.5rem',
+                  boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
+                  minWidth: '18.75rem',
+                  maxWidth: '37.5rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  backgroundColor:'white'
+                }}
+              >
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                  <DateCalendar onChange={handleDateClick} />
+                </LocalizationProvider>
+              </Box>
+            )}
             {view === 3 && <RenderTimeOptions setView={setView} handleTimeClick={handleTimeClick} hours={hours} />}
             {view === 4 && <RequestDemoForm date={selectedDate!} setView={setView} onSendClick={handleSendClick} />}
-            {view === 5 && <ThankYouMessage setView={setView} />}
+            {view === 5 && (
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  padding: '1.25rem',
+                  borderRadius: '0.5rem',
+                  boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
+                   backgroundColor:'white'
+                }}
+              >
+                <Typography variant="h5">Thank you!</Typography>
+                <Typography variant="body1" sx={{ marginBottom: '1.25rem' }}>
+                  Your request has been submitted successfully. We will contact you soon.
+                </Typography>
+                <Button onClick={() => setView(0)} variant="contained" color="primary">
+                  Close
+                </Button>
+              </Box>
+            )}
           </Box>
         </Box>
       )}

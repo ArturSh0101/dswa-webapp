@@ -70,6 +70,7 @@ export const Openchat: React.FC = () => {
         position: "fixed",
         top: "6.25rem",
         right: "1.25rem",
+        
       }}
     >
       <Box
@@ -99,6 +100,7 @@ export const Openchat: React.FC = () => {
             padding: "1.25rem",
             backgroundColor: "#dff0d8",
             borderRadius: "0.25rem",
+            
           }}
         >
           <Typography variant="h6" color="green">
@@ -117,9 +119,14 @@ export const Openchat: React.FC = () => {
           component="form"
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          sx={{ p: "1.25rem" }}
+          sx={{ p: "1.25rem" ,
+            display:'flex',
+            justifyContent:'center',
+            alignContent:'center',
+            flexWrap:'wrap'}}
+
         >
-          <Box sx={{ mb: "1.25rem" }}>
+          <Box sx={{ mb: "1.25rem",width:'330px' }}>
             <TextField
               fullWidth
               label="Full Name"
@@ -136,7 +143,7 @@ export const Openchat: React.FC = () => {
             />
           </Box>
 
-          <Box sx={{ mb: "1.25rem" }}>
+          <Box sx={{ mb: "1.25rem",width:'330px' }}>
             <TextField
               fullWidth
               label="Email"
@@ -154,7 +161,7 @@ export const Openchat: React.FC = () => {
             />
           </Box>
 
-          <Box sx={{ mb: "1.25rem" }}>
+          <Box sx={{ mb: "1.25rem",width:'330px' }}>
             <TextField
               fullWidth
               label="Your Message"
@@ -174,8 +181,7 @@ export const Openchat: React.FC = () => {
             color="primary"
             sx={{
               padding: "1rem 7rem",
-              marginLeft: "0.625rem",
-              marginBottom: "0.625rem",
+              margin:'0.625rem auto',
               borderRadius: "0.25rem",
               border: "0.1875rem solid #1976d2",
               "&:hover": {

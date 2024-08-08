@@ -58,7 +58,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
               cursor: 'pointer',
               boxSizing: 'border-box',
               '&:hover': {
-                backgroundColor: 'white',
+               
                 color: 'black',
               },
               ml: '4.5rem', 
@@ -130,7 +130,6 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
               cursor: 'pointer',
               boxSizing: 'border-box',
               '&:hover': {
-                backgroundColor: 'white',
                 color: 'black',
               },
             }}
