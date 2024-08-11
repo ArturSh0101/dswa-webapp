@@ -15,7 +15,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
 
   const toggleDrawer = () => setIsOpen(!isOpen);
 
-  const menuItems = ['Home', 'About us', 'Product', 'Advantages'];
+  const menuItems = ['Home', 'About us', 'Product', 'Solutions'];
 
   let appBarContent;
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { Container, Typography, Button, Box } from "@mui/material";
 import { styled } from "@mui/system";
-import Video from "./Video";  
+import Video from "./Video";
 
 const Homeinfo = () => {
   return (
@@ -84,24 +84,6 @@ const Homeinfo = () => {
           </Button>
         </Box>
       </Box>
-      <Box sx={{ height: "6.25rem", textAlign: { md: "center" } }}>
-        <Typography
-          variant="h2"
-          sx={{
-            fontSize: "2.75rem",
-            fontWeight: 300,
-            margin: "0 auto",
-            width: "100%",
-            textAlign: "center",
-            display: "inline-block",
-          }}
-        >
-          Watch Our Video to Discover{" "}
-          <Box component="span" sx={{ fontWeight: 600 }}>
-            How It Works
-          </Box>
-        </Typography>
-      </Box>
       <Box sx={{ marginTop: "0", width: "100%" }}>
         <Box
           sx={{
@@ -111,19 +93,29 @@ const Homeinfo = () => {
             },
             width: {
               xs: "100%",
-              md: "60rem", 
+              md: "60rem",
             },
             maxWidth: "90rem",
             margin: "1.875rem auto",
           }}
         >
-          <Video 
-            src="./videos/intro.mp4" 
-            width="100%" 
-            height="auto" 
+          <Video
+            src="./videos/intro.mp4"
+            width="100%"
+            height="auto"
             subtitles={[
-              { src: "./videos/subtitles_en.vtt", kind: "subtitles", srcLang: "en", label: "English" },
-              { src: "./videos/subtitles_es.vtt", kind: "subtitles", srcLang: "es", label: "Spanish" }
+              {
+                src: "./videos/subtitles_en.vtt",
+                kind: "subtitles",
+                srcLang: "en",
+                label: "English",
+              },
+              {
+                src: "./videos/subtitles_es.vtt",
+                kind: "subtitles",
+                srcLang: "es",
+                label: "Spanish",
+              },
             ]}
           />
         </Box>
@@ -136,7 +128,8 @@ const Homeinfo = () => {
             fontWeight: 600,
           }}
         >
-          Unlock Your English Potential
+          Maximize Your Business Potential with Cutting-Edge Web Data Scraping
+          Product
         </Typography>
         <Typography
           sx={{
@@ -148,12 +141,13 @@ const Homeinfo = () => {
             color: "#111",
             marginTop: "0.9375rem",
             fontWeight: 300,
+            fontFamily: "Ubuntu, Arial, sans-serif",
           }}
         >
-          Smalltalk2Me is the perfect solution for anyone looking to speak
-          English confidently. With your personal AI English Speaking Coach, you
-          can estimate your English level, identify strengths and weaknesses,
-          and improve your vocabulary and grammar, or receive ChatGPT Feedback.
+          Unlock the potential of your data with advanced web scraping tools
+          that efficiently gather and analyze information from various online
+          sources, providing valuable insights and summaries for informed
+          decision-making.
         </Typography>
         <Typography
           sx={{
@@ -171,11 +165,8 @@ const Homeinfo = () => {
           </Box>{" "}
           Our Users Receive from{" "}
           <Box component="span" sx={{ fontWeight: 600 }}>
-            SmallTalk
+            Diginnovain
           </Box>
-          <Typography sx={{ fontSize: "1.375rem", lineHeight: "1.625rem" }}>
-            Top things from our user survey in Feb 2022
-          </Typography>
         </Typography>
       </Box>
       <Box
@@ -190,20 +181,26 @@ const Homeinfo = () => {
       >
         <Box
           sx={{
+            width: "100%",
+          }}
+        >
+          <img
+            src="/images/product.png"
+            alt="product"
+            style={{ width: "80%" , margin:'0 auto'}}
+          />
+        </Box>
+        <Box
+          sx={{
             width: { md: "100%", lg: "20%" },
             textAlign: { md: "center", lg: "left" },
           }}
         >
-          <img
-            src="https://static.tildacdn.net/tild3365-3464-4861-a635-303237336237/01.svg"
-            alt=""
-          />
-          <StyleTypography>
-            Monitor Your English Level
-          </StyleTypography>
+          <StyleTypography>Simplified Data Access</StyleTypography>
           <StyledTypography>
-            Automated Spoken English Level Test evaluates your CEFR level with
-            95% accuracy. Take it again whenever you like.
+            Say goodbye to the complexities of traditional data extraction
+            methods. With Diginnovain, accessing and using web data is
+            straightforward and hassle-free.
           </StyledTypography>
         </Box>
         <Box
@@ -212,16 +209,11 @@ const Homeinfo = () => {
             textAlign: { md: "center", lg: "left" },
           }}
         >
-          <img
-            src="https://static.tildacdn.net/tild3866-3665-4931-a432-386566363765/02.svg"
-            alt=""
-          />
-          <StyleTypography>
-            Prepare for the IELTS Speaking Test
-          </StyleTypography>
+          <StyleTypography>Strategic Advantage</StyleTypography>
           <StyledTypography>
-            The IELTS Speaking Test Simulator instantly provides you with a band
-            score and a detailed report.
+            Our tool enables you to leverage the full potential of web data,
+            providing you with insights that can inform your strategic decisions
+            and give you a competitive edge in the market.
           </StyledTypography>
         </Box>
         <Box
@@ -230,16 +222,11 @@ const Homeinfo = () => {
             textAlign: { md: "center", lg: "left" },
           }}
         >
-          <img
-            src="https://static.tildacdn.net/tild3937-6438-4861-b964-613262383661/03.svg"
-            alt=""
-          />
-          <StyleTypography>
-            Impress in a Job Interview
-          </StyleTypography>
+          <StyleTypography>Time and Cost Efficiency</StyleTypography>
           <StyledTypography>
-            Mock-up interviews enable you to practice commonly asked questions
-            and get instant feedback on your performance.
+            By automating the data extraction and structuring process, our
+            product saves you time and reduces the costs associated with manual
+            data handling.
           </StyledTypography>
         </Box>
         <Box
@@ -248,16 +235,11 @@ const Homeinfo = () => {
             textAlign: { md: "center", lg: "left" },
           }}
         >
-          <img
-            src="https://static.tildacdn.net/tild6464-3833-4438-b961-623534623431/Group_365.svg"
-            alt=""
-          />
-          <StyleTypography>
-            Practice Your Spoken English Every Day
-          </StyleTypography>
+          <StyleTypography>Scalability</StyleTypography>
           <StyledTypography>
-            With Daily Stories and Courses, you can practice every day to break
-            through language barriers.
+            Whether you're a small business or a large enterprise, our solution
+            scales to meet your data needs, allowing you to handle large volumes
+            of information with ease.
           </StyledTypography>
         </Box>
       </Box>
@@ -271,45 +253,71 @@ const Homeinfo = () => {
           flexWrap: "wrap",
           padding: "0.625rem 1.25rem",
           textAlign: "center",
+          marginTop: "7rem",
         }}
       >
         <StyledBox>
-          "I don't have to spend too much money for this daily speaking I have"
+          Problem: Inaccurate or Incomplete Data
+          <br />
+          Diginnovain Solution: Our AI-driven algorithms ensure the highest
+          level of data accuracy. We automatically clean and validate the data
+          during extraction, delivering reliable, ready-to-use information
+          without the need for manual intervention.
         </StyledBox>
         <StyledBox>
-          "It can evaluate my pronunciation and reveal my grammar mistakes and
-          sometimes pronunciation mistakes for my speaking"
+          Problem: Inability to Handle Complex Websites
+          <br />
+          Diginnovain Solution: Our advanced scraping technology is designed to
+          handle dynamic content seamlessly. We ensure that all relevant data is
+          captured accurately, even from modern, interactive websites that load
+          content asynchronously.
         </StyledBox>
         <StyledBox>
-          "The most important benefit from SmallTalk2Me is about the privacy. I
-          can record my voice and don't be afraid of judgment"
+          Problem: Complex and Time-Consuming
+          <br />
+          Diginnovain Solution: We've simplified the setup process with an
+          intuitive, user-friendly interface that allows anyone to configure and
+          start scraping quickly, without needing deep technical expertise.
         </StyledBox>
         <StyledBox>
-          "The possibility to record my speech and get feedback without the need
-          to arrange appointments is the main benefit I get from SmallTalk"
+          Problem: Limited Flexibility and Customization
+          <br />
+          Diginnovain Solution: Our platform offers extensive customization
+          capabilities, allowing you to tailor every aspect of the scraping
+          process, from targeting specific data types to choosing how the data
+          is structured and delivered.
         </StyledBox>
         <StyledBox>
-          "I can practice my language anywhere by my smartphone"
+          Problem: Performance Issues at Scale
+          <br />
+          Diginnovain Solution: Our solutions are built to scale with your
+          needs, efficiently handling large-scale data extraction without
+          compromising on speed or performance, ensuring smooth operations no
+          matter the volume.
         </StyledBox>
         <StyledBox>
-          "I get the results within a few minutes. I have used many other apps
-          which take more than two or 3 weeks to analyze our recordings"
+          Problem: Poor Customer Support
+          <br />
+          Diginnovain Solution: Our dedicated support team is always available
+          to provide prompt and knowledgeable assistance. We ensure that any
+          issues you encounter are resolved quickly, helping you maintain
+          uninterrupted data flow.
         </StyledBox>
-        </Box>
+      </Box>
     </Container>
   );
 };
 
-
 const StyledBox = styled(Box)({
   width: "28.125rem",
   marginTop: "3.125rem",
-  height: "5.25rem",
+  height: "10rem",
+  paddingTop:'1rem',
   boxShadow: "0.25rem 0.25rem 0.125rem 0.25rem #e1e5fd",
   borderRadius: "0.75rem",
   padding: "0.625rem",
   textAlign: "center",
-})
+});
 
 const StyledTypography = styled(Typography)({
   width: "16.25rem",
@@ -318,7 +326,7 @@ const StyledTypography = styled(Typography)({
   fontSize: "1rem",
   textAlign: "center",
   marginTop: "1.25rem",
-})
+});
 
 const StyleTypography = styled(Typography)({
   fontSize: "1.375rem",
@@ -326,7 +334,7 @@ const StyleTypography = styled(Typography)({
   textAlign: "center",
   width: "16.25rem",
   height: "3.25rem",
-  marginTop: "0.3125rem",
-})
+  marginTop: "1.5rem",
+});
 
 export default Homeinfo;

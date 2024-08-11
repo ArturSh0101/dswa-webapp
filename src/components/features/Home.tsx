@@ -74,7 +74,7 @@ const Home: React.FC = () => {
         sx={{
           backgroundImage: 'url(https://static.tildacdn.net/tild3432-3066-4263-b862-393361653266/shape_blur_center.png)',
           backgroundRepeat: 'no-repeat',
-          backgroundSize: 'contain',
+          backgroundSize: '100% 600px',
         }}
       >
         <Homeinfo />

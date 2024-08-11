@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, Typography, TextField, IconButton, Button } from '@mui/material';
 import { Close as CloseIcon } from '@mui/icons-material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import { useForm, Controller, useFieldArray } from 'react-hook-form';
 
 interface RequestDemoFormProps {
   date: Date;
@@ -10,40 +11,32 @@ interface RequestDemoFormProps {
   onSendClick: () => void;
 }
 
+interface FormValues {
+  emails: { email: string }[];
+}
+
 const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSendClick }) => {
-  const [emails, setEmails] = useState<string[]>(['']);
-  const [errors, setErrors] = useState<boolean[]>([false]);
+  const { control, handleSubmit, reset } = useForm<FormValues>({
+    defaultValues: {
+      emails: [{ email: '' }],
+    },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: 'emails',
+  });
 
   const handleAddEmail = () => {
-    setEmails([...emails, '']);
-    setErrors([...errors, false]);
+    append({ email: '' });
   };
 
-  const handleRemoveEmail = (index: number) => {
-    const newEmails = emails.filter((_, i) => i !== index);
-    const newErrors = errors.filter((_, i) => i !== index);
-    setEmails(newEmails);
-    setErrors(newErrors);
-  };
+  const handleSendClick = (data: FormValues) => {
+    const emailErrors = data.emails.some(({ email }) => email.trim() === '');
 
-  const handleEmailChange = (index: number, value: string) => {
-    const newEmails = [...emails];
-    newEmails[index] = value;
-    setEmails(newEmails);
-
-    if (value.trim() !== '') {
-      const newErrors = [...errors];
-      newErrors[index] = false;
-      setErrors(newErrors);
-    }
-  };
-
-  const handleSendClick = () => {
-    const newErrors = emails.map((email) => email.trim() === '');
-    setErrors(newErrors);
-
-    if (!newErrors.includes(true)) {
+    if (!emailErrors) {
       onSendClick();
+      reset();
     }
   };
 
@@ -73,6 +66,8 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
         </IconButton>
       </Box>
       <Box
+        component="form"
+        onSubmit={handleSubmit(handleSendClick)}
         sx={{
           width: '100%',
           display: 'flex',
@@ -80,26 +75,32 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
           gap: '0.625rem',
         }}
       >
-        {emails.map((email, index) => (
+        {fields.map((field, index) => (
           <Box
-            key={index}
+            key={field.id}
             sx={{
               display: 'flex',
               alignItems: 'center',
               gap: '0.625rem',
             }}
           >
-            <TextField
-              type="email"
-              label="Email address"
-              fullWidth
-              value={email}
-              onChange={(e) => handleEmailChange(index, e.target.value)}
-              error={errors[index]}
-              helperText={errors[index] ? 'Email is required' : ''}
+            <Controller
+              name={`emails.${index}.email`}
+              control={control}
+              rules={{ required: 'Email is required' }}
+              render={({ field, fieldState: { error } }) => (
+                <TextField
+                  type="email"
+                  label="Email address"
+                  fullWidth
+                  {...field}
+                  error={!!error}
+                  helperText={error ? error.message : ''}
+                />
+              )}
             />
             <IconButton
-              onClick={() => handleRemoveEmail(index)}
+              onClick={() => remove(index)}
               sx={{
                 color: 'red',
                 padding: 0,
@@ -112,6 +113,7 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
           </Box>
         ))}
         <Button
+          type="button"
           onClick={handleAddEmail}
           sx={{
             color: 'red',
@@ -129,6 +131,7 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
           }}
         >
           <Button
+            type="button"
             onClick={() => setView(3)}
             sx={{
               color: 'red',
@@ -140,7 +143,7 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSend
             Back
           </Button>
           <Button
-            onClick={handleSendClick}
+            type="submit"
             sx={{
               backgroundColor: '#1976d2',
               color: '#fff',
