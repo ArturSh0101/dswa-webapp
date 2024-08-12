@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Button } from '@mui/material';
 import Menu from './Menu';
 import Homeinfo from './Homeinfo';
-import Homefooter from './Homefooter';
+import HomeFooter from './HomeFooter';
 import Chat from './Chat';
 import { Openchat } from './Openchat';
 import RenderTimeOptions from './RenderTimeOptions';
@@ -78,7 +78,7 @@ const Home: React.FC = () => {
         }}
       >
         <Homeinfo />
-        <Homefooter />
+        <HomeFooter />
       </Box>
 
       <Chat onClick={handleChatOpen} />

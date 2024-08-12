@@ -309,7 +309,7 @@ const Homeinfo = () => {
 };
 
 const StyledBox = styled(Box)({
-  width: "28.125rem",
+  width: "33rem",
   marginTop: "3.125rem",
   height: "10rem",
   paddingTop:'1rem',
