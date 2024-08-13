@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Container, Grid, Typography, Link } from '@mui/material';
+import { Box, Container, Grid, Typography, Link, styled } from '@mui/material';
 import Facebook from '../../assets/svg/facebook';
 import Instagram from '../../assets/svg/instagram';
 import Youtube from '../../assets/svg/youtube';
@@ -27,115 +27,103 @@ const HomeFooter = () => {
                 Diginnovain
               </Typography>
             </Box>
-            <Typography variant="caption" sx={{ color: '#aaa', marginTop: '3rem', fontSize: '0.875rem' }}>
+            <FooterBox>
               2023 © Diginnovain Inc.
-            </Typography>
+            </FooterBox>
           </Grid>
 
           <Grid item xs={12} sm={6} md={2}>
-            <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1rem' }}>
+            <FooterTitle variant="subtitle1">
               Products
-            </Typography>
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterTitle>
+            <FooterLink href="#">
               IELTS Speaking Simulator
-            </Link>
-            <br />
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterLink>
+            <FooterLink href="#">
               IELTS Writing Simulator
-            </Link>
-            <br />
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterLink>
+            <FooterLink href="#">
               Mock Job Interview
-            </Link>
-            <br />
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterLink>
+            <FooterLink href="#">
               English Level Test for Individuals
-            </Link>
-            <br />
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterLink>
+            <FooterLink href="#">
               Vocabulary Booster
-            </Link>
+            </FooterLink>
           </Grid>
 
           <Grid item xs={12} sm={6} md={2}>
-            <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1rem' }}>
+            <FooterTitle variant="subtitle1">
               For Business
-            </Typography>
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterTitle>
+            <FooterLink href="#">
               Assessment Test
-            </Link>
-            <br />
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterLink>
+            <FooterLink href="#">
               Learning Tool for Employees
-            </Link>
-            <br />
-            <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 'bold', marginTop: '1rem', fontSize: '1rem' }}>
+            </FooterLink>
+            <FooterTitle variant="subtitle1" sx={{ marginTop: '1rem' }}>
               For Schools
-            </Typography>
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterTitle>
+            <FooterLink href="#">
               Teaching Assistant for Schools
-            </Link>
+            </FooterLink>
           </Grid>
 
           <Grid item xs={12} sm={6} md={2}>
-            <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1rem' }}>
+            <FooterTitle variant="subtitle1">
               Company
-            </Typography>
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterTitle>
+            <FooterLink href="#">
               About Us
-            </Link>
-            <br />
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterLink>
+            <FooterLink href="#">
               Blog
-            </Link>
-            <br />
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterLink>
+            <FooterLink href="#">
               Careers
-            </Link>
-            <br />
-            <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 'bold', marginTop: '1rem', fontSize: '1rem' }}>
+            </FooterLink>
+            <FooterTitle variant="subtitle1" sx={{ marginTop: '1rem' }}>
               Platform
-            </Typography>
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterTitle>
+            <FooterLink href="#">
               Affiliate Program
-            </Link>
+            </FooterLink>
           </Grid>
 
           <Grid item xs={12} sm={6} md={2}>
-            <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1rem' }}>
+            <FooterTitle variant="subtitle1">
               Resources
-            </Typography>
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterTitle>
+            <FooterLink href="#">
               Contact Us
-            </Link>
-            <br />
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterLink>
+            <FooterLink href="#">
               Privacy Policy
-            </Link>
-            <br />
-            <Link href="#" underline="none" color="inherit" sx={{ fontSize: '0.875rem' }}>
+            </FooterLink>
+            <FooterLink href="#">
               Terms and Conditions
-            </Link>
-            <br />
-            <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 'bold', marginTop: '1rem', fontSize: '1rem' }}>
+            </FooterLink>
+            <FooterTitle variant="subtitle1" sx={{ marginTop: '1rem' }}>
               Follow Us
-            </Typography>
+            </FooterTitle>
             <Box>
-              <Link href="#" underline="none" color="inherit" sx={{ marginRight: '0.5rem', display: 'flex', alignItems: 'center', fontSize: '0.875rem' }}>
-                <Instagram /> Instagram
-              </Link>
-              <Link href="#" underline="none" color="inherit" sx={{ marginRight: '0.5rem', display: 'flex', alignItems: 'center', fontSize: '0.875rem' }}>
-                <Youtube /> YouTube
-              </Link>
-              <Link href="#" underline="none" color="inherit" sx={{ marginRight: '0.5rem', display: 'flex', alignItems: 'center', fontSize: '0.875rem' }}>
-                <Twitter /> Twitter
-              </Link>
-              <Link href="#" underline="none" color="inherit" sx={{ marginRight: '0.5rem', display: 'flex', alignItems: 'center', fontSize: '0.875rem' }}>
-                <Facebook /> Facebook
-              </Link>
-              <Link href="#" underline="none" color="inherit" sx={{ marginRight: '0.5rem', display: 'flex', alignItems: 'center', fontSize: '0.875rem' }}>
-                <Linkedin /> LinkedIn
-              </Link>
+              <FooterLink href="#">
+              <StyledBox><Instagram /> Instagram</StyledBox>
+              </FooterLink>
+              <FooterLink href="#">
+              <StyledBox><Youtube /> YouTube</StyledBox>
+              </FooterLink>
+              <FooterLink href="#">
+              <StyledBox><Twitter /> Twitter</StyledBox>
+              </FooterLink>
+              <FooterLink href="#">
+              <StyledBox><Facebook /> Facebook</StyledBox>
+              </FooterLink>
+              <FooterLink href="#">
+              <StyledBox> <Linkedin /> LinkedIn</StyledBox>
+              </FooterLink>
             </Box>
           </Grid>
         </Grid>
@@ -143,5 +131,33 @@ const HomeFooter = () => {
     </Box>
   );
 };
+
+const FooterTitle = styled(Typography)(({ theme }) => ({
+  fontWeight: 'bold',
+  fontSize: '1rem',
+  marginBottom: theme.spacing(2),
+}));
+
+const FooterLink = styled(Link)(({ theme }) => ({
+  fontSize: '0.875rem',
+  display: 'block',
+  marginBottom: theme.spacing(1),
+  textDecoration: 'none',
+  color: 'inherit',
+  '&:hover': {
+    textDecoration: 'underline',
+  },
+}));
+
+const FooterBox = styled(Box)(({ theme }) => ({
+  color: '#aaa',
+  fontSize: '0.875rem',
+  marginTop: theme.spacing(2),
+}));
+
+const StyledBox = styled(Box)(()=>({
+  display:'flex',
+  justifyContent:'flex-start'
+}))
 
 export default HomeFooter;

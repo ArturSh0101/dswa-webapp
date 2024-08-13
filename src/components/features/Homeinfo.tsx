@@ -317,6 +317,7 @@ const StyledBox = styled(Box)({
   borderRadius: "0.75rem",
   padding: "0.625rem",
   textAlign: "center",
+  margin:'3rem auto'
 });
 
 const StyledTypography = styled(Typography)({
