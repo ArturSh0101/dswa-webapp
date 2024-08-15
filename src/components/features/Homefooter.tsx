@@ -27,9 +27,9 @@ const HomeFooter = () => {
                 Diginnovain
               </Typography>
             </Box>
-            <FooterBox>
+            <Box sx={{ color: '#aaa', fontSize: '0.875rem', marginTop: '1rem' }}>
               2023 © Diginnovain Inc.
-            </FooterBox>
+            </Box>
           </Grid>
 
           <Grid item xs={12} sm={6} md={2}>
@@ -110,19 +110,29 @@ const HomeFooter = () => {
             </FooterTitle>
             <Box>
               <FooterLink href="#">
-              <StyledBox><Instagram /> Instagram</StyledBox>
+                <StyledBox>
+                  <Instagram /> Instagram
+                </StyledBox>
               </FooterLink>
               <FooterLink href="#">
-              <StyledBox><Youtube /> YouTube</StyledBox>
+                <StyledBox>
+                  <Youtube /> YouTube
+                </StyledBox>
               </FooterLink>
               <FooterLink href="#">
-              <StyledBox><Twitter /> Twitter</StyledBox>
+                <StyledBox>
+                  <Twitter /> Twitter
+                </StyledBox>
               </FooterLink>
               <FooterLink href="#">
-              <StyledBox><Facebook /> Facebook</StyledBox>
+                <StyledBox>
+                  <Facebook /> Facebook
+                </StyledBox>
               </FooterLink>
               <FooterLink href="#">
-              <StyledBox> <Linkedin /> LinkedIn</StyledBox>
+                <StyledBox>
+                  <Linkedin /> LinkedIn
+                </StyledBox>
               </FooterLink>
             </Box>
           </Grid>
@@ -145,19 +155,13 @@ const FooterLink = styled(Link)(({ theme }) => ({
   textDecoration: 'none',
   color: 'inherit',
   '&:hover': {
-    textDecoration: 'underline',
+    color:'#212121'
   },
 }));
 
-const FooterBox = styled(Box)(({ theme }) => ({
-  color: '#aaa',
-  fontSize: '0.875rem',
-  marginTop: theme.spacing(2),
+const StyledBox = styled(Box)(() => ({
+  display: 'flex',
+  justifyContent: 'flex-start',
 }));
-
-const StyledBox = styled(Box)(()=>({
-  display:'flex',
-  justifyContent:'flex-start'
-}))
 
 export default HomeFooter;
