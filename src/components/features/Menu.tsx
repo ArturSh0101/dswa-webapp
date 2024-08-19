@@ -3,6 +3,7 @@ import { AppBar, Toolbar, Typography, Button, Drawer, List, ListItem, IconButton
 import { Menu as MenuIcon, Close as CloseIcon } from '@mui/icons-material';
 import { grey } from '@mui/material/colors';
 import Logo from '@/assets/svg/logo';
+import Link from 'next/link';
 
 interface MenuProps {
   funOpen: () => void;
@@ -15,7 +16,12 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
 
   const toggleDrawer = () => setIsOpen(!isOpen);
 
-  const menuItems = ['Home', 'About us', 'Product', 'Solutions'];
+  const menuItems = [
+    { label: 'Home', path: '/' },
+    { label: 'About us', path: '/about' },
+    { label: 'Product', path: '/product' },
+    { label: 'Solutions', path: '/solutions' },
+  ];
 
   let appBarContent;
 
@@ -36,10 +42,10 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
             variant="h6"
             sx={{
               marginLeft: '0.05rem',
-              fontSize: '1.875rem', 
+              fontSize: '1.875rem',
               fontWeight: 600,
               textAlign: 'left',
-              lineHeight: '5rem', 
+              lineHeight: '5rem',
               color: 'black',
             }}
           >
@@ -49,31 +55,33 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
         <Box sx={{ flexGrow: 1 }} />
         {menuItems.map((item) => (
           <Box
-            key={item}
+            key={item.label}
+            component={Link}
+            href={item.path}
             sx={{
-              fontSize: '1rem', 
+              fontSize: '1rem',
               fontWeight: 600,
               marginLeft: '1rem',
               color: 'black',
               cursor: 'pointer',
+              textDecoration: 'none',
               boxSizing: 'border-box',
               '&:hover': {
-               
                 color: 'black',
               },
-              ml: '4.5rem', 
+              ml: '4.5rem',
             }}
           >
-            {item}
+            {item.label}
           </Box>
         ))}
         <Button
           variant="outlined"
           sx={{
-            borderRadius: '1.5625rem', 
-            padding: '0.625rem 1.25rem', 
+            borderRadius: '1.5625rem',
+            padding: '0.625rem 1.25rem',
             backgroundColor: 'white',
-            fontSize: '0.75rem', 
+            fontSize: '0.75rem',
             fontWeight: 800,
             color: grey[900],
             borderColor: grey[900],
@@ -86,7 +94,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
               borderColor: 'black',
               borderWidth: '2px',
             },
-            ml: '4.5rem', 
+            ml: '4.5rem',
           }}
           onClick={funOpen}
         >
@@ -109,10 +117,10 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
         <Typography
           variant="h6"
           sx={{
-            fontSize: '1.875rem', 
+            fontSize: '1.875rem',
             fontWeight: 600,
             textAlign: 'left',
-            lineHeight: '5rem', 
+            lineHeight: '5rem',
             color: 'black',
           }}
         >
@@ -121,29 +129,32 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
         <Box sx={{ flexGrow: 1 }} />
         {menuItems.map((item) => (
           <Box
-            key={item}
+            key={item.label}
+            component={Link}
+            href={item.path}
             sx={{
-              fontSize: '1rem', 
+              fontSize: '1rem',
               fontWeight: 600,
               marginLeft: '1rem',
               color: 'black',
               cursor: 'pointer',
+              textDecoration: 'none',
               boxSizing: 'border-box',
               '&:hover': {
                 color: 'black',
               },
             }}
           >
-            {item}
+            {item.label}
           </Box>
         ))}
         <Button
           variant="outlined"
           sx={{
-            borderRadius: '1.5625rem', 
+            borderRadius: '1.5625rem',
             padding: '0.625rem 1.25rem',
             backgroundColor: 'white',
-            fontSize: '0.75rem', 
+            fontSize: '0.75rem',
             fontWeight: 800,
             color: grey[900],
             borderColor: grey[900],
@@ -180,10 +191,10 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
             variant="h6"
             sx={{
               marginLeft: '0.05rem',
-              fontSize: '1.875rem', 
+              fontSize: '1.875rem',
               fontWeight: 600,
               textAlign: 'left',
-              lineHeight: '5rem', 
+              lineHeight: '5rem',
               color: 'black',
             }}
           >
@@ -199,21 +210,21 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
 
   return (
     <Box
-      component="header"
-      sx={{
-        position: 'sticky',
-        top: 0,
-        left: 0,
-        zIndex: 1000,
-        width: '100%', 
-      }}
-    >
+  sx={{
+    position: 'sticky',
+    top: 0,
+    left: 0,
+    zIndex: 1000,
+    width: '100%',
+    backgroundColor: 'white',
+  }}
+>
       <Box
         sx={{
           backgroundColor: 'transparent',
           backgroundImage: 'linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%)',
           color: 'black',
-          height: '5rem', 
+          height: '5rem',
           margin: '0 auto',
           boxShadow: 'none',
           width: '80%',
@@ -258,7 +269,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
                 <Typography
                   variant="h6"
                   sx={{
-                    fontSize: '1.25rem', 
+                    fontSize: '1.25rem',
                     fontWeight: 600,
                     color: 'black',
                     boxSizing: 'border-box',
@@ -273,18 +284,21 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
             </Box>
             <List>
               {menuItems.map((item) => (
-                <ListItem key={item}>
+                <ListItem key={item.label}>
                   <Typography
+                    component={Link}
+                    href={item.path}
                     variant="body1"
                     sx={{
-                      fontSize: '1rem', 
+                      fontSize: '1rem',
                       marginLeft: '1rem',
                       color: 'black',
                       boxSizing: 'border-box',
                       cursor: 'pointer',
+                      textDecoration: 'none',
                     }}
                   >
-                    {item}
+                    {item.label}
                   </Typography>
                 </ListItem>
               ))}
@@ -293,9 +307,9 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
                   variant="outlined"
                   sx={{
                     borderRadius: '1.5625rem',
-                    padding: '0.625rem 1.25rem', 
-                    backgroundColor: 'white',                 
-                    fontSize: '0.75rem', 
+                    padding: '0.625rem 1.25rem',
+                    backgroundColor: 'white',
+                    fontSize: '0.75rem',
                     fontWeight: 800,
                     color: grey[900],
                     borderColor: grey[900],
