@@ -1,8 +1,9 @@
-import Menu from '@/components/features/Menu'
+import Menu from '@/components/features/Menu';
 import './globals.css'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import Footer from '@/components/features/Footer'
+import React from "react";
+
 const fs = require('fs')
 const inter = Inter({ subsets: ['latin'] })
 
@@ -37,6 +38,7 @@ export default function RootLayout({
         </head>
         <body>
         <main>{children}</main>
+        {/*footer here */}
         </body>
         </html>
     )

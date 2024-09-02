@@ -1,17 +1,16 @@
-import React from 'react';
-import AboutUs from './AboutUs';
+"use client"
+import AboutUs from './AboutUs'
+import React from 'react'
 
-interface AboutInterface {
-  id: string;
-  pos: "right" | "left" | "center" | undefined;
+interface AboutUsPageInterface {
+  pos?: string;
+  id: any;
 }
 
-const About: React.FC<AboutInterface> = ({ id, pos }) => {
+const About : React.FC<AboutUsPageInterface>= () => {
   return (
-    <div>
-      <AboutUs id={id} pos={pos} />
-    </div>
-  );
+    <div><AboutUs id={'about'}/></div>
+  )
 }
 
-export default About;
+export default About

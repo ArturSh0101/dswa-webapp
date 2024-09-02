@@ -1,4 +1,5 @@
 "use client"
+
 import React, { useEffect, useRef, useState } from 'react';
 import { Typography, Box, Grid, Container, Button } from "@mui/material";
 import { styled } from "@mui/system";
@@ -7,7 +8,7 @@ import Menu from "../../components/features/Menu";
 import Footer from "@/components/features/Footer";
 import Chat from '@/components/features/Chat'; 
 import {Openchat} from '@/components/features/Openchat'; 
-import RequestDemoForm from '@/components/features/RequestDemoForm'; 
+import RequestDemoForm from '@/components/features/RequestDemoForm';
 import RenderTimeOptions from '@/components/features/RenderTimeOptions'; 
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -15,7 +16,7 @@ import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 
 interface AboutUsInterface {
   pos?: string;
-  id: string;
+  id: any;
 }
 
 const AboutUs: React.FC<AboutUsInterface> = ({ pos, id }) => {
@@ -71,10 +72,14 @@ const AboutUs: React.FC<AboutUsInterface> = ({ pos, id }) => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [view]);
+
+
   return (
     <section id={id} style={{ position: "relative", backgroundColor: "#F6F9FE" }}>
       <Menu
-        funOpen={handleRequestDemo} 
+        funOpen={() => {
+          throw new Error("Function not implemented.");
+        }}
       />
 
       {/* First Section with Background Image */}
@@ -255,79 +260,79 @@ const AboutUs: React.FC<AboutUsInterface> = ({ pos, id }) => {
       <Footer />
       <Chat onClick={handleChatOpen} />
 
-{view !== 0 && (
-  <Box
-    sx={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      width: '100vw',
-      height: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
-      zIndex: 1300,
-    }}
-  >
-    <Box
-      ref={modalRef}
-      sx={{
-        padding: '1.25rem',
-        borderRadius: '0.5rem',
-        minWidth: '18.75rem',
-        maxWidth: '37.5rem',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-      }}
-    >
-      {view === 1 && <Openchat />}
-      {view === 2 && (
+      {view !== 0 && (
         <Box
           sx={{
-            padding: '1.25rem',
-            borderRadius: '0.5rem',
-            boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
-            minWidth: '18.75rem',
-            maxWidth: '37.5rem',
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            width: '100vw',
+            height: '100vh',
             display: 'flex',
-            flexDirection: 'column',
             alignItems: 'center',
-            backgroundColor:'white'
+            justifyContent: 'center',
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 1300,
           }}
         >
-          <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <DateCalendar onChange={handleDateClick} />
-          </LocalizationProvider>
+          <Box
+            ref={modalRef}
+            sx={{
+              padding: '1.25rem',
+              borderRadius: '0.5rem',
+              minWidth: '18.75rem',
+              maxWidth: '37.5rem',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+            }}
+          >
+            {view === 1 && <Openchat />}
+            {view === 2 && (
+              <Box
+                sx={{
+                  padding: '1.25rem',
+                  borderRadius: '0.5rem',
+                  boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
+                  minWidth: '18.75rem',
+                  maxWidth: '37.5rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  backgroundColor:'white'
+                }}
+              >
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                  <DateCalendar onChange={handleDateClick} />
+                </LocalizationProvider>
+              </Box>
+            )}
+            {view === 3 && <RenderTimeOptions setView={setView} handleTimeClick={handleTimeClick} hours={hours} />}
+            {view === 4 && <RequestDemoForm date={selectedDate!} setView={setView} onSendClick={handleSendClick} />}
+            {view === 5 && (
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  padding: '1.25rem',
+                  borderRadius: '0.5rem',
+                  boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
+                   backgroundColor:'white'
+                }}
+              >
+                <Typography variant="h5">Thank you!</Typography>
+                <Typography variant="body1" sx={{ marginBottom: '1.25rem' }}>
+                  Your request has been submitted successfully. We will contact you soon.
+                </Typography>
+                <Button onClick={() => setView(0)} variant="contained" color="primary">
+                  Close
+                </Button>
+              </Box>
+            )}
+          </Box>
         </Box>
       )}
-      {view === 3 && <RenderTimeOptions setView={setView} handleTimeClick={handleTimeClick} hours={hours} />}
-      {view === 4 && <RequestDemoForm date={selectedDate!} setView={setView} onSendClick={handleSendClick} />}
-      {view === 5 && (
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            padding: '1.25rem',
-            borderRadius: '0.5rem',
-            boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
-             backgroundColor:'white'
-          }}
-        >
-          <Typography variant="h5">Thank you!</Typography>
-          <Typography variant="body1" sx={{ marginBottom: '1.25rem' }}>
-            Your request has been submitted successfully. We will contact you soon.
-          </Typography>
-          <Button onClick={() => setView(0)} variant="contained" color="primary">
-            Close
-          </Button>
-        </Box>
-      )}
-    </Box>
-  </Box>
-)}
     </section>
   );
 };
