@@ -154,14 +154,12 @@ const FooterLink = styled(Link)(({ theme }) => ({
   marginBottom: theme.spacing(1),
   textDecoration: 'none',
   color: 'inherit',
-  '&:hover': {
-    color:'#212121'
-  },
 }));
 
 const StyledBox = styled(Box)(() => ({
   display: 'flex',
   justifyContent: 'flex-start',
+  gap:'10px'
 }));
 
 export default Footer;

@@ -6,16 +6,17 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { useForm, Controller, useFieldArray } from 'react-hook-form';
 
 interface RequestDemoFormProps {
-  date: Date;
+  date?: Date;
   setView: (view: number) => void;
   onSendClick: () => void;
+  onClose ?: ()=>void
 }
 
 interface FormValues {
   emails: { email: string }[];
 }
 
-const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSendClick }) => {
+const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ date, setView, onSendClick , onClose}) => {
   const { control, handleSubmit, reset } = useForm<FormValues>({
     defaultValues: {
       emails: [{ email: '' }],

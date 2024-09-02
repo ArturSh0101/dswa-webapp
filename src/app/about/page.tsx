@@ -1,10 +1,17 @@
-import AboutUs from '@/components/features/sections/AboutUs'
-import React from 'react'
+import React from 'react';
+import AboutUs from './AboutUs';
 
-const Page = () => {
-  return (
-    <div><AboutUs/></div>
-  )
+interface AboutInterface {
+  id: string;
+  pos: "right" | "left" | "center" | undefined;
 }
 
-export default Page
+const About: React.FC<AboutInterface> = ({ id, pos }) => {
+  return (
+    <div>
+      <AboutUs id={id} pos={pos} />
+    </div>
+  );
+}
+
+export default About;

@@ -5,6 +5,7 @@ interface RenderTimeOptionsProps {
   setView: (view: number) => void;
   handleTimeClick: (time: string) => void;
   hours: string[];
+  
 }
 
 const RenderTimeOptions: React.FC<RenderTimeOptionsProps> = ({ setView, handleTimeClick, hours }) => {

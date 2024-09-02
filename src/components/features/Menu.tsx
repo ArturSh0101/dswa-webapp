@@ -1,3 +1,5 @@
+"use client"
+
 import React, { useState } from 'react';
 import { AppBar, Toolbar, Typography, Button, Drawer, List, ListItem, IconButton, Box, useMediaQuery } from '@mui/material';
 import { Menu as MenuIcon, Close as CloseIcon } from '@mui/icons-material';
@@ -7,6 +9,7 @@ import Link from 'next/link';
 
 interface MenuProps {
   funOpen: () => void;
+  style?:Object
 }
 
 const Menu: React.FC<MenuProps> = ({ funOpen }) => {
@@ -216,7 +219,7 @@ const Menu: React.FC<MenuProps> = ({ funOpen }) => {
     left: 0,
     zIndex: 1000,
     width: '100%',
-    backgroundColor: 'white',
+
   }}
 >
       <Box
