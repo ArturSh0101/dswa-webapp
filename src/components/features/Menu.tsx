@@ -266,7 +266,7 @@ const Menu: React.FC<MenuProps> = () => {
                 left: 0,
                 zIndex: 1000,
                 width: '100%',
-                backgroundColor: 'white',
+                borderColor:'transparent'
             }}
         >
             <Box

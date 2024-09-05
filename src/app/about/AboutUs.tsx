@@ -82,7 +82,6 @@ const AboutUs: React.FC<AboutUsInterface> = ({ pos, id }) => {
         }}
       />
 
-      {/* First Section with Background Image */}
       <Box
         sx={{
           backgroundImage:
