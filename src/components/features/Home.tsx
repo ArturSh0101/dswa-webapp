@@ -123,11 +123,11 @@ const Home: React.FC = () => {
             backgroundColor: "rgba(0, 0, 0, 0.5)",
             zIndex: 1300,
           }}
-          tabIndex={-1} // Ensure the Box is focusable
+          tabIndex={-1}
           ref={modalRef}
         >
           <Box
-            ref={innerRef} // Ref for inner modal content
+            ref={innerRef}
             sx={{
               padding: "1.25rem",
               borderRadius: "0.5rem",
@@ -136,9 +136,8 @@ const Home: React.FC = () => {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              backgroundColor: "white",
             }}
-            tabIndex={0} // Make inner Box focusable
+            tabIndex={0}
           >
             {view === 1 && <Openchat />}
             {view === 2 && (
