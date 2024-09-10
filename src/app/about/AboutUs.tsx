@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Typography, Box, Grid, Container, Button } from "@mui/material";
 import { styled } from "@mui/system";
 import Logo from "@/assets/svg/logo";
-import Menu from "../../components/features/Menu";
+import Header from "../../components/features/Header";
 import Footer from "@/components/features/Footer";
 import Chat from '@/components/features/Chat'; 
 import {Openchat} from '@/components/features/Openchat'; 
@@ -76,12 +76,6 @@ const AboutUs: React.FC<AboutUsInterface> = ({ pos, id }) => {
 
   return (
     <section id={id} style={{ position: "relative", backgroundColor: "#F6F9FE" }}>
-      <Menu
-        funOpen={() => {
-          throw new Error("Function not implemented.");
-        }}
-      />
-
       <Box
         sx={{
           backgroundImage:
@@ -256,7 +250,6 @@ const AboutUs: React.FC<AboutUsInterface> = ({ pos, id }) => {
           </Box>
         </Container>
       </Box>
-      <Footer />
       <Chat onClick={handleChatOpen} />
 
       {view !== 0 && (
