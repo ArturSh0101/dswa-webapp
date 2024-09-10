@@ -1,10 +1,6 @@
-"use client";
-
 import React, { useState, useEffect, useRef } from "react";
 import { Box, Typography, Button } from "@mui/material";
-import Menu from "./Menu";
 import Homeinfo from "./Homeinfo";
-import Footer from "./Footer";
 import Chat from "./Chat";
 import { Openchat } from "./Openchat";
 import RenderTimeOptions from "./RenderTimeOptions";
@@ -74,12 +70,8 @@ const Home: React.FC = () => {
 
   useEffect(() => {
     const handleFocusOut = (event: FocusEvent) => {
-      if (
-        modalRef.current &&
-        !modalRef.current.contains(event.target as Node) &&
-        !innerRef.current?.contains(event.target as Node)
-      ) {
-        handleClose(); // Close modal when focus is lost and the click is outside
+      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+        handleClose();
       }
     };
 
@@ -94,7 +86,6 @@ const Home: React.FC = () => {
 
   return (
     <div>
-      <Menu funOpen={handleRequestDemo} />
       <Box
         sx={{
           backgroundImage:
@@ -104,7 +95,6 @@ const Home: React.FC = () => {
         }}
       >
         <Homeinfo />
-        <Footer />
       </Box>
 
       <Chat onClick={handleChatOpen} />
