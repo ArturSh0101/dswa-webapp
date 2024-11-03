@@ -291,7 +291,6 @@ const Header: React.FC = () => {
                     height: '5rem',
                     margin: '0 auto',
                     boxShadow: 'none',
-                    width: '80%',
                     boxSizing: 'border-box',
                     position: 'sticky',
                     top: 0,

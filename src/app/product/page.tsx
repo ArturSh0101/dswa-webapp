@@ -9,7 +9,7 @@ interface AboutUsPageInterface {
 
 const ProductPage : React.FC<AboutUsPageInterface>= () => {
   return (
-    <div><Product id={'product'}/></div>
+    <Product id={'product'}/>
   )
 }
 
