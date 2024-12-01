@@ -39,37 +39,7 @@ const Footer = () => {
               Products
             </FooterTitle>
             <FooterLink href="#">
-              IELTS Speaking Simulator
-            </FooterLink>
-            <FooterLink href="#">
-              IELTS Writing Simulator
-            </FooterLink>
-            <FooterLink href="#">
-              Mock Job Interview
-            </FooterLink>
-            <FooterLink href="#">
-              English Level Test for Individuals
-            </FooterLink>
-            <FooterLink href="#">
-              Vocabulary Booster
-            </FooterLink>
-          </Grid>
-
-          <Grid item xs={12} sm={6} md={2}>
-            <FooterTitle variant="subtitle1">
-              For Business
-            </FooterTitle>
-            <FooterLink href="#">
-              Assessment Test
-            </FooterLink>
-            <FooterLink href="#">
-              Learning Tool for Employees
-            </FooterLink>
-            <FooterTitle variant="subtitle1" sx={{ marginTop: '1rem' }}>
-              For Schools
-            </FooterTitle>
-            <FooterLink href="#">
-              Teaching Assistant for Schools
+              Web Scrapping
             </FooterLink>
           </Grid>
 
@@ -77,20 +47,11 @@ const Footer = () => {
             <FooterTitle variant="subtitle1">
               Company
             </FooterTitle>
-            <FooterLink href="#">
+            <FooterLink href="/about">
               About Us
             </FooterLink>
-            <FooterLink href="#">
-              Blog
-            </FooterLink>
-            <FooterLink href="#">
-              Careers
-            </FooterLink>
-            <FooterTitle variant="subtitle1" sx={{ marginTop: '1rem' }}>
-              Platform
-            </FooterTitle>
-            <FooterLink href="#">
-              Affiliate Program
+            <FooterLink href="/product">
+              Product
             </FooterLink>
           </Grid>
 
@@ -104,34 +65,31 @@ const Footer = () => {
             <FooterLink href="#">
               Privacy Policy
             </FooterLink>
-            <FooterLink href="#">
-              Terms and Conditions
-            </FooterLink>
             <FooterTitle variant="subtitle1" sx={{ marginTop: '1rem' }}>
               Follow Us
             </FooterTitle>
             <Box>
-              <FooterLink href="#">
-                <StyledBox>
-                  <Instagram /> Instagram
-                </StyledBox>
-              </FooterLink>
-              <FooterLink href="#">
+              {/*<FooterLink href="#">*/}
+              {/*  <StyledBox>*/}
+              {/*    <Instagram /> Instagram*/}
+              {/*  </StyledBox>*/}
+              {/*</FooterLink>*/}
+              <FooterLink href="https://www.youtube.com/@Diginnovain">
                 <StyledBox>
                   <Youtube /> YouTube
                 </StyledBox>
               </FooterLink>
-              <FooterLink href="#">
-                <StyledBox>
-                  <Twitter /> Twitter
-                </StyledBox>
-              </FooterLink>
-              <FooterLink href="#">
-                <StyledBox>
-                  <Facebook /> Facebook
-                </StyledBox>
-              </FooterLink>
-              <FooterLink href="#">
+              {/*<FooterLink href="#">*/}
+              {/*  <StyledBox>*/}
+              {/*    <Twitter /> Twitter*/}
+              {/*  </StyledBox>*/}
+              {/*</FooterLink>*/}
+              {/*<FooterLink href="#">*/}
+              {/*  <StyledBox>*/}
+              {/*    <Facebook /> Facebook*/}
+              {/*  </StyledBox>*/}
+              {/*</FooterLink>*/}
+              <FooterLink href="https://www.linkedin.com/company/diginnoavin">
                 <StyledBox>
                   <Linkedin /> LinkedIn
                 </StyledBox>

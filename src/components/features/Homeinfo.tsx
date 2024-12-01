@@ -83,29 +83,29 @@ const Homeinfo = () => {
                             accuracy in collecting and structuring valuable information sourced
                             from the web.
                         </Typography>
-                        <Button
-                            variant="outlined"
-                            sx={{
-                                backgroundColor: "black",
-                                color: "#fff",
-                                borderRadius: "1.875rem",
-                                width: "10.3125rem",
-                                height: "3.4375rem",
-                                marginTop: "1.875rem",
-                                fontSize: "1rem",
-                                fontWeight: 600,
-                                border: "0.1875rem solid black",
-                                textTransform: "none",
-                                margin: {xs: "0 auto", md: "0 auto", lg: "0"},
-                                "&:hover": {
-                                    backgroundColor: "#fff",
-                                    color: "black",
-                                    border: "0.1875rem solid black",
-                                },
-                            }}
-                        >
-                            Start Now
-                        </Button>
+                        {/*<Button*/}
+                        {/*    variant="outlined"*/}
+                        {/*    sx={{*/}
+                        {/*        backgroundColor: "black",*/}
+                        {/*        color: "#fff",*/}
+                        {/*        borderRadius: "1.875rem",*/}
+                        {/*        width: "10.3125rem",*/}
+                        {/*        height: "3.4375rem",*/}
+                        {/*        marginTop: "1.875rem",*/}
+                        {/*        fontSize: "1rem",*/}
+                        {/*        fontWeight: 600,*/}
+                        {/*        border: "0.1875rem solid black",*/}
+                        {/*        textTransform: "none",*/}
+                        {/*        margin: {xs: "0 auto", md: "0 auto", lg: "0"},*/}
+                        {/*        "&:hover": {*/}
+                        {/*            backgroundColor: "#fff",*/}
+                        {/*            color: "black",*/}
+                        {/*            border: "0.1875rem solid black",*/}
+                        {/*        },*/}
+                        {/*    }}*/}
+                        {/*>*/}
+                        {/*    Start Now*/}
+                        {/*</Button>*/}
                     </Box>
                 </Grid>
                 <Grid item xs={12} md={6}>

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Box, Button, Typography, Container, Grid } from "@mui/material";
+import {Box, Button, Typography, Container, Grid} from "@mui/material";
 import {styled} from "@mui/system";
 import {ArrowsDownFadeAnimation} from "@/components/shared/ArrowsDownFadeAnimation";
 
@@ -9,7 +9,7 @@ interface Props {
     id: string;
 }
 
-const Product: React.FC<Props> = ({ id }) => {
+const Product: React.FC<Props> = ({id}) => {
 
     return (
         <section id={id}>
@@ -27,44 +27,31 @@ const Product: React.FC<Props> = ({ id }) => {
                     <Box sx={{flex: 1}}>
                         <Typography variant="h2"
                                     sx={{fontWeight: 700, fontSize: {xs: "2.5rem", md: "4rem"}, lineHeight: 1.1}}>
-                            English Testing faster, easier and bias-free
+                            Unlock Data from Any Website, Seamlessly
                         </Typography>
                     </Box>
                     <Box sx={{flex: 1}}>
                         <Typography variant="body1" sx={{fontSize: "1.5rem", mb: 2}}>
-                            Simplify{" "}
+                            The Ultimate{" "}
                             <Typography component="span" sx={{backgroundColor: "#9d3df9", px: 1, borderRadius: 1}}>
-                                spoken and written
+                                Web Scraping
                             </Typography>{" "}
-                            English proficiency assessment test for your company
+                            Solution for Accurate, Efficient, and Ethical Data Extraction.
                         </Typography>
                         <Box sx={{display: "flex", gap: 2, mt: 4}}>
-                            <Button
-                                variant="contained"
-                                sx={{
-                                    backgroundColor: "white",
-                                    color: "black",
-                                    fontWeight: 600,
-                                    px: 4,
-                                    py: 1.5,
-                                    "&:hover": {backgroundColor: "#9d3df9", color: "white"},
-                                }}
-                            >
-                                Get Free Trial
-                            </Button>
-                            <Button
-                                variant="outlined"
-                                sx={{
-                                    color: "white",
-                                    borderColor: "white",
-                                    fontWeight: 600,
-                                    px: 4,
-                                    py: 1.5,
-                                    "&:hover": {backgroundColor: "#9d3df9", borderColor: "#9d3df9"},
-                                }}
-                            >
-                                Contact Sales
-                            </Button>
+                            {/*<Button*/}
+                            {/*    variant="contained"*/}
+                            {/*    sx={{*/}
+                            {/*        backgroundColor: "white",*/}
+                            {/*        color: "black",*/}
+                            {/*        fontWeight: 600,*/}
+                            {/*        px: 4,*/}
+                            {/*        py: 1.5,*/}
+                            {/*        "&:hover": {backgroundColor: "#9d3df9", color: "white"},*/}
+                            {/*    }}*/}
+                            {/*>*/}
+                            {/*    Start Now*/}
+                            {/*</Button>*/}
                         </Box>
                     </Box>
                 </Container>
@@ -93,20 +80,20 @@ const Product: React.FC<Props> = ({ id }) => {
                                     color: "white",
                                     fontFamily: "Ubuntu, Arial, sans-serif",
                                     lineHeight: "1.6",
-                                    fontSize: { xs: "20px", md: "26px" }, // Responsive font size
+                                    fontSize: {xs: "20px", md: "26px"}, // Responsive font size
                                 }}
                             >
-                                AI-powered language platform for accurate and detailed assessment
-                                of speaking and writing skills. Make data-driven decisions about
-                                hiring, promoting, and educating your team.
+                                Our state-of-the-art web scraping tool is expertly crafted to seamlessly extract data
+                                from any website, providing unparalleled accuracy, efficiency, and adaptability to
+                                empower data-driven decision-making and meet diverse data-gathering needs
                             </Typography>
                         </Grid>
 
                         <Grid item xs={12} md={6} display="flex" justifyContent="center">
                             <img
-                                src="https://optim.tildacdn.net/tild3534-3136-4563-b265-626465653535/-/resize/480x/-/format/webp/assessment_business.png"
+                                src="/images/automate_prev_ui.png"
                                 alt="Assessment"
-                                style={{ width: "100%", maxWidth: "400px", borderRadius: "10px" }}
+                                style={{width: "100%", maxWidth: "600px", borderRadius: "10px", }}
                             />
                         </Grid>
                     </Grid>
@@ -117,40 +104,37 @@ const Product: React.FC<Props> = ({ id }) => {
                     <Typography variant="h4" sx={{fontWeight: "bold", mb: 1, fontSize: "2.5rem"}}>
                         How does it work?
                     </Typography>
-                    <Typography variant="body1" sx={{fontSize: "1.5rem"}}>
-                        Three simple steps to set up SmallTalk2Me
-                    </Typography>
                 </Container>
 
                 {/* Steps Section */}
                 <Container>
                     {[
                         {
-                            title: "Choose a test",
+                            title: "Target Website",
                             description:
-                                "Choose to test speaking skills or writing skills, or both, or design a custom branded test to fit your company's needs.",
-                            image: "https://static.tildacdn.net/tild6233-3963-4662-b765-303332376236/online-library.png",
+                            "Scraping Target's website offers the ability to extract a wealth of valuable data. This data can be leveraged to gain insights into market trends, monitor competitor pricing, and enhance decision-making for inventory management, pricing strategies, and promotional planning",
+                            image: "images/target-website.png",
                             step: 1,
                         },
                         {
-                            title: "Candidates complete the test remotely",
+                            title: "Custom Scraping Setup",
                             description:
-                                "They can take the English fluency assessment test anytime and anywhere using their computer or mobile phone to record their answers.",
-                            image: "https://optim.tildacdn.net/tild6165-3936-4232-a161-653166326163/-/resize/264x/-/format/webp/online-test.png",
+                                "Configure our tool to extract data precisely the way you need",
+                            image: "images/setting-ease-access.png",
                             step: 2,
                         },
                         {
-                            title: "Get the results",
+                            title: "Automated Data Collection",
                             description:
-                                "After a candidate completes the test, you get the results instantly. See the CEFR level and language proficiency profile for each candidate.",
-                            image: "https://optim.tildacdn.net/tild3239-6634-4962-b561-613436323033/-/resize/480x/-/format/webp/steps-3-image5af4ba5.png",
+                                "Run the scraper and collect data in your preferred format (CSV, JSON, Excel, or database)",
+                            image: "/images/data-collection.png",
                             step: 3,
                         },
                         {
-                            title: "Automate your testing process",
+                            title: "Deliver Actionable Insights",
                             description:
-                                "Our web-cloud platform makes it easy for you to request tests and view results. Alternatively, integrate SmallTalk with your system using our API.",
-                            image: "https://optim.tildacdn.net/tild3735-3462-4564-b631-396634323438/-/resize/264x/-/format/webp/api.png",
+                                "Gain access to meticulously cleaned, organized, and ready-to-use data tailored to your business needs, empowering your team to make informed decisions, optimize processes, and drive growth with confidence and efficiency",
+                            image: "images/centralized-secure.png",
                             step: 4,
                         },
                     ].map((item, index) => (

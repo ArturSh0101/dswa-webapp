@@ -64,7 +64,6 @@ const Header: React.FC = () => {
         {label: 'Home', path: '/'},
         {label: 'About us', path: '/about'},
         {label: 'Product', path: '/product'},
-        {label: 'Solutions', path: '/solutions'},
     ];
 
     let appBarContent;
