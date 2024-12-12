@@ -7,7 +7,7 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: Inter;
+  font-family: 'Ubuntu', Arial, sans-serif;
 }
 
 #__next {
@@ -154,10 +154,51 @@ abbr[title] {
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #719BFF;
+  background: black;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(129 140 248);
+  background: black;
 }
+/*<<<<<<< Updated upstream
+=======*/
+
+.loading{
+  width: 100%;
+  height: 500px;
+}
+
+.loadingFavicon{
+  margin-left: 48%;
+  margin-top: 30px;
+}
+
+.rotateIcon {
+  margin-bottom: 3%;
+  margin-left: 48.5%;
+  margin-top: 100px;
+  animation: spin 1s linear infinite;
+  color: rgb(59 130 246 / 0.5);
+  width: 40px;
+  height: 50px;
+}
+
+.loadP{
+  margin-bottom: 1%;
+  margin-left: 45%;
+  font-size: 25px;
+  color: rgb(59 130 246 / 0.5);
+  color: #222222b7;
+}
+
+
+@keyframes spin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+/*>>>>>>> Stashed changes*/

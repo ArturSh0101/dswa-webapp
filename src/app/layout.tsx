@@ -1,6 +1,9 @@
+import Header from '@/components/features/Header';
 import './globals.css'
-import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import React from "react";
+import Footer from "@/components/features/Footer";
+
 const fs = require('fs')
 const inter = Inter({ subsets: ['latin'] })
 
@@ -34,7 +37,9 @@ export default function RootLayout({
             <meta name="url" content="https://diginnovain.com"/>
         </head>
         <body>
-        {children}
+        <Header />
+        <main>{children}</main>
+        <Footer />
         </body>
         </html>
     )

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="23" height="54" viewBox="0 0 23 54" fill="none">
+    <path d="M2 22L10.775 31.2368C11.1693 31.6518 11.8307 31.6518 12.225 31.2368L21 22" stroke="white"
+          stroke-width="4"/>
+    <path d="M2 42L10.775 51.2368C11.1693 51.6518 11.8307 51.6518 12.225 51.2368L21 42" stroke="white"
+          stroke-width="4"/>
+    <path d="M2 2L10.775 11.2368C11.1693 11.6518 11.8307 11.6518 12.225 11.2368L21 2" stroke="white" stroke-width="4"/>
+</svg>

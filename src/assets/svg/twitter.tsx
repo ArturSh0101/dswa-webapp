@@ -1,4 +1,4 @@
-const Twitter = ({ size = 24 }: { size?: number }) => (
+const Twitter = ({ size = 20 }: { size?: number }) => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         width={size}

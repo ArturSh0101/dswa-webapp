@@ -1,0 +1,35 @@
+
+H
+public/images/vercel.svg,9/6/963cd45289d24e3cfbe719aa0fa2f6fe3d46f290
+F
+public/images/logo.svg,3/b/3b01c525575fc2aae5dcd62cf5ae85c30c207560
+a
+1src/components/shared/ArrowsDownFadeAnimation.tsx,b/9/b941470170f8aefffa127c4c35fafbb583950c3a
+K
+src/app/product/Product.tsx,7/2/723857bc6e183525cfce76322b392af31fb9c723
+P
+ src/components/features/Home.tsx,5/d/5da835b06931e8723bea16b710219329bf5d1ee5
+M
+public/images/arrows-down.svg,7/a/7a5c639533fbcc28c0838a0a52f31f79b37af422
+T
+$src/components/features/Homeinfo.tsx,2/c/2c012955603b7a4b5734a2d4be11538433c44b15
+I
+src/app/about/AboutUs.tsx,e/7/e71fcb8df2a42f5f493230ae0e976343386e1048
+F
+public/images/home.svg,4/6/464c07c03200f16bcb0e92b6d71fa9a626b18520
+F
+src/app/about/page.tsx,1/d/1dfffa14ce1e987107ad40fe51c0c049c3149894
+_
+/src/components/features/sections/Advantages.tsx,6/9/69f92939261c69b64e9238b20664c62af2226ee9
+\
+,src/components/features/sections/Product.tsx,9/0/90603aaf6382c74899eff05ca5ff87fbd6b2b972
+R
+"src/components/features/Bullet.tsx,3/4/34580ec71b35d6914a89262bc056e211d071de17
+P
+ src/components/features/Chat.tsx,5/f/5f264b4107ba439c55ec631192f20490d68e6cc9
+U
+%src/components/features/Container.tsx,4/7/47c2969f5eef90cd97213c7d7fcccb33af21dfac
+R
+"src/components/features/Footer.tsx,e/f/eff34f0dde41d0e71278c9f239466eda7d67603d
+R
+"src/components/features/Header.tsx,1/1/11fe0bb820670219bbc720ae58839496c18e1142
