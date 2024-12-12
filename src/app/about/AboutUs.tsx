@@ -1,7 +1,7 @@
 "use client"
 
 import React, {useEffect, useRef, useState} from 'react';
-import {Typography, Box, Grid, Container, Button} from "@mui/material";
+import {Typography, Box, Grid, Container, Button, Tooltip} from "@mui/material";
 import {styled} from "@mui/system";
 import Logo from "@/assets/svg/logo";
 import Header from "../../components/features/Header";
@@ -13,6 +13,16 @@ import RenderTimeOptions from '@/components/features/RenderTimeOptions';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {DateCalendar} from '@mui/x-date-pickers/DateCalendar';
+import InsightsIcon from "@mui/icons-material/Insights";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import PeopleIcon from "@mui/icons-material/People";
+import TaskAltIcon from "@mui/icons-material/TaskAlt";
+import ThumbUpAltIcon from "@mui/icons-material/ThumbUpAlt";
+import TimelineIcon from "@mui/icons-material/Timeline";
+import CleaningServicesIcon from "@mui/icons-material/CleaningServices";
+import DataObjectIcon from "@mui/icons-material/DataObject";
+import BusinessIcon from "@mui/icons-material/Business";
+
 
 interface AboutUsInterface {
     pos?: string;
@@ -64,31 +74,95 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
             }
         };
 
-        if (view !== 0) {
-            document.addEventListener('mousedown', handleClickOutside);
-        }
+        document.addEventListener('mousedown', handleClickOutside);
 
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
         };
     }, [view]);
 
+    // const stats = [
+    //     {
+    //         icon: <PeopleIcon fontSize="large" sx={{ color: "white" }} />,
+    //         value: "370,000+",
+    //         label: "Users",
+    //         gradient: "linear-gradient(135deg, #6a11cb, #2575fc)",
+    //     },
+    //     {
+    //         icon: <TaskAltIcon fontSize="large" sx={{ color: "white" }} />,
+    //         value: "26,270,654",
+    //         label: "Tasks Automated",
+    //         gradient: "linear-gradient(135deg, #11998e, #38ef7d)",
+    //     },
+    //     {
+    //         icon: <ThumbUpAltIcon fontSize="large" sx={{ color: "white" }} />,
+    //         value: "9.6/10",
+    //         label: "Customers Recommend",
+    //         gradient: "linear-gradient(135deg, #ff6a00, #ee0979)",
+    //     },
+    // ];
+
+    const topStats = [
+        {
+            value: "5,390,707",
+            label: "Rows Extracted",
+            icon: <InsightsIcon sx={{fontSize: 40, color: "#4DD0E1"}}/>,
+        },
+        {
+            value: "44,922",
+            label: "Hours Time Saved",
+            icon: <AccessTimeIcon sx={{fontSize: 40, color: "#FFD700"}}/>,
+        },
+    ];
+
+    const bottomStats = [
+        {value: "37+", label: "Users", icon: <PeopleIcon sx={{fontSize: 40, color: "#6C63FF"}}/>},
+        {value: "271,587", label: "Tasks Automated", icon: <TaskAltIcon sx={{fontSize: 40, color: "#4CAF50"}}/>},
+        {value: "9.1/10", label: "Customers Recommend", icon: <ThumbUpAltIcon sx={{fontSize: 40, color: "#FF6D00"}}/>},
+    ];
+
+    const features = [
+        {
+            text: "We’ve developed robust automated scraping tools that handle high-frequency data collection from complex sites with ease.",
+            icon: <InsightsIcon sx={{fontSize: 40, color: "#4CAF50"}}/>,
+        },
+        {
+            text: "Our tailored data pipelines allow clients to specify data formats and delivery methods, ensuring data fits seamlessly into their workflows.",
+            icon: <TimelineIcon sx={{fontSize: 40, color: "#1976D2"}}/>,
+        },
+        {
+            text: "We utilize sophisticated crawling algorithms and parsing techniques to gather data from even the most complex websites, including those with dynamic or AJAX content.",
+            icon: <DataObjectIcon sx={{fontSize: 40, color: "#FF9800"}}/>,
+        },
+        {
+            text: "We offer comprehensive data cleaning and structuring services, ensuring the data collected is formatted, organized, and ready for immediate use in analytics and decision-making.",
+            icon: <CleaningServicesIcon sx={{fontSize: 40, color: "#9C27B0"}}/>,
+        },
+        {
+            text: "Beyond scraping, we enrich data with context and provide actionable insights, helping clients turn raw data into valuable business intelligence.",
+            icon: <TaskAltIcon sx={{fontSize: 40, color: "#F44336"}}/>,
+        },
+        {
+            text: "With experience in industries such as e-commerce, finance, healthcare, and real estate, we offer specialized solutions that cater to unique industry data needs and regulatory standards.",
+            icon: <BusinessIcon sx={{fontSize: 40, color: "#FFC107"}}/>,
+        },
+    ];
 
     return (
         <section id={id} style={{position: "relative", backgroundColor: "#F6F9FE"}}>
             <Box
                 sx={{
-                    backgroundImage:
-                        "url(https://static.tildacdn.net/tild3432-3066-4263-b862-393361653266/shape_blur_center.png)",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    backgroundRepeat: "no-repeat",
-                    width: "100%",
+                    py: 10,
+                    px: 3,
                     minHeight: "100vh",
+                    background: `
+          radial-gradient(circle at center, rgba(240, 245, 255, 1), rgba(240, 245, 255, 0.2), rgba(255, 255, 255, 0.2))`,
+                    position: "relative",
                     display: "flex",
-                    flexDirection: "column",
+                    alignItems: "center",
                     justifyContent: "center",
-                    mb: 6,
+                    textAlign: "left",
+                    overflow: "hidden",
                 }}
             >
                 <Container>
@@ -130,7 +204,7 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
             </Box>
 
             {/* Middle Section without Background Image */}
-            <Box sx={{mb: 6}}>
+            <Box>
                 <Container>
                     <Box
                         sx={{
@@ -163,23 +237,63 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
                     >
                         <StyledH1>Expertise in Web Scraping & Data Solutions</StyledH1>
                     </Box>
-                    <Grid container spacing={4}>
-                        {[
-                            "We’ve developed robust automated scraping tools that handle high-frequency data collection from complex sites with ease.",
-                            "Our tailored data pipelines allow clients to specify data formats and delivery methods, ensuring data fits seamlessly into their workflows",
-                            "We utilize sophisticated crawling algorithms and parsing techniques to gather data from even the most complex websites, including those with dynamic or AJAX content.",
-                            "We offer comprehensive data cleaning and structuring services, ensuring the data collected is formatted, organized, and ready for immediate use in analytics and decision-making.",
-                            "Beyond scraping, we enrich data with context and provide actionable insights, helping clients turn raw data into valuable business intelligence.",
-                            "With experience in industries such as e-commerce, finance, healthcare, and real estate, we offer specialized solutions that cater to unique industry data needs and regulatory standards.",
-                        ].map((text, index) => (
-                            <Grid item xs={12} md={6} key={index}>
-                                <StyledInfoBox>
-                                    <img src={'/images/talent-management.png'} alt="Talent Management" width={50}/>
-                                    <StyledInfo>{text}</StyledInfo>
-                                </StyledInfoBox>
+                    <Box
+                        sx={{
+                            py: 10,
+                            backgroundColor: "#F6F9FE",
+                            textAlign: "center",
+                        }}
+                    >
+                        <Container>
+                            <Typography
+                                variant="h4"
+                                sx={{
+                                    fontWeight: "bold",
+                                    mb: 6,
+                                    color: "#333",
+                                }}
+                            >
+                                Our Expertise
+                            </Typography>
+                            <Grid container spacing={4}>
+                                {features.map((feature, index) => (
+                                    <Grid item xs={12} md={6} key={index}>
+                                        <Box
+                                            sx={{
+                                                display: "flex",
+                                                flexDirection: "row",
+                                                alignItems: "center", // Ensures vertical alignment
+                                                gap: 2, // Adds spacing between icon and text
+                                                textAlign: "left",
+                                            }}
+                                        >
+                                            <Box
+                                                sx={{
+                                                    display: "flex",
+                                                    justifyContent: "center",
+                                                    alignItems: "center",
+                                                    minWidth: 50, // Ensures consistent icon size alignment
+                                                    height: 50,
+                                                }}
+                                            >
+                                                {feature.icon}
+                                            </Box>
+                                            <Typography
+                                                variant="body1"
+                                                sx={{
+                                                    fontSize: "1rem",
+                                                    color: "#555",
+                                                    lineHeight: 1.6,
+                                                }}
+                                            >
+                                                {feature.text}
+                                            </Typography>
+                                        </Box>
+                                    </Grid>
+                                ))}
                             </Grid>
-                        ))}
-                    </Grid>
+                        </Container>
+                    </Box>
                 </Container>
             </Box>
 
@@ -193,7 +307,6 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
                     backgroundRepeat: "no-repeat",
                     py: 10,
                     textAlign: "center",
-                    mb: 6,
                 }}
             >
                 <Container>
@@ -205,38 +318,88 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
                 </Container>
             </Box>
 
-            {/* Trusted By Section without Background Image */}
-            <Box sx={{py: 10, textAlign: "center"}}>
+            <Box
+                sx={{
+                    backgroundColor: "#F6F9FE",
+                    py: 6,
+                    textAlign: "center",
+                }}
+            >
                 <Container>
-                    <StyledTypography>Trusted by</StyledTypography>
+                    {/* Top Section */}
                     <Box
                         sx={{
+                            backgroundColor: "#1F2937",
+                            borderRadius: "12px",
+                            py: 5,
+                            px: 4,
                             display: "flex",
-                            justifyContent: "center",
+                            flexDirection: {xs: "column", md: "row"},
+                            justifyContent: "space-around",
+                            alignItems: "center",
                             gap: 4,
-                            flexWrap: "wrap",
-                            mt: 4,
                         }}
                     >
-                        {[
-                            "https://static.tildacdn.net/tild3864-6563-4163-a539-383166353161/alchemist.svg",
-                            "https://static.tildacdn.net/tild6536-3834-4734-a462-363333373739/LANGUAGE_LEARNING_BA.svg",
-                            "https://optim.tildacdn.net/tild3463-3534-4363-b936-636461373637/-/resize/88x/-/format/webp/Plain_Finali.png",
-                        ].map((src, index) => (
-                            <img
-                                key={index}
-                                src={src}
-                                alt=""
-                                style={{
-                                    width: index === 1 ? "7.5rem" : "auto",
-                                    height: "auto",
-                                    maxWidth: "100%",
-                                }}
-                            />
+                        {topStats.map((stat, index) => (
+                            <Box key={index} sx={{textAlign: "center", px: 2}}>
+                                <Box sx={{mb: 2}}>{stat.icon}</Box>
+                                <Typography
+                                    variant="h3"
+                                    sx={{
+                                        fontWeight: "bold",
+                                        fontSize: {xs: "2.5rem", md: "3rem"},
+                                        color: "#FFFFFF",
+                                    }}
+                                >
+                                    {stat.value}
+                                </Typography>
+                                <Typography
+                                    variant="body1"
+                                    sx={{
+                                        color: "rgba(255, 255, 255, 0.8)",
+                                        mt: 1,
+                                        fontSize: "1rem",
+                                    }}
+                                >
+                                    {stat.label}
+                                </Typography>
+                            </Box>
                         ))}
                     </Box>
+
+                    {/* Bottom Section */}
+                    <Grid container spacing={4} sx={{mt: 6}}>
+                        {bottomStats.map((stat, index) => (
+                            <Grid item xs={12} sm={4} key={index}>
+                                <Box>
+                                    <Box sx={{mb: 2}}>{stat.icon}</Box>
+                                    <Typography
+                                        variant="h4"
+                                        sx={{
+                                            fontWeight: "bold",
+                                            fontSize: "2rem",
+                                            color: "#1F2937",
+                                        }}
+                                    >
+                                        {stat.value}
+                                    </Typography>
+                                    <Typography
+                                        variant="body1"
+                                        sx={{
+                                            color: "#555555",
+                                            mt: 1,
+                                            fontSize: "1rem",
+                                        }}
+                                    >
+                                        {stat.label}
+                                    </Typography>
+                                </Box>
+                            </Grid>
+                        ))}
+                    </Grid>
                 </Container>
             </Box>
+
             <Chat onClick={handleChatOpen}/>
 
             {view !== 0 && (
