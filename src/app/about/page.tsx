@@ -2,10 +2,8 @@
 import AboutUs from './AboutUs'
 import React from 'react'
 
-const About = () => {
+export default function Page() {
   return (
     <AboutUs id={'about'}/>
   )
 }
-
-export default About

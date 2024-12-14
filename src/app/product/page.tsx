@@ -2,10 +2,8 @@
 import Product from './Product'
 import React from 'react'
 
-const ProductPage = () => {
+export default function Page() {
   return (
     <Product id={'product'}/>
   )
 }
-
-export default ProductPage
