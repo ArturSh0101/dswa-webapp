@@ -2,12 +2,7 @@
 import AboutUs from './AboutUs'
 import React from 'react'
 
-interface AboutUsPageInterface {
-  pos?: string;
-  id: any;
-}
-
-const About : React.FC<AboutUsPageInterface>= () => {
+const About = () => {
   return (
     <AboutUs id={'about'}/>
   )
