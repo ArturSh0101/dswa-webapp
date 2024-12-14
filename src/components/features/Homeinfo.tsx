@@ -12,23 +12,46 @@ import Video from "./Video";
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 
-const ExpandMore = styled((props) => {
-    const {expand, ...other} = props;
-    return <IconButton {...other} />;
-})(({theme, expand}) => ({
-    transform: !expand ? 'rotate(0deg)' : 'rotate(180deg)',
-    transition: theme.transitions ? theme.transitions.create('transform', {
-        duration: theme.transitions.duration.shortest,
-    }) : 'none', // Adding a fallback in case theme.transitions is undefined
-}));
-
 const Homeinfo = () => {
 
-    const [expandedIndex, setExpandedIndex] = useState(null);
+    const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
-    const handleExpandClick = (index) => {
+    const handleExpandClick = (index: number) => {
         setExpandedIndex(expandedIndex === index ? null : index);
     };
+
+    const problems = [
+        {
+            problem: "Inaccurate or Incomplete Data",
+            solution:
+                "Our AI-driven algorithms ensure the highest level of data accuracy. We automatically clean and validate the data during extraction, delivering reliable, ready-to-use information without the need for manual intervention.",
+        },
+        {
+            problem: "Inability to Handle Complex Websites",
+            solution:
+                "Our advanced scraping technology is designed to handle dynamic content seamlessly. We ensure that all relevant data is captured accurately, even from modern, interactive websites that load content asynchronously.",
+        },
+        {
+            problem: "Complex and Time-Consuming",
+            solution:
+                "We've simplified the setup process with an intuitive, user-friendly interface that allows anyone to configure and start scraping quickly, without needing deep technical expertise.",
+        },
+        {
+            problem: "Limited Flexibility and Customization",
+            solution:
+                "Our platform offers extensive customization capabilities, allowing you to tailor every aspect of the scraping process, from targeting specific data types to choosing how the data is structured and delivered.",
+        },
+        {
+            problem: "Performance Issues at Scale",
+            solution:
+                "Our solutions are built to scale with your needs, efficiently handling large-scale data extraction without compromising on speed or performance, ensuring smooth operations no matter the volume.",
+        },
+        {
+            problem: "Poor Customer Support",
+            solution:
+                "Our dedicated support team is always available to provide prompt and knowledgeable assistance. We ensure that any issues you encounter are resolved quickly, helping you maintain uninterrupted data flow.",
+        },
+    ];
 
     return (
         <Container sx={{marginTop: "1rem", width: {md: "100%"}}}>
@@ -244,7 +267,7 @@ const Homeinfo = () => {
                         lg={4}
                         key={index}
                         sx={{
-                            textAlign: { xs: "center", md: "center", lg: "left" },
+                            textAlign: {xs: "center", md: "center", lg: "left"},
                             padding: "1.5rem",
                             borderRadius: "12px",
                             background: "linear-gradient(135deg, #ffffff, #f9f9f9)",
@@ -292,103 +315,34 @@ const Homeinfo = () => {
                     marginBottom: "7rem",
                 }}
             >
-                {[
-                    {
-                        problem: "Inaccurate or Incomplete Data",
-                        solution:
-                            "Our AI-driven algorithms ensure the highest level of data accuracy. We automatically clean and validate the data during extraction, delivering reliable, ready-to-use information without the need for manual intervention.",
-                    },
-                    {
-                        problem: "Inability to Handle Complex Websites",
-                        solution:
-                            "Our advanced scraping technology is designed to handle dynamic content seamlessly. We ensure that all relevant data is captured accurately, even from modern, interactive websites that load content asynchronously.",
-                    },
-                    {
-                        problem: "Complex and Time-Consuming",
-                        solution:
-                            "We've simplified the setup process with an intuitive, user-friendly interface that allows anyone to configure and start scraping quickly, without needing deep technical expertise.",
-                    },
-                    {
-                        problem: "Limited Flexibility and Customization",
-                        solution:
-                            "Our platform offers extensive customization capabilities, allowing you to tailor every aspect of the scraping process, from targeting specific data types to choosing how the data is structured and delivered.",
-                    },
-                    {
-                        problem: "Performance Issues at Scale",
-                        solution:
-                            "Our solutions are built to scale with your needs, efficiently handling large-scale data extraction without compromising on speed or performance, ensuring smooth operations no matter the volume.",
-                    },
-                    {
-                        problem: "Poor Customer Support",
-                        solution:
-                            "Our dedicated support team is always available to provide prompt and knowledgeable assistance. We ensure that any issues you encounter are resolved quickly, helping you maintain uninterrupted data flow.",
-                    },
-                ].map((item, index) => (
+                {problems.map((problem, index) => (
                     <Grid item xs={12} md={6} key={index}>
-                        <Card
-                            sx={{
-                                boxShadow: "0 12px 24px rgba(0, 0, 0, 0.15)", // Elevated shadow
-                                borderRadius: "16px", // Smooth rounded corners
-                                overflow: "hidden",
-                                transition: "transform 0.4s ease, box-shadow 0.4s ease",
-                                backdropFilter: "blur(10px)", // Glassmorphism effect
-                                background: "rgba(255, 255, 255, 0.75)", // Semi-transparent background
-                                border: "1px solid rgba(255, 255, 255, 0.2)", // Light border for emphasis
-                                "&:hover": {
-                                    transform: "scale(1.05)", // More noticeable lift on hover
-                                    boxShadow: "0 16px 32px rgba(0, 0, 0, 0.2)", // Stronger shadow on hover
-                                },
-                            }}
-                        >
+                        <Card sx={{boxShadow: "0 8px 16px rgba(0, 0, 0, 0.1)", borderRadius: "12px"}}>
                             <CardHeader
                                 title={
-                                    <Typography
-                                        variant="h7"
-                                        sx={{
-                                            fontWeight: "bold",
-                                            color: "#2c3e50",
-                                            background: "linear-gradient(135deg, #a0a0ff, #66b8ff)", // Gradient text
-                                            WebkitBackgroundClip: "text",
-                                            WebkitTextFillColor: "transparent",
-                                        }}
-                                    >
-                                        Problem: {item.problem}
+                                    <Typography variant="h6" sx={{fontWeight: "bold", fontSize: "1rem"}}>
+                                        Problem: {problem.problem}
                                     </Typography>
                                 }
                                 action={
-                                    <ExpandMore
-                                        expand={expandedIndex === index}
+                                    <IconButton
                                         onClick={() => handleExpandClick(index)}
                                         aria-expanded={expandedIndex === index}
                                         aria-label="show more"
                                     >
-                                        <ExpandMoreIcon sx={{color: "#888"}}/>
-                                    </ExpandMore>
+                                        <ExpandMoreIcon
+                                            sx={{
+                                                transform:
+                                                    expandedIndex === index ? "rotate(180deg)" : "rotate(0deg)",
+                                                transition: "transform 0.3s ease",
+                                            }}
+                                        />
+                                    </IconButton>
                                 }
-                                sx={{
-                                    cursor: "pointer",
-                                    padding: "1rem",
-                                    background: "rgba(255, 255, 255, 0.5)",
-                                    borderBottom: "1px solid rgba(255, 255, 255, 0.3)"
-                                }} // Glassy effect for header
-                                onClick={() => handleExpandClick(index)}
                             />
                             <Collapse in={expandedIndex === index} timeout="auto" unmountOnExit>
-                                <hr/>
-                                <CardContent
-                                    sx={{
-                                        background: "rgba(255, 255, 255, 0.85)", // Semi-transparent content
-                                        padding: "1.5rem",
-                                        borderTop: "1px solid rgba(255, 255, 255, 0.2)",
-                                        transition: "background-color 0.3s ease",
-                                    }}
-                                >
-                                    <Typography
-                                        variant="body1"
-                                        sx={{color: "#34495e", lineHeight: "1.75"}}
-                                    >
-                                        <strong>Diginnovain Solution:</strong> {item.solution}
-                                    </Typography>
+                                <CardContent>
+                                    <Typography>{problem.solution}</Typography>
                                 </CardContent>
                             </Collapse>
                         </Card>
@@ -400,33 +354,5 @@ const Homeinfo = () => {
     );
 };
 
-const StyledBox = styled(Box)({
-    width: "100%",
-    maxWidth: "29rem",
-    marginTop: "2.125rem",
-    height: '100%',
-    paddingTop: "2rem",
-    borderRadius: "0.75rem",
-    padding: "1rem",
-    textAlign: "center",
-});
-
-const StyledTypography = styled(Typography)({
-    maxWidth: "16.25rem",
-    color: "#0a0812",
-    fontSize: "1rem",
-    textAlign: "center",
-    marginTop: "1.25rem",
-    margin: "0 auto",
-});
-
-const StyleTypography = styled(Typography)({
-    fontSize: "1.375rem",
-    fontWeight: 700,
-    textAlign: "center",
-    maxWidth: "16.25rem",
-    marginTop: "1.5rem",
-    margin: "0 auto",
-});
 
 export default Homeinfo;
