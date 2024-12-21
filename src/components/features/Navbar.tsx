@@ -184,7 +184,9 @@ const Navbar = () => {
                         hours={hours}
                     />
                 ) : view === 3 ? (
-                    <RequestDemoForm date={date} setView={setView}/>
+                    <RequestDemoForm date={date} setView={setView} onSendClick={function (): void {
+                                throw new Error("Function not implemented.");
+                            } }/>
                 ) : null}
             </div>
         </nav>
