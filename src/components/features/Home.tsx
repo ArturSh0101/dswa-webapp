@@ -65,9 +65,9 @@ const Home: React.FC = () => {
       <Box
         sx={{
           backgroundImage:
-            "url(https://static.tildacdn.net/tild3432-3066-4263-b862-393361653266/shape_blur_center.png)",
+              'linear-gradient(to bottom, #ffffff, #c7dfff, #c7dfff, #ffffff)',
           backgroundRepeat: "no-repeat",
-          backgroundSize: "100% 600px",
+          backgroundSize: "100% 650px",
         }}
       >
         <Homeinfo />

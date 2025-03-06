@@ -54,7 +54,7 @@ const Homeinfo = () => {
     ];
 
     return (
-        <Container sx={{marginTop: "1rem", width: {md: "100%"}}}>
+        <Container sx={{marginTop: "2rem", width: {md: "100%"}}}>
             <Grid
                 container
                 spacing={4}

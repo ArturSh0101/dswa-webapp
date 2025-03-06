@@ -81,27 +81,6 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
         };
     }, [view]);
 
-    // const stats = [
-    //     {
-    //         icon: <PeopleIcon fontSize="large" sx={{ color: "white" }} />,
-    //         value: "370,000+",
-    //         label: "Users",
-    //         gradient: "linear-gradient(135deg, #6a11cb, #2575fc)",
-    //     },
-    //     {
-    //         icon: <TaskAltIcon fontSize="large" sx={{ color: "white" }} />,
-    //         value: "26,270,654",
-    //         label: "Tasks Automated",
-    //         gradient: "linear-gradient(135deg, #11998e, #38ef7d)",
-    //     },
-    //     {
-    //         icon: <ThumbUpAltIcon fontSize="large" sx={{ color: "white" }} />,
-    //         value: "9.6/10",
-    //         label: "Customers Recommend",
-    //         gradient: "linear-gradient(135deg, #ff6a00, #ee0979)",
-    //     },
-    // ];
-
     const topStats = [
         {
             value: "5,390,707",
@@ -301,7 +280,7 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
             <Box
                 sx={{
                     backgroundImage:
-                        "url(https://static.tildacdn.net/tild3432-3066-4263-b862-393361653266/shape_blur_center.png)",
+                        'linear-gradient(to bottom, #F6F9FE, #c7dfff, #c7dfff, #F6F9FE)',
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                     backgroundRepeat: "no-repeat",

@@ -109,7 +109,11 @@ export const Openchat: React.FC = () => {
           <Typography>{message}</Typography>
           <Button
             sx={{ marginTop: "0.125rem", color: "#4f46e5" }}
-            onClick={() => setIsSuccess(false)}
+            onClick={() => {
+                setIsSuccess(false);
+                setMessage("");
+                reset();
+            }}
           >
             Go back
           </Button>
@@ -178,19 +182,19 @@ export const Openchat: React.FC = () => {
             type="submit"
             disabled={isSubmitting}
             variant="contained"
-            color="primary"
             sx={{
+              background: "#6366f1",
               padding: "1rem 7rem",
               margin:'0.625rem auto',
               borderRadius: "0.25rem",
-              border: "0.1875rem solid #1976d2",
+              border: "0.1875rem solid #6366f1",
               "&:hover": {
                 backgroundColor: "white",
                 color: "#6366f1",
                 borderColor: "#6366f1",
               },
               "&:disabled": {
-                backgroundColor: "#ccc",
+                backgroundColor: "#6366f1",
                 cursor: "not-allowed",
               },
             }}
