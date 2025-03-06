@@ -279,7 +279,7 @@ const Header: React.FC = () => {
                 left: 0,
                 zIndex: 1000,
                 width: '100%',
-                borderColor:'transparent'
+                borderColor:'transparent',
             }}
         >
             <Box
