@@ -27,7 +27,7 @@ const PopupWidget = () => {
 
     await axios
       .post(
-        "https://www.diginnovain.com/api/mail",
+        "https://www.diginnovain.com/api/calendar",
         {
           name: data.name,
           email: data.email,

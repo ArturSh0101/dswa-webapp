@@ -22,7 +22,7 @@ export const Openchat: React.FC = () => {
   const onSubmit: SubmitHandler<MyFormValues> = async (values) => {
     try {
       const response = await axios.post(
-        "https://www.diginnovain.com/api/calendar",
+        "https://www.diginnovain.com/api/mail",
         {
           name: values.fullName,
           email: values.email,
