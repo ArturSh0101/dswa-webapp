@@ -426,7 +426,6 @@ const Header: React.FC = () => {
                         {view === 2 && (
                             <Box
                                 sx={{
-                                    padding: '1.25rem',
                                     borderRadius: '0.5rem',
                                     boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
                                     minWidth: '18.75rem',
