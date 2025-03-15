@@ -76,7 +76,8 @@ const Navbar = () => {
 
     return (
         <nav className={`fixed w-full top-0 z-50 px-2 ${navbarBg}`}>
-            <div className={`container relative flex items-center justify-between w-full mx-auto z-20 py-4 ${navbarBg}`}>
+            <div
+                className={`container relative flex items-center justify-between w-full mx-auto z-20 py-4 ${navbarBg}`}>
                 <LogoSvg/>
                 <div className="flex lg:hidden items-center gap-1">
                     <div
@@ -184,9 +185,7 @@ const Navbar = () => {
                         hours={hours}
                     />
                 ) : view === 3 ? (
-                    <RequestDemoForm date={date} setView={setView} onSendClick={function (): void {
-                                throw new Error("Function not implemented.");
-                            } }/>
+                    <RequestDemoForm date={date} setView={setView}/>
                 ) : null}
             </div>
         </nav>

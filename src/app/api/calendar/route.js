@@ -52,7 +52,7 @@ export async function POST(req) {
     const {date, emails} = await req.json();
 
     const _emails = emails.map((email) => {
-        return email.value;
+        return email.email;
     })
 
     try {

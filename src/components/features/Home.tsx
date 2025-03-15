@@ -121,34 +121,45 @@ const Home: React.FC = () => {
               <RequestDemoForm
                 date={selectedDate!}
                 setView={setView}
-                onSendClick={handleSendClick}
               />
             )}
             {view === 5 && (
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  padding: "1.25rem",
-                  borderRadius: "0.5rem",
-                  boxShadow: "0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)",
-                  backgroundColor: "white",
-                }}
-              >
-                <Typography variant="h5">Thank you!</Typography>
-                <Typography variant="body1" sx={{ marginBottom: "1.25rem" }}>
-                  Your request has been submitted successfully. We will contact
-                  you soon.
-                </Typography>
-                <Button
-                  onClick={handleClose}
-                  variant="contained"
-                  color="primary"
+                <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      padding: "1.5rem",
+                      borderRadius: "1rem",
+                      boxShadow: "0px 12px 32px rgba(0, 0, 0, 0.15)",
+                      backgroundColor: "white",
+                      maxWidth: "400px",
+                      textAlign: "center",
+                      background: "linear-gradient(135deg, #f9fafc, #ffffff)",
+                    }}
                 >
-                  Close
-                </Button>
-              </Box>
+                  <Typography variant="h5" fontWeight={700} color="primary" gutterBottom>
+                    🎉 Thank You!
+                  </Typography>
+                  <Typography variant="body1" sx={{ marginBottom: "1.5rem", color: "text.secondary" }}>
+                    Your request has been submitted successfully. We will get in touch with you soon.
+                  </Typography>
+                  <Button
+                      onClick={handleClose}
+                      variant="contained"
+                      sx={{
+                        backgroundColor: "#1a73e8",
+                        color: "white",
+                        padding: "0.75rem 1.5rem",
+                        borderRadius: "0.75rem",
+                        fontWeight: 600,
+                        textTransform: "none",
+                        "&:hover": { backgroundColor: "#1558b3" },
+                      }}
+                  >
+                    Close
+                  </Button>
+                </Box>
             )}
           </Box>
         </Box>

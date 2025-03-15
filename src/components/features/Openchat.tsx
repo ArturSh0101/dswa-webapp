@@ -3,7 +3,7 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import axios from "axios";
 import { Box, Typography, TextField, Button } from "@mui/material";
 
-interface MyFormValues {
+interface FormValues {
   fullName: string;
   email: string;
   yourMessage: string;
@@ -15,11 +15,11 @@ export const Openchat: React.FC = () => {
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm<MyFormValues>();
+  } = useForm<FormValues>();
   const [isSuccess, setIsSuccess] = useState(false);
   const [message, setMessage] = useState("");
 
-  const onSubmit: SubmitHandler<MyFormValues> = async (values) => {
+  const onSubmit: SubmitHandler<FormValues> = async (values) => {
     try {
       const response = await axios.post(
         "https://www.diginnovain.com/api/mail",

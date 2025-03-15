@@ -71,9 +71,9 @@ const Header: React.FC = () => {
     const handleDateClick = (date: Date) => {
         setSelectedDate(date);
         const availableHours = [
-            '1:00 AM','2:00 AM','3:00 AM','4:00 AM','5:00 AM','6:00 AM','7:00 AM',
-            '8:00 AM','9:00 AM','10:00 AM', '11:00 AM','12:00 PM', '1:00 PM', '2:00 PM',
-            '3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM','8:00 PM','9:00 PM',
+            '1:00 AM', '2:00 AM', '3:00 AM', '4:00 AM', '5:00 AM', '6:00 AM', '7:00 AM',
+            '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM',
+            '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM', '9:00 PM',
             '10:00 PM', '11:00 PM', '12:00 AM'
         ];
         setHours(availableHours);
@@ -279,7 +279,7 @@ const Header: React.FC = () => {
                 left: 0,
                 zIndex: 1000,
                 width: '100%',
-                borderColor:'transparent',
+                borderColor: 'transparent',
             }}
         >
             <Box
@@ -445,24 +445,41 @@ const Header: React.FC = () => {
                         {view === 3 &&
                             <RenderTimeOptions setView={setView} handleTimeClick={handleTimeClick} hours={hours}/>}
                         {view === 4 &&
-                            <RequestDemoForm date={selectedDate!} setView={setView} onSendClick={handleSendClick}/>}
+                            <RequestDemoForm date={selectedDate!} setView={setView}/>}
                         {view === 5 && (
                             <Box
                                 sx={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    alignItems: 'center',
-                                    padding: '1.25rem',
-                                    borderRadius: '0.5rem',
-                                    boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
-                                    backgroundColor: 'white'
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    padding: "1.5rem",
+                                    borderRadius: "1rem",
+                                    boxShadow: "0px 12px 32px rgba(0, 0, 0, 0.15)",
+                                    backgroundColor: "white",
+                                    maxWidth: "400px",
+                                    textAlign: "center",
+                                    background: "linear-gradient(135deg, #f9fafc, #ffffff)",
                                 }}
                             >
-                                <Typography variant="h5">Thank you!</Typography>
-                                <Typography variant="body1" sx={{marginBottom: '1.25rem'}}>
-                                    Your request has been submitted successfully. We will contact you soon.
+                                <Typography variant="h5" fontWeight={700} color="primary" gutterBottom>
+                                    🎉 Thank You!
                                 </Typography>
-                                <Button onClick={() => setView(0)} variant="contained" color="primary">
+                                <Typography variant="body1" sx={{marginBottom: "1.5rem", color: "text.secondary"}}>
+                                    Your request has been submitted successfully. We will get in touch with you soon.
+                                </Typography>
+                                <Button
+                                    onClick={() => setView(0)}
+                                    variant="contained"
+                                    sx={{
+                                        backgroundColor: "#1a73e8",
+                                        color: "white",
+                                        padding: "0.75rem 1.5rem",
+                                        borderRadius: "0.75rem",
+                                        fontWeight: 600,
+                                        textTransform: "none",
+                                        "&:hover": {backgroundColor: "#1558b3"},
+                                    }}
+                                >
                                     Close
                                 </Button>
                             </Box>

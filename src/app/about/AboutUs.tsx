@@ -1,11 +1,8 @@
 "use client"
 
 import React, {useEffect, useRef, useState} from 'react';
-import {Typography, Box, Grid, Container, Button, Tooltip} from "@mui/material";
+import {Typography, Box, Grid, Container, Button} from "@mui/material";
 import {styled} from "@mui/system";
-import Logo from "@/assets/svg/logo";
-import Header from "../../components/features/Header";
-import Footer from "@/components/features/Footer";
 import Chat from '@/components/features/Chat';
 import {Openchat} from '@/components/features/Openchat';
 import RequestDemoForm from '@/components/features/RequestDemoForm';
@@ -57,10 +54,6 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
 
     const handleTimeClick = (time: string) => {
         setView(4);
-    };
-
-    const handleSendClick = () => {
-        setView(5);
     };
 
     const handleClose = () => {
@@ -431,24 +424,41 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
                         {view === 3 &&
                             <RenderTimeOptions setView={setView} handleTimeClick={handleTimeClick} hours={hours}/>}
                         {view === 4 &&
-                            <RequestDemoForm date={selectedDate!} setView={setView} onSendClick={handleSendClick}/>}
+                            <RequestDemoForm date={selectedDate!} setView={setView}/>}
                         {view === 5 && (
                             <Box
                                 sx={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    alignItems: 'center',
-                                    padding: '1.25rem',
-                                    borderRadius: '0.5rem',
-                                    boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
-                                    backgroundColor: 'white'
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    padding: "1.5rem",
+                                    borderRadius: "1rem",
+                                    boxShadow: "0px 12px 32px rgba(0, 0, 0, 0.15)",
+                                    backgroundColor: "white",
+                                    maxWidth: "400px",
+                                    textAlign: "center",
+                                    background: "linear-gradient(135deg, #f9fafc, #ffffff)",
                                 }}
                             >
-                                <Typography variant="h5">Thank you!</Typography>
-                                <Typography variant="body1" sx={{marginBottom: '1.25rem'}}>
-                                    Your request has been submitted successfully. We will contact you soon.
+                                <Typography variant="h5" fontWeight={700} color="primary" gutterBottom>
+                                    🎉 Thank You!
                                 </Typography>
-                                <Button onClick={() => setView(0)} variant="contained" color="primary">
+                                <Typography variant="body1" sx={{marginBottom: "1.5rem", color: "text.secondary"}}>
+                                    Your request has been submitted successfully. We will get in touch with you soon.
+                                </Typography>
+                                <Button
+                                    onClick={handleClose}
+                                    variant="contained"
+                                    sx={{
+                                        backgroundColor: "#1a73e8",
+                                        color: "white",
+                                        padding: "0.75rem 1.5rem",
+                                        borderRadius: "0.75rem",
+                                        fontWeight: 600,
+                                        textTransform: "none",
+                                        "&:hover": {backgroundColor: "#1558b3"},
+                                    }}
+                                >
                                     Close
                                 </Button>
                             </Box>

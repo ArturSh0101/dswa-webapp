@@ -1,43 +1,57 @@
-import React from 'react';
-import {Box, Typography, TextField, IconButton, Button} from '@mui/material';
-import {Close as CloseIcon} from '@mui/icons-material';
+import React, {useState} from 'react';
+import {Box, Typography, TextField, IconButton, Button, Divider, Alert} from '@mui/material';
+import { Close as CloseIcon } from '@mui/icons-material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
-import {useForm, Controller, useFieldArray} from 'react-hook-form';
+import { useForm, Controller, useFieldArray } from 'react-hook-form';
+import axios from "axios";
 
 interface RequestDemoFormProps {
     date?: Date;
     setView: (view: number) => void;
-    onSendClick: () => void;
-    onClose?: () => void
+    onClose?: () => void;
 }
 
 interface FormValues {
     emails: { email: string }[];
 }
 
-const RequestDemoForm: React.FC<RequestDemoFormProps> = ({date, setView, onSendClick, onClose}) => {
-    const {control, handleSubmit, reset} = useForm<FormValues>({
-        defaultValues: {
-            emails: [{email: ''}],
-        },
+const RequestDemoForm: React.FC<RequestDemoFormProps> = ({ setView, date }) => {
+    const { control, handleSubmit, reset } = useForm<FormValues>({
+        defaultValues: { emails: [{ email: '' }] },
     });
 
-    const {fields, append, remove} = useFieldArray({
-        control,
-        name: 'emails',
-    });
+    const [error, setError] = useState<string>();
 
-    const handleAddEmail = () => {
-        append({email: ''});
-    };
+    const { fields, append, remove } = useFieldArray({ control, name: 'emails' });
 
-    const handleSendClick = (data: FormValues) => {
-        const emailErrors = data.emails.some(({email}) => email.trim() === '');
+    const handleAddEmail = () => append({ email: '' });
 
-        if (!emailErrors) {
-            onSendClick();
-            reset();
+    const handleSend = async (data: FormValues) => {
+
+        try {
+            const response = await axios.post(
+                "https://www.diginnovain.com/api/calendar",
+                {
+                    date: date,
+                    emails: data.emails,
+                },
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+
+            const json = response.data;
+
+            if (json.success) {
+                setView(5);
+                setError("");
+                reset();
+            }
+        } catch (error) {
+            setError("An unexpected error occurred.")
         }
     };
 
@@ -47,111 +61,81 @@ const RequestDemoForm: React.FC<RequestDemoFormProps> = ({date, setView, onSendC
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                padding: '1.25rem',
-                borderRadius: '0.5rem',
-                boxShadow: '0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.1)',
-                backgroundColor: 'white',
+                padding: 4,
+                borderRadius: 4,
+                boxShadow: '0px 12px 32px rgba(0, 0, 0, 0.15)',
+                bgcolor: '#ffffff',
+                width: '100%',
+                maxWidth: 500,
+                textAlign: 'center',
+                background: 'linear-gradient(135deg, #fafbfc, #ffffff)',
             }}
         >
-            <Box
-                sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    width: '100%',
-                    marginBottom: '1.25rem',
-                }}
-            >
-                <Typography variant="h6">Request Demo</Typography>
-                <IconButton onClick={() => setView(0)}>
-                    <CloseIcon/>
+            <Box display="flex" justifyContent="space-between" alignItems="center" width="100%" mb={2}>
+                <Typography variant="h5" fontWeight={700} color="text.primary">
+                    Request a Demo
+                </Typography>
+                <IconButton onClick={() => setView(0)} sx={{ color: 'grey.600' }}>
+                    <CloseIcon />
                 </IconButton>
             </Box>
-            <Box
-                component="form"
-                onSubmit={handleSubmit(handleSendClick)}
-                sx={{
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.625rem',
-                }}
-            >
+            <Divider sx={{ width: '100%', mb: 2 }} />
+            <Box component="form" onSubmit={handleSubmit(handleSend)} sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {fields.map((field, index) => (
-                    <Box
-                        key={field.id}
-                        sx={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.625rem',
-                        }}
-                    >
+                    <Box key={field.id} display="flex" alignItems="center" gap={1}>
                         <Controller
                             name={`emails.${index}.email`}
                             control={control}
-                            rules={{required: 'Email is required'}}
-                            render={({field, fieldState: {error}}) => (
+                            rules={{ required: 'Email is required' }}
+                            render={({ field, fieldState: { error } }) => (
                                 <TextField
-                                    type="email"
-                                    label="Email address"
                                     fullWidth
+                                    type="email"
+                                    label="Email Address"
                                     {...field}
                                     error={!!error}
-                                    helperText={error ? error.message : ''}
+                                    helperText={error?.message}
+                                    variant="filled"
+                                    size="medium"
+                                    sx={{ backgroundColor: '#f5f7fa', boxShadow: 1 }}
                                 />
                             )}
                         />
-                        <IconButton
-                            onClick={() => remove(index)}
-                            sx={{
-                                color: '#F4364C',
-                                fontSize: '1rem',
-                                padding: 0
-                            }}
-                        >
-                            <DeleteOutlineIcon fontSize={'small'}/>
-                        </IconButton>
+                        {fields.length > 1 && (
+                            <IconButton onClick={() => remove(index)} sx={{ color: 'error.main' }}>
+                                <DeleteOutlineIcon fontSize="small" />
+                            </IconButton>
+                        )}
                     </Box>
                 ))}
                 <Button
                     type="button"
                     onClick={handleAddEmail}
-                    sx={{
-                        color: '#bdbdbd',
-                        alignSelf: 'center',
-                        marginTop: '0.625rem',
-                    }}
+                    color="primary"
+                    variant="text"
+                    sx={{ borderRadius: 2, textTransform: 'none', py: 1, fontWeight: 600, }}
+                    startIcon={<AddCircleOutlineIcon />}
                 >
-                    <AddCircleOutlineIcon/>
+                    Add More Emails
                 </Button>
-                <Box
-                    sx={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        marginTop: '1.25rem',
-                    }}
-                >
+                {error && <Alert severity="error">{error}</Alert>}
+                <Divider sx={{ width: '100%', mt: 2 }} />
+                <Box display="flex" justifyContent="space-between" width="100%" mt={2}>
                     <Button
                         type="button"
                         onClick={() => setView(3)}
-                        sx={{
-                            color: 'red',
-                            '&:hover': {
-                                color: 'darkred',
-                            },
-                        }}
+                        color="error"
+                        variant="text"
+                        sx={{ textTransform: 'none', fontWeight: 600 }}
                     >
-                        Back
+                        Cancel
                     </Button>
                     <Button
                         type="submit"
-                        sx={{
-                            color: '#6366f1',
-                            '&:hover': {
-                                color: '#6366f1',
-                            },
-                        }}
+                        variant="contained"
+                        sx={{ textTransform: 'none', px: 3, py: 1, borderRadius: 2, fontWeight: 600, backgroundColor: '#1a73e8', '&:hover': { backgroundColor: '#0f5bb5' } }}
                     >
-                        Send
+                        Send Request
                     </Button>
                 </Box>
             </Box>
