@@ -386,7 +386,7 @@ const Header: React.FC = () => {
                                             borderWidth: '2px',
                                         },
                                     }}
-                                    // onClick={funOpen}
+                                    onClick={handleRequestDemo}
                                 >
                                     REQUEST DEMO
                                 </Button>

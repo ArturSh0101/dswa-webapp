@@ -144,7 +144,6 @@ const Homeinfo = () => {
             <Box sx={{marginTop: "0", width: "100%"}}>
                 <Grid
                     container
-                    spacing={4}
                     sx={{
                         maxWidth: "90rem",
                         margin: "1.875rem auto",
