@@ -30,7 +30,7 @@ const Footer = () => {
               </Typography>
             </Box>
             <Box sx={{ color: '#aaa', fontSize: '0.875rem', marginTop: '1rem' }}>
-              2023 © Diginnovain Inc.
+              2023 © Diginnovain LLC.
             </Box>
           </Grid>
 
@@ -62,7 +62,7 @@ const Footer = () => {
             <FooterLink href="#">
               Contact Us
             </FooterLink>
-            <FooterLink href="#">
+            <FooterLink href="/privacy-policy">
               Privacy Policy
             </FooterLink>
             <FooterTitle variant="subtitle1" sx={{ marginTop: '1rem' }}>
