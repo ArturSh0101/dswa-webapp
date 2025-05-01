@@ -1,5 +1,5 @@
 "use client"
-import React from "react"
+import React, {ReactNode} from "react"
 import {
     Container,
     Typography,
@@ -15,7 +15,12 @@ import {
 } from "@mui/material"
 import {Email, Language} from "@mui/icons-material";
 
-const Section = ({ title, children }) => (
+interface ISection {
+    title: string;
+    children: ReactNode;
+}
+
+const Section = ({ title, children }: ISection) => (
     <Box mb={6}>
         <Typography
             variant="h5"
