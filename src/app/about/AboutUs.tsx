@@ -284,8 +284,8 @@ const AboutUs: React.FC<AboutUsInterface> = ({pos, id}) => {
                 <Container>
                     <StyledH1>Let's talk!</StyledH1>
                     <Box sx={{mt: 6}}>
-                        <StyledH3>For media requests: </StyledH3>
-                        <StyledTalkTypography>diginnovain@gmail.com</StyledTalkTypography>
+                        <StyledH3>For media requests:</StyledH3>
+                        <StyledTalkTypography>hello@diginnovainllc.com</StyledTalkTypography>
                     </Box>
                 </Container>
             </Box>
