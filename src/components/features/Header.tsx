@@ -101,19 +101,6 @@ const Header: React.FC = () => {
             >
                 <Box sx={{display: 'flex', justifyContent: 'flex-start', alignItems: 'center', gap: '1rem'}}>
                     <Logo/>
-                    <Typography
-                        variant="h6"
-                        sx={{
-                            marginLeft: '0.05rem',
-                            fontSize: '1.875rem',
-                            fontWeight: 600,
-                            textAlign: 'left',
-                            lineHeight: '5rem',
-                            color: 'black',
-                        }}
-                    >
-                        Diginnovain
-                    </Typography>
                 </Box>
                 <Box sx={{flexGrow: 1}}/>
                 {menuItems.map((item) => (
@@ -177,18 +164,6 @@ const Header: React.FC = () => {
                 }}
             >
                 <Logo/>
-                <Typography
-                    variant="h6"
-                    sx={{
-                        fontSize: '1.875rem',
-                        fontWeight: 600,
-                        textAlign: 'left',
-                        lineHeight: '5rem',
-                        color: 'black',
-                    }}
-                >
-                    Diginnovain
-                </Typography>
                 <Box sx={{flexGrow: 1}}/>
                 {menuItems.map((item) => (
                     <Box
@@ -250,19 +225,6 @@ const Header: React.FC = () => {
             >
                 <Box sx={{display: 'flex', justifyContent: 'flex-start', alignItems: 'center', gap: '1rem'}}>
                     <Logo/>
-                    <Typography
-                        variant="h6"
-                        sx={{
-                            marginLeft: '0.05rem',
-                            fontSize: '1.875rem',
-                            fontWeight: 600,
-                            textAlign: 'left',
-                            lineHeight: '5rem',
-                            color: 'black',
-                        }}
-                    >
-                        Diginnovain
-                    </Typography>
                 </Box>
                 <IconButton color="inherit" onClick={toggleDrawer} sx={{marginLeft: 'auto'}}>
                     {isOpen ? <CloseIcon/> : <MenuIcon/>}
@@ -329,17 +291,6 @@ const Header: React.FC = () => {
                             <Box
                                 sx={{display: 'flex', justifyContent: 'flex-start', alignItems: 'center', gap: '1rem'}}>
                                 <Logo/>
-                                <Typography
-                                    variant="h6"
-                                    sx={{
-                                        fontSize: '1.25rem',
-                                        fontWeight: 600,
-                                        color: 'black',
-                                        boxSizing: 'border-box',
-                                    }}
-                                >
-                                    Diginnovain
-                                </Typography>
                             </Box>
                             <IconButton color="inherit" onClick={toggleDrawer}>
                                 <CloseIcon/>
