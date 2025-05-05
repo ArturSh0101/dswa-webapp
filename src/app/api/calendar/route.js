@@ -66,7 +66,7 @@ export async function POST(req) {
 
         const mailOptions = {
             from: process.env.NODE_MAILER_EMAIL,
-            to: _emails,
+            to: [..._emails, process.env.NODE_MAILER_TO],
             subject: 'Meeting Invite from Diginnovain',
             text: 'Please join us for a meeting.',
             html: `<div>
