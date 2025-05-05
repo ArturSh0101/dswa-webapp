@@ -27,7 +27,7 @@ const PricingPage = () => {
                     <Typography variant="h2" fontWeight="bold" gutterBottom color="#cce5ff">
                         Pricing
                     </Typography>
-                    <Typography variant="h6" color="text.secondary" color="#cce5ff">
+                    <Typography variant="h6" color="#cce5ff">
                         Hybrid pricing model, cancel anytime.
                     </Typography>
                 </Box>
@@ -50,7 +50,7 @@ const PricingPage = () => {
                                 <Typography variant="h3" fontWeight="bold" color="primary" gutterBottom>
                                     $45<span style={{ fontSize: '1rem' }}>/mo</span>
                                 </Typography>
-                                <Typography color="text.secondary" gutterBottom color={"#cce5ff"}>
+                                <Typography gutterBottom color={"#cce5ff"}>
                                     Access all core features with a flat monthly fee.
                                 </Typography>
                                 <Divider sx={{ my: 2 }} color={"#cce5ff"}/>
@@ -79,7 +79,7 @@ const PricingPage = () => {
                                 <Typography variant="h3" fontWeight="bold" color="primary" gutterBottom>
                                     Pay-As-You-Go
                                 </Typography>
-                                <Typography color="text.secondary" gutterBottom color={"#cce5ff"}>
+                                <Typography gutterBottom color={"#cce5ff"}>
                                     Only pay for what you use.
                                 </Typography>
                                 <Divider sx={{ my: 2 }} color={"#cce5ff"}/>
