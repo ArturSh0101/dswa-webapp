@@ -11,7 +11,7 @@ import {
     ListItem,
     ListItemIcon,
     ListItemText,
-    List
+    List, Divider
 } from '@mui/material';
 import Youtube from '../../assets/svg/youtube';
 import Linkedin from '../../assets/svg/linkedin';
@@ -54,27 +54,12 @@ const Footer = () => {
                                 </Typography>
                             </Box>
                         </Box>
-                        <Box sx={{color: '#aaa', fontSize: '0.875rem', marginTop: '1rem'}}>
-                            2023 © Diginnovain LLC.
-                        </Box>
                     </Grid>
 
                     <Grid item xs={12} sm={6} md={2}>
                         <FooterTitle variant="subtitle1">
                             Products
                         </FooterTitle>
-                        <FooterLink href="#">
-                            Web Scrapping
-                        </FooterLink>
-                    </Grid>
-
-                    <Grid item xs={12} sm={6} md={2}>
-                        <FooterTitle variant="subtitle1">
-                            Company
-                        </FooterTitle>
-                        <FooterLink href="/about">
-                            About Us
-                        </FooterLink>
                         <FooterLink href="/product">
                             Product
                         </FooterLink>
@@ -82,44 +67,76 @@ const Footer = () => {
 
                     <Grid item xs={12} sm={6} md={2}>
                         <FooterTitle variant="subtitle1">
-                            Resources
+                            Company
                         </FooterTitle>
-                        <FooterLink href="#">
-                            Contact Us
+                        <FooterLink href="/">
+                           Home
                         </FooterLink>
+                        <FooterLink href="/about">
+                            About Us
+                        </FooterLink>
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} md={2}>
+                        <FooterTitle variant="subtitle1">
+                            Legal
+                        </FooterTitle>
                         <FooterLink href="/privacy-policy">
                             Privacy Policy
                         </FooterLink>
-                        <FooterTitle variant="subtitle1" sx={{marginTop: '1rem'}}>
+                        <FooterLink href="/terms">
+                            Terms of service
+                        </FooterLink>
+                        <FooterTitle variant="subtitle1">
                             Follow Us
                         </FooterTitle>
-                        <Box>
-                            {/*<FooterLink href="#">*/}
-                            {/*  <StyledBox>*/}
-                            {/*    <Instagram /> Instagram*/}
-                            {/*  </StyledBox>*/}
-                            {/*</FooterLink>*/}
-                            <FooterLink href="https://www.youtube.com/@Diginnovain">
+                        <Box
+                            sx={{
+                                display: 'flex',
+                                gap: 2,
+                            }}
+                        >
+                            <FooterLink
+                                href="https://www.youtube.com/@Diginnovain"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <StyledBox>
-                                    <Youtube/> YouTube
+                                    <Youtube />
                                 </StyledBox>
                             </FooterLink>
-                            {/*<FooterLink href="#">*/}
-                            {/*  <StyledBox>*/}
-                            {/*    <Twitter /> Twitter*/}
-                            {/*  </StyledBox>*/}
-                            {/*</FooterLink>*/}
-                            {/*<FooterLink href="#">*/}
-                            {/*  <StyledBox>*/}
-                            {/*    <Facebook /> Facebook*/}
-                            {/*  </StyledBox>*/}
-                            {/*</FooterLink>*/}
-                            <FooterLink href="https://www.linkedin.com/company/diginnoavin">
+                            <FooterLink
+                                href="https://www.linkedin.com/company/diginnoavin"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <StyledBox>
-                                    <Linkedin/> LinkedIn
+                                    <Linkedin />
                                 </StyledBox>
                             </FooterLink>
                         </Box>
+                    </Grid>
+                    <Divider sx={{ width: '100%', backgroundColor: '#000', mt: 6}}/>
+                    <Grid
+                        container
+                        alignItems="center"
+                        justifyContent="center"
+                        sx={{
+                            mt: 2,
+                            flexWrap: { xs: 'wrap', sm: 'nowrap' },
+                        }}
+                    >
+                        <Grid item>
+                            <Box
+                                sx={{
+                                    color: '#aaa',
+                                    fontSize: '0.875rem',
+                                    textAlign: { xs: 'center', sm: 'left' },
+                                }}
+                            >
+                                © 2025 Diginnovain LLC
+                            </Box>
+                        </Grid>
                     </Grid>
                 </Grid>
             </Container>
