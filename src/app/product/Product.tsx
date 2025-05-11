@@ -5,6 +5,7 @@ import {Box, Button, Typography, Container, Grid} from "@mui/material";
 import {styled} from "@mui/system";
 import {ArrowsDownFadeAnimation} from "@/components/shared/ArrowsDownFadeAnimation";
 import Video from "@/components/features/Video";
+import Link from "next/link";
 
 interface Props {
     id: string;
@@ -40,19 +41,21 @@ const Product: React.FC<Props> = ({id}) => {
                             Solution for Accurate, Efficient, and Ethical Data Extraction.
                         </Typography>
                         <Box sx={{display: "flex", gap: 2, mt: 4}}>
-                            {/*<Button*/}
-                            {/*    variant="contained"*/}
-                            {/*    sx={{*/}
-                            {/*        backgroundColor: "white",*/}
-                            {/*        color: "black",*/}
-                            {/*        fontWeight: 600,*/}
-                            {/*        px: 4,*/}
-                            {/*        py: 1.5,*/}
-                            {/*        "&:hover": {backgroundColor: "#9d3df9", color: "white"},*/}
-                            {/*    }}*/}
-                            {/*>*/}
-                            {/*    Start Now*/}
-                            {/*</Button>*/}
+                            <Link href="https://app.diginnovain.com/login" passHref>
+                                <Button
+                                    variant="contained"
+                                    sx={{
+                                        backgroundColor: "white",
+                                        color: "black",
+                                        fontWeight: 600,
+                                        px: 4,
+                                        py: 1.5,
+                                        "&:hover": {backgroundColor: "#9d3df9", color: "white"},
+                                    }}
+                                >
+                                    Start Now
+                                </Button>
+                            </Link>
                         </Box>
                     </Box>
                 </Container>
@@ -119,7 +122,7 @@ const Product: React.FC<Props> = ({id}) => {
                             <img
                                 src="/images/automate_prev_ui.png"
                                 alt="Assessment"
-                                style={{width: "100%", maxWidth: "600px", borderRadius: "10px", }}
+                                style={{width: "100%", maxWidth: "600px", borderRadius: "10px",}}
                             />
                         </Grid>
                     </Grid>
@@ -138,7 +141,7 @@ const Product: React.FC<Props> = ({id}) => {
                         {
                             title: "Target Website",
                             description:
-                            "Scraping Target's website offers the ability to extract a wealth of valuable data. This data can be leveraged to gain insights into market trends, monitor competitor pricing, and enhance decision-making for inventory management, pricing strategies, and promotional planning",
+                                "Scraping Target's website offers the ability to extract a wealth of valuable data. This data can be leveraged to gain insights into market trends, monitor competitor pricing, and enhance decision-making for inventory management, pricing strategies, and promotional planning",
                             image: "images/target-website.png",
                             step: 1,
                         },
@@ -241,7 +244,7 @@ const Product: React.FC<Props> = ({id}) => {
                         sx={{mb: 8, cursor: "pointer"}}>
                         <Video
                             src="./videos/chatUsage.mp4"
-                            width="80%"
+                            width="100%"
                             height="auto"
                             subtitles={[
                                 {
