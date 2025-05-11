@@ -10,6 +10,7 @@ import {
 import {styled} from "@mui/system";
 import Video from "./Video";
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Link from "next/link";
 
 
 const Homeinfo = () => {
@@ -66,7 +67,7 @@ const Homeinfo = () => {
                         sx={{
                             width: {md: "100%"},
                             marginLeft: {md: "0", lg: "10%"},
-                            marginTop: {xs: "2rem", md: "5vw"},
+                            marginTop: {xs: "1rem", md: "5vw"},
                             textAlign: {xs: "center", md: "center", lg: "left"},
                         }}
                     >
@@ -106,29 +107,31 @@ const Homeinfo = () => {
                             accuracy in collecting and structuring valuable information sourced
                             from the web.
                         </Typography>
-                        {/*<Button*/}
-                        {/*    variant="outlined"*/}
-                        {/*    sx={{*/}
-                        {/*        backgroundColor: "black",*/}
-                        {/*        color: "#fff",*/}
-                        {/*        borderRadius: "1.875rem",*/}
-                        {/*        width: "10.3125rem",*/}
-                        {/*        height: "3.4375rem",*/}
-                        {/*        marginTop: "1.875rem",*/}
-                        {/*        fontSize: "1rem",*/}
-                        {/*        fontWeight: 600,*/}
-                        {/*        border: "0.1875rem solid black",*/}
-                        {/*        textTransform: "none",*/}
-                        {/*        margin: {xs: "0 auto", md: "0 auto", lg: "0"},*/}
-                        {/*        "&:hover": {*/}
-                        {/*            backgroundColor: "#fff",*/}
-                        {/*            color: "black",*/}
-                        {/*            border: "0.1875rem solid black",*/}
-                        {/*        },*/}
-                        {/*    }}*/}
-                        {/*>*/}
-                        {/*    Start Now*/}
-                        {/*</Button>*/}
+                        <Link href="https://app.diginnovain.com/login" passHref>
+                            <Button
+                                variant="outlined"
+                                sx={{
+                                    backgroundColor: "black",
+                                    color: "#fff",
+                                    borderRadius: "1.875rem",
+                                    width: "10.3125rem",
+                                    height: "3.4375rem",
+                                    marginTop: "1.875rem",
+                                    fontSize: "1rem",
+                                    fontWeight: 600,
+                                    border: "0.1875rem solid black",
+                                    textTransform: "none",
+                                    margin: {xs: "0 auto", md: "0 auto", lg: "0"},
+                                    "&:hover": {
+                                        backgroundColor: "#fff",
+                                        color: "black",
+                                        border: "0.1875rem solid black",
+                                    },
+                                }}
+                            >
+                                Start Now
+                            </Button>
+                        </Link>
                     </Box>
                 </Grid>
                 <Grid item xs={12} md={6}>
