@@ -4,6 +4,7 @@ import React from "react";
 import {Box, Button, Typography, Container, Grid} from "@mui/material";
 import {styled} from "@mui/system";
 import {ArrowsDownFadeAnimation} from "@/components/shared/ArrowsDownFadeAnimation";
+import Video from "@/components/features/Video";
 
 interface Props {
     id: string;
@@ -61,6 +62,31 @@ const Product: React.FC<Props> = ({id}) => {
                     justifyContent={'center'}
                     sx={{mb: 8, cursor: "pointer"}}>
                     <ArrowsDownFadeAnimation/>
+                </Box>
+
+                <Box
+                    display={'flex'}
+                    justifyContent={'center'}
+                    sx={{mb: 8, cursor: "pointer"}}>
+                    <Video
+                        src="./videos/product.mp4"
+                        width="80%"
+                        height="auto"
+                        subtitles={[
+                            {
+                                src: "./videos/subtitles_en.vtt",
+                                kind: "subtitles",
+                                srcLang: "en",
+                                label: "English",
+                            },
+                            {
+                                src: "./videos/subtitles_es.vtt",
+                                kind: "subtitles",
+                                srcLang: "es",
+                                label: "Spanish",
+                            },
+                        ]}
+                    />
                 </Box>
 
                 <Container
@@ -204,6 +230,35 @@ const Product: React.FC<Props> = ({id}) => {
                             </Grid>
                         </Grid>
                     ))}
+                </Container>
+                <Container sx={{textAlign: "center", mb: 4}}>
+                    <Typography variant="h4" sx={{fontWeight: "bold", mb: 6, fontSize: "2.5rem"}}>
+                        Chat usage
+                    </Typography>
+                    <Box
+                        display={'flex'}
+                        justifyContent={'center'}
+                        sx={{mb: 8, cursor: "pointer"}}>
+                        <Video
+                            src="./videos/chatUsage.mp4"
+                            width="80%"
+                            height="auto"
+                            subtitles={[
+                                {
+                                    src: "./videos/subtitles_en.vtt",
+                                    kind: "subtitles",
+                                    srcLang: "en",
+                                    label: "English",
+                                },
+                                {
+                                    src: "./videos/subtitles_es.vtt",
+                                    kind: "subtitles",
+                                    srcLang: "es",
+                                    label: "Spanish",
+                                },
+                            ]}
+                        />
+                    </Box>
                 </Container>
             </Box>
         </section>
