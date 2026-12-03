@@ -26,7 +26,7 @@
     --radius-sm: 18px;
     --container: 1280px;
     --font: var(--font-sans), var(--font-armenian), "Inter", "Noto Sans Armenian", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: var(--font-mono), "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -199,7 +199,6 @@ html[lang="ru"] .h3 {
     white-space: nowrap;
     transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease),
     box-shadow 0.4s var(--ease), transform 0.25s var(--ease), background-position 0.6s var(--ease);
-    will-change: transform;
 }
 
 .btn:focus-visible,
@@ -3255,5 +3254,700 @@ html[lang="ru"] .hero .display {
         top: 12px;
         left: 12px;
         font-size: 11px;
+    }
+}
+
+/* =========================================================
+   v6 — mobile polish
+   ========================================================= */
+
+.footer-top > * {
+    min-width: 0;
+}
+
+.footer li,
+.footer a,
+.contact-aside dd {
+    overflow-wrap: anywhere;
+}
+
+.result-inline {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .section {
+        padding: 72px 0;
+    }
+
+    .section-tight {
+        padding: 44px 0;
+    }
+
+    .section-head {
+        margin-bottom: 36px;
+        gap: 18px;
+    }
+
+    .section-center {
+        margin-bottom: 40px;
+    }
+
+    .manifesto-section {
+        padding-bottom: 24px;
+    }
+
+    .showreel {
+        transform: none;
+    }
+}
+
+@media (max-width: 640px) {
+    body.site {
+        font-size: 16px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    /* header */
+    .header {
+        top: 10px;
+        padding: 0 10px;
+    }
+
+    .header-inner {
+        height: 60px;
+        padding: 0 8px 0 16px;
+        gap: 10px;
+    }
+
+    .logo {
+        padding: 10px 0;
+    }
+
+    .logo img {
+        height: 24px;
+    }
+
+    .lang-btn {
+        height: 44px;
+    }
+
+    .mobile-menu {
+        padding-top: 100px;
+    }
+
+    .mobile-menu a.mobile-link {
+        font-size: 30px;
+        padding: 14px 0;
+    }
+
+    html[lang="hy"] .mobile-menu a.mobile-link,
+    html[lang="ru"] .mobile-menu a.mobile-link {
+        font-size: 26px;
+    }
+
+    .mobile-menu .btn {
+        width: 100%;
+    }
+
+    /* typography */
+    .lead {
+        font-size: 16.5px;
+        line-height: 1.6;
+    }
+
+    .h2 {
+        font-size: clamp(31px, 9vw, 40px);
+        letter-spacing: -0.04em;
+    }
+
+    html[lang="hy"] .h2,
+    html[lang="ru"] .h2 {
+        font-size: clamp(25px, 7.2vw, 31px);
+        letter-spacing: -0.02em;
+        line-height: 1.16;
+    }
+
+    .h3 {
+        font-size: 20px;
+    }
+
+    .eyebrow {
+        font-size: 11.5px;
+        padding: 5px 12px;
+    }
+
+    /* hero */
+    .hero {
+        padding-top: 108px;
+    }
+
+    .hero .display {
+        font-size: clamp(40px, 11.6vw, 54px);
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+    }
+
+    html[lang="hy"] .hero .display,
+    html[lang="ru"] .hero .display {
+        font-size: clamp(29px, 8.4vw, 38px);
+        line-height: 1.14;
+        letter-spacing: -0.02em;
+    }
+
+    .status-pill {
+        font-size: 12.5px;
+        line-height: 1.35;
+        margin-bottom: 22px;
+        padding: 7px 12px 7px 10px;
+        text-align: left;
+    }
+
+    .hero-row {
+        margin-top: 22px;
+        gap: 24px;
+    }
+
+    .hero-row > div {
+        justify-self: stretch;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .hero .hero-trust {
+        justify-content: center;
+        margin-top: 18px;
+        font-size: 13px;
+    }
+
+    .avatars span {
+        font-size: 0;
+        width: 26px;
+        height: 26px;
+    }
+
+    .showreel-wrap {
+        margin-top: 32px;
+        padding: 0 10px;
+    }
+
+    .showreel {
+        border-radius: 22px;
+        box-shadow: 0 30px 60px -30px rgba(0, 60, 160, 0.55);
+    }
+
+    .marquee-wrap {
+        padding-top: 4px;
+    }
+
+    .marquee-label {
+        margin-bottom: 16px;
+    }
+
+    .marquee-track span {
+        font-size: 20px;
+        padding: 0 18px;
+    }
+
+    /* manifesto */
+    .manifesto {
+        font-size: 27px;
+        line-height: 1.22;
+        margin-top: 22px;
+    }
+
+    html[lang="hy"] .manifesto,
+    html[lang="ru"] .manifesto {
+        font-size: 22px;
+        line-height: 1.34;
+    }
+
+    /* bento */
+    .bento {
+        gap: 12px;
+    }
+
+    .bento-card {
+        padding: 22px 20px;
+        min-height: 0;
+    }
+
+    .bento-visual {
+        min-height: 130px;
+        margin-bottom: 18px;
+    }
+
+    .code {
+        font-size: 11px;
+        padding: 14px 16px;
+        mask-image: linear-gradient(90deg, #000 80%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
+    }
+
+    .type-sample {
+        font-size: 44px;
+    }
+
+    .bento-link,
+    .text-link {
+        display: inline-flex;
+        padding: 10px 0;
+        margin-top: 6px;
+    }
+
+    .member {
+        font-size: 13px;
+    }
+
+    /* ribbons */
+    .ribbons {
+        height: 170px;
+        margin: 0;
+    }
+
+    .ribbon-track span {
+        font-size: 24px;
+        gap: 28px;
+        padding-right: 28px;
+    }
+
+    /* work */
+    .work-grid {
+        gap: 14px;
+    }
+
+    .work-card {
+        padding: 8px 8px 20px;
+    }
+
+    .work-img {
+        border-radius: 16px;
+    }
+
+    .work-img .result-pill {
+        display: none;
+    }
+
+    .result-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0 0 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #0a7d5c;
+        background: #e3f8f1;
+        padding: 5px 11px;
+        border-radius: 999px;
+    }
+
+    .result-inline::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #22c55e;
+    }
+
+    .work-meta {
+        padding: 0 8px;
+        margin-top: 16px;
+        gap: 12px;
+    }
+
+    .work-meta .client {
+        font-size: 11.5px;
+    }
+
+    .work-card .h3,
+    .work-card.feature .h3 {
+        font-size: 19px;
+        line-height: 1.28;
+        letter-spacing: -0.015em;
+    }
+
+    .circle-arrow {
+        width: 42px;
+        height: 42px;
+    }
+
+    .tag {
+        font-size: 12px;
+    }
+
+    /* stats */
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 20px 16px;
+        border-radius: 20px;
+    }
+
+    .stat strong {
+        font-size: 40px;
+    }
+
+    .stat span {
+        font-size: 13.5px;
+        margin-top: 8px;
+    }
+
+    /* process: vertical timeline */
+    .timeline {
+        gap: 0;
+    }
+
+    .t-step {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 14px;
+        padding-bottom: 14px;
+    }
+
+    .t-step:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        left: 21px;
+        top: 50px;
+        bottom: 4px;
+        width: 2px;
+        border-radius: 2px;
+        background: linear-gradient(rgba(0, 102, 255, 0.35), rgba(0, 194, 168, 0.35));
+    }
+
+    .t-dot {
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .t-step .card {
+        padding: 20px 18px;
+    }
+
+    .t-step h3 {
+        margin-bottom: 8px;
+    }
+
+    .t-step p {
+        font-size: 15px;
+    }
+
+    /* models */
+    .models {
+        gap: 12px;
+    }
+
+    .model {
+        padding: 28px 22px 24px;
+    }
+
+    .model .best {
+        margin-bottom: 20px;
+    }
+
+    .model ul {
+        padding-top: 20px;
+        margin-bottom: 26px;
+    }
+
+    /* faq */
+    .faq summary {
+        font-size: 15.5px;
+        padding: 18px 0;
+        gap: 14px;
+    }
+
+    .faq details {
+        padding: 0 16px;
+        border-radius: 16px;
+    }
+
+    .faq details p {
+        font-size: 15px;
+        margin-bottom: 18px;
+    }
+
+    /* cta */
+    .cta {
+        padding: 52px 18px;
+        border-radius: 24px;
+    }
+
+    .cta .display {
+        font-size: clamp(36px, 10.5vw, 48px);
+    }
+
+    html[lang="hy"] .cta .display,
+    html[lang="ru"] .cta .display {
+        font-size: clamp(28px, 8vw, 36px);
+        line-height: 1.15;
+    }
+
+    .cta .lead {
+        margin: 20px auto 28px;
+    }
+
+    .cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cta-actions .btn {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    /* footer */
+    .footer {
+        padding: 56px 0 24px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 34px 18px;
+        padding-bottom: 36px;
+    }
+
+    .footer-top > :last-child {
+        grid-column: 1 / -1;
+    }
+
+    .footer-pitch {
+        font-size: 21px;
+        margin: 18px 0 22px;
+    }
+
+    .footer ul {
+        gap: 4px;
+        font-size: 15px;
+    }
+
+    .footer ul a {
+        display: inline-block;
+        padding: 6px 0;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .footer-bottom nav {
+        gap: 18px;
+    }
+
+    .footer-bottom a {
+        display: inline-block;
+        padding: 6px 0;
+    }
+
+    .footer-wordmark {
+        margin-bottom: 20px;
+    }
+
+    /* inner pages */
+    .page-hero {
+        padding: 116px 0 44px;
+    }
+
+    .page-hero .display {
+        font-size: clamp(38px, 11vw, 52px);
+    }
+
+    html[lang="hy"] .page-hero .display,
+    html[lang="ru"] .page-hero .display {
+        font-size: clamp(28px, 8.2vw, 36px);
+        line-height: 1.14;
+        letter-spacing: -0.02em;
+    }
+
+    .page-hero .lead {
+        margin-top: 20px;
+    }
+
+    .service-cards {
+        gap: 12px;
+    }
+
+    .service-card {
+        padding: 24px 20px;
+    }
+
+    .tech-grid span {
+        font-size: 14px;
+        padding: 9px 16px;
+    }
+
+    .values {
+        gap: 12px;
+    }
+
+    .value h3 {
+        margin-top: 28px;
+    }
+
+    .split .h3 {
+        font-size: 23px !important;
+    }
+
+    /* contact */
+    .contact-grid {
+        gap: 28px;
+    }
+
+    .contact-aside dl {
+        margin-top: 28px;
+        gap: 18px;
+    }
+
+    .contact-aside dd {
+        font-size: 17px;
+    }
+
+    .form-card {
+        padding: 24px 16px;
+    }
+
+    .form-group {
+        margin-bottom: 24px;
+    }
+
+    .chip {
+        font-size: 14px;
+        padding: 9px 14px;
+    }
+
+    .form-foot .btn {
+        width: 100%;
+    }
+
+    .form-foot small {
+        max-width: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-aside dd a {
+        display: inline-block;
+        padding: 8px 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .field {
+        margin-bottom: 12px;
+    }
+
+    .field input,
+    .field textarea {
+        padding: 24px 0 10px;
+        font-size: 16px; /* 16px+ stops iOS from zooming into the field */
+    }
+
+    .field label {
+        top: 24px;
+    }
+
+    .field textarea {
+        min-height: 100px;
+    }
+}
+
+
+/* =========================================================
+   v7 — performance
+   Big blurred + animated layers, blend modes and backdrop blurs are the most
+   expensive things a browser can paint. They are replaced by static gradients,
+   and looping animations pause while off-screen.
+   ========================================================= */
+
+/* static soft-colour background instead of 3 animated, blurred blobs */
+.aurora {
+    background: radial-gradient(38% 34% at 14% 38%, rgba(184, 212, 255, 0.8), transparent 70%),
+    radial-gradient(34% 30% at 88% 32%, rgba(181, 240, 230, 0.75), transparent 70%),
+    radial-gradient(30% 28% at 50% 58%, rgba(185, 230, 255, 0.55), transparent 70%);
+}
+
+.aurora i {
+    display: none;
+}
+
+/* static gradients on headline words (animating background-position repaints every frame) */
+.soft,
+.grad-text {
+    animation: none;
+}
+
+.rotator-word {
+    animation: wordIn 0.7s var(--ease) both;
+}
+
+/* quicker headline entrance so the main text shows sooner */
+.kinetic .kw {
+    animation-duration: 0.7s;
+    animation-delay: calc(var(--i, 0) * 0.05s);
+}
+
+@keyframes kwIn {
+    from {
+        opacity: 0;
+        transform: translateY(0.35em);
+    }
+}
+
+/* glass blur only on the header; everything else gets a solid tint */
+.status-pill,
+.float-chip,
+.result-pill,
+.work-industry,
+.btn-glass,
+.mobile-menu {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.status-pill {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.mobile-menu {
+    background: #f6f9fc;
+}
+
+/* pause looping animations that are off-screen */
+[data-anim].is-offscreen,
+[data-anim].is-offscreen * {
+    animation-play-state: paused !important;
+}
+
+/* let the browser skip rendering sections far below the fold */
+.section,
+.ribbons,
+.footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+}
+
+.cursor-glow {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .showreel {
+        will-change: auto;
     }
 }

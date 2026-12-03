@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import {caseVisuals, company, showreelImage, techStack} from "@/content/site";
+import {caseVisuals, company, showreelImage, showreelMobileImage, srcSet, techStack} from "@/content/site";
 import {href, Locale} from "@/i18n/config";
 import {fill} from "@/i18n/fill";
 import type {Dictionary} from "@/i18n";
@@ -38,7 +38,7 @@ const avatarColors = ["#0066ff", "#00c2a8", "#22b8d6", "#10b981"];
 export const Hero = ({lang, t}: P) => {
     const h = t.hero;
     return (
-        <section className="hero">
+        <section className="hero" data-anim>
             <Aurora/>
             <div className="hero-grid" aria-hidden="true"/>
             <div className="container">
@@ -82,7 +82,13 @@ export const Hero = ({lang, t}: P) => {
 
             <div className="showreel-wrap">
                 <div className="showreel">
-                    <img src={showreelImage} alt={h.showreelAlt} width={2400} height={1230}/>
+                    <picture>
+                        <source media="(max-width: 640px)" srcSet={srcSet(showreelMobileImage, [600, 900, 1200])}
+                                sizes="100vw" width={1200} height={1350}/>
+                        <img src={`${showreelImage}-1600.webp`} srcSet={srcSet(showreelImage, [1000, 1600, 2400])}
+                             sizes="(max-width: 1600px) 100vw, 1560px" alt={h.showreelAlt} width={2400} height={1230}
+                            />
+                    </picture>
                 </div>
             </div>
         </section>
@@ -94,7 +100,7 @@ export const Hero = ({lang, t}: P) => {
 export const Marquee = ({t}: P) => {
     const items = techStack.concat(techStack);
     return (
-        <div className="marquee-wrap">
+        <div className="marquee-wrap" data-anim>
             <div className="marquee-label">{t.marquee}</div>
             <div className="marquee">
                 <div className="marquee-track">
@@ -145,7 +151,7 @@ export const Bento = ({lang, t}: P) => {
     const roleColors = ["#0066ff", "#3b82f6", "#06b6d4", "#14b8a6", "#10b981", "#f59e0b", "#ef4444"];
 
     return (
-        <section className="section" id="services">
+        <section className="section" id="services" data-anim>
             <div className="container">
                 <div className="section-head reveal">
                     <div>
@@ -266,13 +272,16 @@ export const WorkGrid = ({lang, t, showHead = true}: P & { showHead?: boolean })
                             <Link href={href(lang, `/work#${vis.slug}`)} id={vis.slug}
                                   className={`card spot work-card tilt reveal${i === 0 || i === 3 ? " feature" : ""}`} key={vis.slug} style={delay(i % 2)}>
                                 <div className="work-img">
-                                    <img src={vis.image} alt={c.title} width={2400} height={1500} loading="lazy"/>
+                                    <img src={`${vis.image}-1400.webp`} srcSet={srcSet(vis.image, [800, 1400, 2000])}
+                                         sizes={i === 0 || i === 3 ? "(max-width: 900px) 100vw, 1220px" : "(max-width: 900px) 100vw, 610px"}
+                                         alt={c.title} width={2000} height={1250} loading="lazy" decoding="async"/>
                                     <span className="work-industry">{c.industry}</span>
                                     <span className="result-pill">{c.result}</span>
                                 </div>
                                 <div className="work-meta">
                                     <div>
                                         <div className="client">{c.client} · {c.industry}</div>
+                                        <span className="result-inline">{c.result}</span>
                                         <h3 className="h3">{c.title}</h3>
                                         <div className="tags">
                                             {c.tags.map((x) => <span className="tag" key={x}>{x}</span>)}
@@ -441,7 +450,7 @@ export const Ribbons = ({t}: P) => {
         </div>
     );
     return (
-        <section className="ribbons" aria-hidden="true">
+        <section className="ribbons" aria-hidden="true" data-anim>
             <div className="ribbon ribbon-a"><Track/></div>
             <div className="ribbon ribbon-b"><Track reverse/></div>
         </section>

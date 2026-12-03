@@ -56,6 +56,12 @@ scenes = {
                  + phone("ui-health", 110, 250, 250, "transform:rotate(-6deg)")
                  + chip(1110, 560, "↗", "#e3f8f1", "#0a9e74", "+42% conversion", "after redesign")
                  + chip(60, 120, "✓", "#eaf2ff", "#0066ff", "Deployed to production", "main · 2 min ago")),
+    # Hero showreel for phones — portrait crop with bigger devices
+    "showreel-mobile": (800, 900, "background:radial-gradient(70% 60% at 10% 0%,#3d8bff 0%,transparent 60%),radial-gradient(70% 60% at 100% 100%,#00e0c0 0%,transparent 60%),linear-gradient(150deg,#0052d6,#0a7cff 50%,#00b89c)",
+                 laptop("ui-fintech", 230, 250, 860)
+                 + phone("ui-health", 40, 170, 300, "transform:rotate(-6deg)")
+                 + chip(330, 70, "✓", "#eaf2ff", "#0066ff", "Deployed to production", "main · 2 min ago")
+                 + chip(380, 740, "↗", "#e3f8f1", "#0a9e74", "+42% conversion", "after redesign")),
     # Fintech
     "fintech": (W, H, "background:radial-gradient(60% 70% at 85% 15%,#bcd6ff,transparent 60%),linear-gradient(150deg,#e8f1ff,#d4e5ff 60%,#c3dbff)",
                 laptop("ui-fintech", 170, 150, 1260)),

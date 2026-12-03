@@ -4,16 +4,17 @@ import {useEffect} from "react";
 import {usePathname} from "next/navigation";
 
 /**
- * Site-wide micro-interactions. Everything is a progressive enhancement — the content works without JS.
- *  - `.reveal`        fades elements in as they scroll into view (optional `--d` delay)
- *  - `[data-count]`   numbers count up the first time they are seen
- *  - `.spot`          cursor spotlight + glowing border on cards
- *  - `.magnetic`      buttons lean toward the cursor
- *  - `.tilt`          cards tilt in 3D under the cursor
- *  - `.stage`         hero dashboard follows the mouse with parallax depth
- *  - `.mw`            manifesto words light up one by one while scrolling
- *  - `.showreel`      hero image grows to full width while scrolling
- *  - `.scroll-progress` / `.cursor-glow`  page progress bar and soft cursor light
+ * Site-wide micro-interactions — all progressive enhancements, written to stay cheap:
+ * IntersectionObserver instead of per-scroll measuring, one rAF per frame at most,
+ * and looping animations are paused while they are off-screen.
+ *
+ *  - `.reveal`          fades elements in as they scroll into view (optional `--d` delay)
+ *  - `[data-count]`     numbers count up the first time they are seen
+ *  - `.mw`              manifesto words light up as they pass 70% of the screen height
+ *  - `.showreel`        hero image grows to full width while scrolling (desktop)
+ *  - `[data-anim]`      sections whose CSS animations pause when not visible
+ *  - `.spot` / `.tilt` / `.magnetic`   cursor spotlight, 3D tilt and magnetic buttons (mouse only)
+ *  - `--progress`       page progress bar
  */
 const Reveal = () => {
     const pathname = usePathname();
@@ -23,6 +24,8 @@ const Reveal = () => {
         const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
         const all = (sel: string) => Array.prototype.slice.call(document.querySelectorAll(sel)) as HTMLElement[];
         const root = document.documentElement;
+        const observers: IntersectionObserver[] = [];
+        const supportsIO = "IntersectionObserver" in window;
 
         /* ---- count-up ---- */
         const countUp = (el: HTMLElement) => {
@@ -32,18 +35,18 @@ const Reveal = () => {
             const decimals = (m[1].split(".")[1] || "").length;
             const start = performance.now();
             const tick = (now: number) => {
-                const p = Math.min(1, (now - start) / 1600);
+                const p = Math.min(1, (now - start) / 1400);
                 el.textContent = (target * (1 - Math.pow(1 - p, 4))).toFixed(decimals) + m[2];
                 if (p < 1) requestAnimationFrame(tick);
             };
             requestAnimationFrame(tick);
         };
 
-        /* ---- reveal on scroll ---- */
-        const items = all(".reveal:not(.is-visible), [data-count]");
-        let io: IntersectionObserver | undefined;
-        if ("IntersectionObserver" in window) {
-            io = new IntersectionObserver(
+        if (!supportsIO) {
+            all(".reveal, .mw").forEach((el) => el.classList.add("is-visible", "on"));
+        } else {
+            /* ---- reveal + count-up ---- */
+            const revealIO = new IntersectionObserver(
                 (entries) => entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
                     const el = entry.target as HTMLElement;
@@ -52,59 +55,73 @@ const Reveal = () => {
                         el.dataset.counted = "1";
                         countUp(el);
                     }
-                    io!.unobserve(el);
+                    revealIO.unobserve(el);
                 }),
                 {rootMargin: "0px 0px -8% 0px", threshold: 0.08}
             );
-            items.forEach((el) => io!.observe(el));
-        } else {
-            items.forEach((el) => el.classList.add("is-visible"));
+            all(".reveal:not(.is-visible), [data-count]").forEach((el) => revealIO.observe(el));
+            observers.push(revealIO);
+
+            /* ---- manifesto words: lit once they are above 70% of the viewport ---- */
+            const wordIO = new IntersectionObserver(
+                (entries) => entries.forEach((entry) => {
+                    const below = entry.boundingClientRect.top > (entry.rootBounds ? entry.rootBounds.bottom : window.innerHeight);
+                    (entry.target as HTMLElement).classList.toggle("on", entry.isIntersecting || !below);
+                }),
+                {rootMargin: "0px 0px -30% 0px"}
+            );
+            all(".mw").forEach((el) => (reduced ? el.classList.add("on") : wordIO.observe(el)));
+            observers.push(wordIO);
+
+            /* ---- pause looping animations while off-screen ---- */
+            const animIO = new IntersectionObserver(
+                (entries) => entries.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting)),
+                {rootMargin: "100px 0px"}
+            );
+            all("[data-anim]").forEach((el) => animIO.observe(el));
+            observers.push(animIO);
         }
 
-        /* ---- scroll-driven: progress bar + manifesto words ---- */
-        const words = all(".mw");
+        /* ---- scroll: progress bar + showreel scale (one rAF per frame) ---- */
         const reel = document.querySelector(".showreel") as HTMLElement | null;
+        const reelActive = !!reel && !reduced && window.innerWidth > 900;
         let ticking = false;
         const onScroll = () => {
             if (ticking) return;
             ticking = true;
             requestAnimationFrame(() => {
                 ticking = false;
+                const y = window.scrollY;
                 const max = root.scrollHeight - window.innerHeight;
-                root.style.setProperty("--progress", String(max > 0 ? window.scrollY / max : 0));
-                if (reel && !reduced) {
-                    // showreel grows from 90% to full width as it scrolls into view
-                    const r = reel.getBoundingClientRect();
+                root.style.setProperty("--progress", String(max > 0 ? y / max : 0));
+                if (reelActive && y < window.innerHeight * 1.6) {
+                    const r = reel!.getBoundingClientRect();
                     const p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * 0.9)));
-                    reel.style.setProperty("--sr", p.toFixed(3));
-                }
-                const line = window.innerHeight * 0.72;
-                for (let i = 0; i < words.length; i++) {
-                    const top = words[i].getBoundingClientRect().top;
-                    words[i].classList.toggle("on", reduced || top < line);
+                    reel!.style.setProperty("--sr", p.toFixed(3));
                 }
             });
         };
         onScroll();
         window.addEventListener("scroll", onScroll, {passive: true});
-        window.addEventListener("resize", onScroll);
 
-        /* ---- pointer effects (desktop only) ---- */
-        const magnets = all(".magnetic");
-        const stage = document.querySelector(".stage") as HTMLElement | null;
-        const glow = document.querySelector(".cursor-glow") as HTMLElement | null;
-        let gx = window.innerWidth / 2, gy = window.innerHeight / 2, tx = gx, ty = gy, raf = 0;
+        /* ---- pointer effects (mouse only, batched per frame) ---- */
+        let lastEvent: PointerEvent | null = null;
+        let pointerQueued = false;
+        let tilted: HTMLElement | null = null;
+        let magnet: HTMLElement | null = null;
 
-        const animateGlow = () => {
-            gx += (tx - gx) * 0.12;
-            gy += (ty - gy) * 0.12;
-            if (glow) glow.style.transform = `translate(${gx}px, ${gy}px)`;
-            raf = requestAnimationFrame(animateGlow);
+        const resetTilt = () => {
+            if (!tilted) return;
+            tilted.classList.remove("tilting");
+            tilted.style.removeProperty("--rx");
+            tilted.style.removeProperty("--ry");
+            tilted = null;
         };
 
-        const onMove = (e: PointerEvent) => {
-            tx = e.clientX;
-            ty = e.clientY;
+        const applyPointer = () => {
+            pointerQueued = false;
+            const e = lastEvent;
+            if (!e) return;
             const target = e.target as HTMLElement | null;
 
             const card = target && (target.closest(".spot") as HTMLElement | null);
@@ -116,56 +133,43 @@ const Reveal = () => {
             if (reduced) return;
 
             const tilt = target && (target.closest(".tilt") as HTMLElement | null);
-            all(".tilt.tilting").forEach((el) => {
-                if (el !== tilt) {
-                    el.classList.remove("tilting");
-                    el.style.setProperty("--rx", "0deg");
-                    el.style.setProperty("--ry", "0deg");
-                }
-            });
+            if (tilt !== tilted) resetTilt();
             if (tilt) {
                 const r = tilt.getBoundingClientRect();
-                const px = (e.clientX - r.left) / r.width - 0.5;
-                const py = (e.clientY - r.top) / r.height - 0.5;
+                tilted = tilt;
                 tilt.classList.add("tilting");
-                tilt.style.setProperty("--rx", `${(-py * 6).toFixed(2)}deg`);
-                tilt.style.setProperty("--ry", `${(px * 8).toFixed(2)}deg`);
+                tilt.style.setProperty("--rx", `${(-((e.clientY - r.top) / r.height - 0.5) * 6).toFixed(2)}deg`);
+                tilt.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2)}deg`);
             }
 
-            if (stage) {
-                const r = stage.getBoundingClientRect();
-                if (r.bottom > 0 && r.top < window.innerHeight) {
-                    const px = (e.clientX / window.innerWidth - 0.5) * 2;
-                    const py = (e.clientY / window.innerHeight - 0.5) * 2;
-                    stage.style.setProperty("--px", px.toFixed(3));
-                    stage.style.setProperty("--py", py.toFixed(3));
-                }
+            const m = target && (target.closest(".magnetic") as HTMLElement | null);
+            if (magnet && magnet !== m) {
+                magnet.style.transform = "";
+                magnet = null;
             }
-
-            magnets.forEach((m) => {
+            if (m) {
                 const r = m.getBoundingClientRect();
-                const dx = e.clientX - (r.left + r.width / 2);
-                const dy = e.clientY - (r.top + r.height / 2);
-                if (Math.hypot(dx, dy) < 120) m.style.transform = `translate(${dx * 0.22}px, ${dy * 0.3}px)`;
-                else if (m.style.transform) m.style.transform = "";
-            });
+                magnet = m;
+                m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.28}px)`;
+            }
         };
 
-        if (fine) {
-            window.addEventListener("pointermove", onMove, {passive: true});
-            if (glow && !reduced) {
-                root.classList.add("has-glow");
-                raf = requestAnimationFrame(animateGlow);
+        const onMove = (e: PointerEvent) => {
+            lastEvent = e;
+            if (!pointerQueued) {
+                pointerQueued = true;
+                requestAnimationFrame(applyPointer);
             }
-        }
+        };
+
+        if (fine) window.addEventListener("pointermove", onMove, {passive: true});
 
         return () => {
-            io?.disconnect();
+            observers.forEach((o) => o.disconnect());
             window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", onScroll);
             window.removeEventListener("pointermove", onMove);
-            cancelAnimationFrame(raf);
-            magnets.forEach((m) => (m.style.transform = ""));
+            resetTilt();
+            if (magnet) magnet.style.transform = "";
         };
     }, [pathname]);
 

@@ -8,5 +8,6 @@ To regenerate (needs Python + Playwright):
 
 ```bash
 python3 screens.py                       # renders the app screens to PNG
-python3 scenes.py ../../public/images/work  # composes laptop/phone scenes and exports WebP
+python3 scenes.py /tmp/scenes             # composes laptop/phone scenes (scene-*.png in this folder)
+# then export each scene-*.png at the widths listed in the main README as name-{width}.webp
 ```

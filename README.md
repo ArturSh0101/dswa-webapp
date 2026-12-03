@@ -37,7 +37,7 @@ npm run build && npm start
 | --- | --- |
 | All translatable copy (services, case studies, FAQ, form…) | `src/i18n/dictionaries/*.ts` |
 | Company details, rating, tech stack, project images | `src/content/site.ts` |
-| Project / showreel images (replace with real ones) | `public/images/work/*.webp` |
+| Project / showreel images (replace with real ones) | `public/images/work/*-{size}.webp` |
 | Design system (colours, type, spacing, components) | `src/styles/site.css` |
 | Page sections | `src/components/site/Sections.tsx` |
 | Header + language switcher / footer | `src/components/site/Header.tsx`, `Footer.tsx` |
@@ -48,3 +48,12 @@ npm run build && npm start
 > The privacy policy and terms pages are still English-only.
 
 The contact form needs `NODE_MAILER_EMAIL`, `NODE_MAILER_PASSWORD` and `NODE_MAILER_TO` in `.env`.
+
+## Performance notes
+
+- Images come in several sizes (`-800/-1400/-2000.webp`, showreel `-1000/-1600/-2400`, phone showreel
+  `-600/-900/-1200`); the browser downloads only the size it needs. When you replace an image, export the
+  same sizes (or run `tools/image-generator`).
+- Background glows are static gradients, looping animations pause when off-screen, and far-down sections
+  are skipped by the browser until you scroll near them (`content-visibility`).
+- The Armenian font is only downloaded on pages that contain Armenian text.
