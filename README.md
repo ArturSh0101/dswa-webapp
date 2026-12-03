@@ -1,34 +1,50 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Diginnovain — web development outsourcing website
 
-## Getting Started
+Next.js 13 (App Router) marketing site in **English, Armenian and Russian**.
+Clean white + ocean blue/teal design (Inter + Noto Sans Armenian) with a full-width showreel image,
+big project images, and: kinetic hero headline, mouse-parallax 3D dashboard
+over a rotating rainbow orb, scroll-lit manifesto text, crossed marquee ribbons, 3D-tilting case-study cards,
+cursor-spotlight cards, magnetic buttons, cursor glow, scroll progress bar and count-up stats.
+All motion switches off for visitors with `prefers-reduced-motion`.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm install
+npm run dev     # http://localhost:3000  → redirects to /en, /hy or /ru
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Languages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| URL | Language |
+| --- | --- |
+| `/en/...` | English |
+| `/hy/...` | Armenian (Հայերեն) |
+| `/ru/...` | Russian (Русский) |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- Visiting `/` (or any path without a language) redirects to the visitor's saved choice, then their
+  browser language, then English — see `src/middleware.ts`.
+- The globe button in the header switches language and remembers the choice in a cookie.
+- **All text** is in `src/i18n/dictionaries/en.ts`, `hy.ts`, `ru.ts`. TypeScript checks that every
+  language has exactly the same keys as English, so nothing can be forgotten.
+- To add a language (e.g. French): copy `en.ts` to `fr.ts`, translate it, then add `"fr"` to
+  `locales` and `localeNames` in `src/i18n/config.ts` and register it in `src/i18n/index.ts`.
 
-## Learn More
+## Where to edit things
 
-To learn more about Next.js, take a look at the following resources:
+| What | File |
+| --- | --- |
+| All translatable copy (services, case studies, FAQ, form…) | `src/i18n/dictionaries/*.ts` |
+| Company details, rating, tech stack, project images | `src/content/site.ts` |
+| Project / showreel images (replace with real ones) | `public/images/work/*.webp` |
+| Design system (colours, type, spacing, components) | `src/styles/site.css` |
+| Page sections | `src/components/site/Sections.tsx` |
+| Header + language switcher / footer | `src/components/site/Header.tsx`, `Footer.tsx` |
+| Scroll reveal, spotlight, magnetic buttons, count-up | `src/components/site/Reveal.tsx` |
+| Contact form → email | `src/components/site/ContactForm.tsx`, `src/app/api/mail/route.ts` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> Case studies, project images, stats and the rating are SAMPLE content — replace them with real data before publishing.
+> The privacy policy and terms pages are still English-only.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The contact form needs `NODE_MAILER_EMAIL`, `NODE_MAILER_PASSWORD` and `NODE_MAILER_TO` in `.env`.
