@@ -4743,3 +4743,160 @@ html[lang="ru"] .svc-detail-title {
         margin-bottom: 6px;
     }
 }
+
+/* =========================================================
+   v9 — header: clean bar, no bubbles
+   ========================================================= */
+
+/* language: plain text button */
+.lang-btn {
+    height: 44px;
+    padding: 0 6px;
+    gap: 6px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--text);
+}
+
+.lang-btn:hover,
+.lang.is-open .lang-btn {
+    color: var(--primary);
+    border: 0;
+}
+
+.lang-menu {
+    top: calc(100% + 6px);
+    min-width: 200px;
+    padding: 6px 0;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    box-shadow: 0 20px 40px -16px rgba(11, 27, 43, 0.22);
+}
+
+.lang-menu a {
+    border-radius: 0;
+    padding: 12px 18px;
+}
+
+.lang-menu a:hover {
+    background: #f4f8fb;
+}
+
+.lang-menu a[aria-current="true"] {
+    background: none;
+    color: var(--primary);
+}
+
+.lang-menu a[aria-current="true"] small {
+    color: var(--primary);
+}
+
+/* thin divider between language and the call-to-action / menu icon */
+.header-actions {
+    gap: 14px;
+}
+
+.header-actions .lang::after {
+    content: "";
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    width: 1px;
+    height: 20px;
+    margin-top: -10px;
+    background: var(--rule);
+}
+
+/* menu icon: two plain lines, no circle */
+.menu-toggle {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.menu-toggle span {
+    left: 11px;
+    right: 11px;
+    height: 2px;
+}
+
+.menu-toggle span:first-child {
+    top: 17px;
+}
+
+.menu-toggle span:last-child {
+    top: 25px;
+    left: 19px; /* shorter second line */
+    transition: transform 0.3s var(--ease), top 0.3s var(--ease), left 0.3s var(--ease);
+}
+
+.menu-open .menu-toggle span:first-child,
+.menu-open .menu-toggle span:last-child {
+    top: 21px;
+    left: 11px;
+}
+
+/* the menu overlay now lives outside the header */
+.mobile-menu {
+    z-index: 59;
+    background: #ffffff;
+    padding-top: 100px;
+}
+
+.mobile-menu a.mobile-link {
+    border-bottom-color: var(--rule);
+}
+
+/* mobile bar: always white with a hairline */
+@media (max-width: 960px) {
+    .header {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 1px 0 var(--rule);
+    }
+
+    .header.is-scrolled {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .header-actions .lang::after {
+        right: -6px;
+    }
+
+    .menu-toggle {
+        margin-right: -6px;
+    }
+}
+
+@media (max-width: 640px) {
+    .header-inner,
+    .header.is-scrolled .header-inner {
+        height: 60px;
+        padding: 0 14px 0 16px;
+    }
+
+    .mobile-menu {
+        padding-top: 88px;
+    }
+}
+
+@media (max-width: 960px) {
+    /* the desktop nav is hidden, so push language + menu icon to the right edge */
+    .nav + .header-actions {
+        margin-left: auto;
+    }
+}

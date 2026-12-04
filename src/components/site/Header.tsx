@@ -99,6 +99,7 @@ const Header: React.FC<Props> = ({lang, t}) => {
     }, [open]);
 
     return (
+        <>
         <header className={`header${scrolled || open ? " is-scrolled" : ""}`}>
             <div className="header-inner">
                 <Link href={href(lang, "/")} className="logo" aria-label={company.name}>
@@ -126,8 +127,10 @@ const Header: React.FC<Props> = ({lang, t}) => {
                     </button>
                 </div>
             </div>
+        </header>
 
-            <div className="mobile-menu" aria-hidden={!open}>
+        {/* Outside <header>: a blurred header would otherwise trap this fixed overlay inside its own box. */}
+        <div className="mobile-menu" aria-hidden={!open}>
                 {nav.map((item, i) => (
                     <Link key={item.href} href={item.href} className="mobile-link" tabIndex={open ? 0 : -1}
                           style={{transitionDelay: open ? `${0.05 + i * 0.05}s` : "0s"}}>
@@ -137,8 +140,8 @@ const Header: React.FC<Props> = ({lang, t}) => {
                 <Link href={href(lang, "/contact")} className="btn btn-primary" tabIndex={open ? 0 : -1}>
                     {t.startProject} <ArrowRight/>
                 </Link>
-            </div>
-        </header>
+        </div>
+        </>
     );
 };
 
