@@ -360,9 +360,9 @@ const en = {
     },
     form: {
         interested: "I'm interested in…",
-        interests: ["Web app", "SaaS / MVP", "UI/UX design", "E-commerce", "AI features", "Dedicated team"],
+        interests: ["Website", "Web app", "Mobile app", "SaaS / MVP", "UI/UX design", "E-commerce", "AI agents", "AI integration", "Automation", "Dedicated team", "Other"],
         budget: "Project budget",
-        budgets: ["< $10k", "$10k – $30k", "$30k – $80k", "$80k+", "Not sure yet"],
+        budgets: ["< $2k", "$2k – $5k", "$5k – $15k", "$15k – $30k", "$30k+", "Not sure yet"],
         name: "Your name*",
         email: "Email*",
         company: "Company",

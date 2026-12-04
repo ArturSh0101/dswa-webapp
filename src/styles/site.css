@@ -5652,3 +5652,10 @@ html[lang="ru"] .book-title {
     background: var(--primary);
     color: #fff;
 }
+
+/* footer wordmark: give descenders (the "g") room inside the gradient-painted box */
+.footer-wordmark {
+    line-height: 1;
+    padding: 0.04em 0 0.2em;
+    margin-bottom: 12px;
+}
