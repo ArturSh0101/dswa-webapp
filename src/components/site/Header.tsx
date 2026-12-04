@@ -103,7 +103,7 @@ const Header: React.FC<Props> = ({lang, t, book}) => {
         <header className={`header${scrolled || open ? " is-scrolled" : ""}`}>
             <div className="header-inner">
                 <Link href={href(lang, "/")} className="logo" aria-label={company.name}>
-                    <img src="/images/logo-diginnovain.svg" alt={company.name} width={138} height={26}/>
+                    <img src="/images/logo.svg" alt={company.name} width={138} height={26}/>
                 </Link>
 
                 <nav className="nav" aria-label="Main">

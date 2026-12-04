@@ -12,7 +12,7 @@ const LogoSvg: React.FC<LogoSvgProps> = ({sx}) => {
     return (
         <Box component="span" sx={sx}>
             <Link href="/">
-                <img src='/images/logo-diginnovain.svg' width={200} alt="Logo Diginnovain"/>
+                <img src='/images/logo.svg' width={200} alt="Logo Diginnovain"/>
             </Link>
         </Box>
     );

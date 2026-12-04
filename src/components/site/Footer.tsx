@@ -13,7 +13,7 @@ const Footer = ({lang, t}: { lang: Locale; t: Dictionary }) => {
             <div className="container">
                 <div className="footer-top">
                     <div>
-                        <img src="/images/logo-diginnovain.svg" alt={company.name} width={138} height={26}
+                        <img src="/images/logo.svg" alt={company.name} width={138} height={26}
                              style={{height: 26, width: "auto"}}/>
                         <p className="footer-pitch">{f.pitch}</p>
                         <Link href={href(lang, "/contact")} className="btn btn-primary magnetic">
