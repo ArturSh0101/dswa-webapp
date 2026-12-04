@@ -26,7 +26,7 @@ try {
     console.log("    ✓ Gmail accepted the login");
     console.log(`2/2 Sending a test email to ${to} …`);
     const info = await transporter.sendMail({
-        from: `Diginnovain website <${user}>`,
+        from: `Diginnovain <${user}>`,
         to,
         subject: "Test email from the Diginnovain website",
         text: "If you can read this, the contact form email settings work.",
