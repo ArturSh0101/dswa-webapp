@@ -184,7 +184,7 @@ const BookingDialog = ({lang, t, form}: Props) => {
                 </button>
 
                 <aside className="book-aside">
-                    <img src="/images/logo-diginnovain.svg" alt={company.name} width={134} height={26} className="book-logo"/>
+                    <img src="/images/logo-diginnovain.svg" alt={company.name} width={138} height={26} className="book-logo"/>
                     <h2 id="book-title" className="book-title">{t.title}</h2>
                     <p className="book-intro">{t.intro}</p>
                     <ul className="book-meta">
