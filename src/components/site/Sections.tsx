@@ -128,30 +128,12 @@ export const Stats = ({t}: P) => (
     </section>
 );
 
-/* ---------------- Bento services ---------------- */
+/* ---------------- Services (numbered list) ---------------- */
 
 export const Bento = ({lang, t}: P) => {
     const sv = t.services;
-    const v = sv.visuals;
-    const svc = (id: string) => sv.items.filter((s) => s.id === id)[0];
-
-    const Text = ({id}: { id: string }) => {
-        const s = svc(id);
-        return (
-            <div className="bento-text">
-                <h3 className="h3">{s.title}</h3>
-                <p>{s.short}</p>
-                <Link href={href(lang, `/services#${s.id}`)} className="bento-link">
-                    {sv.learnMore} <ArrowRight size={14}/>
-                </Link>
-            </div>
-        );
-    };
-
-    const roleColors = ["#0066ff", "#3b82f6", "#06b6d4", "#14b8a6", "#10b981", "#f59e0b", "#ef4444"];
-
     return (
-        <section className="section" id="services" data-anim>
+        <section className="section" id="services">
             <div className="container">
                 <div className="section-head reveal">
                     <div>
@@ -161,84 +143,18 @@ export const Bento = ({lang, t}: P) => {
                     <p className="lead">{sv.lead}</p>
                 </div>
 
-                <div className="bento">
-                    <article className="card spot bento-card tint-violet span-4 reveal">
-                        <div className="bento-visual">
-                            <div className="code">
-                                <span className="c">{"// api/orders.ts"}</span>{"\n"}
-                                <span className="k">export async function</span> <span className="f">GET</span>(req) {"{"}{"\n"}
-                                {"  "}<span className="k">const</span> orders = <span className="k">await</span> db.order.<span className="f">findMany</span>({"{"}{"\n"}
-                                {"    "}where: {"{"} status: <span className="s">&quot;paid&quot;</span> {"}"},{"\n"}
-                                {"    "}include: {"{"} customer: <span className="k">true</span> {"}"},{"\n"}
-                                {"  "}{"}"});{"\n"}
-                                {"  "}<span className="k">return</span> Response.<span className="f">json</span>(orders);{"\n"}
-                                {"}"}
+                <div className="svc-list">
+                    {sv.items.map((s, i) => (
+                        <Link href={href(lang, `/services#${s.id}`)} className="svc-row reveal" key={s.id}>
+                            <span className="svc-num">{String(i + 1).padStart(2, "0")}</span>
+                            <h3 className="svc-title">{s.title}</h3>
+                            <div className="svc-body">
+                                <p>{s.short}</p>
+                                <span className="svc-tags">{s.deliverables.join(" · ")}</span>
                             </div>
-                        </div>
-                        <Text id="web-apps"/>
-                    </article>
-
-                    <article className="card spot bento-card tint-sky span-2 reveal" style={delay(1)}>
-                        <div className="bento-visual">
-                            <div className="bars">
-                                {[30, 45, 38, 60, 52, 74, 90].map((x, i) => <i key={i} style={{height: `${x}%`}}/>)}
-                            </div>
-                        </div>
-                        <Text id="saas"/>
-                    </article>
-
-                    <article className="card spot bento-card tint-pink span-2 reveal">
-                        <div className="bento-visual">
-                            <div className="swatches">
-                                {["#0066ff", "#00c2a8", "#22d3ee", "#fbbf24"].map((c) => <i key={c} style={{background: c}}/>)}
-                            </div>
-                            <div className="type-sample">Aa<span>Inter · 600</span></div>
-                        </div>
-                        <Text id="ui-ux"/>
-                    </article>
-
-                    <article className="card spot bento-card tint-peach span-2 reveal" style={delay(1)}>
-                        <div className="bento-visual">
-                            <div className="mini-product">
-                                <i style={{background: "linear-gradient(135deg,#ffb38a,#00c2a8)"}}/>
-                                <div><b>{v.cartItem}</b><small>{v.cartAdded}</small></div>
-                                <b>$129</b>
-                            </div>
-                            <div className="mini-product">
-                                <i style={{background: "linear-gradient(135deg,#5aa2ff,#0066ff)"}}/>
-                                <div><b>{v.checkout}</b><small>{v.checkoutSub}</small></div>
-                                <b style={{color: "#16a34a"}}>{v.paid}</b>
-                            </div>
-                        </div>
-                        <Text id="ecommerce"/>
-                    </article>
-
-                    <article className="card spot bento-card tint-mint span-2 reveal" style={delay(2)}>
-                        <div className="bento-visual">
-                            <div className="chat">
-                                <div className="bubble me">{v.aiQuestion}</div>
-                                <div className="bubble ai">{v.aiAnswer}</div>
-                                <div className="typing"><i/><i/><i/></div>
-                            </div>
-                        </div>
-                        <Text id="ai"/>
-                    </article>
-
-                    <article className="card spot bento-card tint-lavender span-6 reveal">
-                        <div className="bento-team">
-                            <Text id="team"/>
-                            <div className="team-row">
-                                {v.roles.map((role, i) => (
-                                    <span className="member" key={role}>
-                                        <i style={{background: roleColors[i % roleColors.length]}}>
-                                            {String.fromCharCode(65 + i)}
-                                        </i>
-                                        {role}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    </article>
+                            <span className="circle-arrow" aria-hidden="true"><ArrowUpRight/></span>
+                        </Link>
+                    ))}
                 </div>
             </div>
         </section>
@@ -270,7 +186,7 @@ export const WorkGrid = ({lang, t, showHead = true}: P & { showHead?: boolean })
                         const vis = caseVisuals[i % caseVisuals.length];
                         return (
                             <Link href={href(lang, `/work#${vis.slug}`)} id={vis.slug}
-                                  className={`card spot work-card tilt reveal${i === 0 || i === 3 ? " feature" : ""}`} key={vis.slug} style={delay(i % 2)}>
+                                  className={`work-card reveal${i === 0 || i === 3 ? " feature" : ""}`} key={vis.slug} style={delay(i % 2)}>
                                 <div className="work-img">
                                     <img src={`${vis.image}-1400.webp`} srcSet={srcSet(vis.image, [800, 1400, 2000])}
                                          sizes={i === 0 || i === 3 ? "(max-width: 900px) 100vw, 1220px" : "(max-width: 900px) 100vw, 610px"}
@@ -310,14 +226,12 @@ export const Process = ({t}: P) => {
                     <Title a={p.titleA} b={p.titleB}/>
                     <p className="lead">{p.lead}</p>
                 </div>
-                <div className="timeline">
+                <div className="steps">
                     {p.steps.map((s, i) => (
-                        <div className="t-step reveal" key={s.title} style={delay(i, 0.12)}>
-                            <div className="t-dot">{String(i + 1).padStart(2, "0")}</div>
-                            <div className="card spot">
-                                <h3 className="h3">{s.title}</h3>
-                                <p>{s.text}</p>
-                            </div>
+                        <div className="step reveal" key={s.title} style={delay(i, 0.1)}>
+                            <span className="step-num">{String(i + 1).padStart(2, "0")}</span>
+                            <h3 className="h3">{s.title}</h3>
+                            <p>{s.text}</p>
                         </div>
                     ))}
                 </div>
@@ -340,7 +254,7 @@ export const Models = ({lang, t}: P) => {
                 </div>
                 <div className="models">
                     {m.items.map((x, i) => (
-                        <div className={`card spot model reveal${x.featured ? " featured" : ""}`} key={x.title}
+                        <div className={`model reveal${x.featured ? " featured" : ""}`} key={x.title}
                              style={delay(i)}>
                             {x.featured && <span className="badge">{m.popular}</span>}
                             <h3 className="h3">{x.title}</h3>
@@ -349,7 +263,7 @@ export const Models = ({lang, t}: P) => {
                                 {x.points.map((pt) => <li key={pt}>{pt}</li>)}
                             </ul>
                             <Link href={href(lang, "/contact")}
-                                  className={`btn ${x.featured ? "btn-light" : "btn-ghost"}`}>
+                                  className={`btn ${x.featured ? "btn-primary" : "btn-ghost"}`}>
                                 {m.cta} <ArrowRight size={16}/>
                             </Link>
                         </div>
@@ -407,9 +321,9 @@ export const Faq = ({t}: P) => {
 /* ---------------- CTA ---------------- */
 
 export const Cta = ({lang, t}: P) => (
-    <section className="section" style={{paddingTop: 40}}>
+    <section className="section cta-band">
         <div className="container">
-            <div className="cta reveal">
+            <div className="cta">
                 <span className="eyebrow">{t.cta.eyebrow}</span>
                 <h2 className="display" style={{marginTop: 28}}>
                     {t.cta.titleA}<br/>{t.cta.titleB}

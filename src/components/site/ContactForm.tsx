@@ -51,7 +51,7 @@ const ContactForm = ({t}: { t: Dictionary["form"] }) => {
 
     if (status === "sent") {
         return (
-            <div className="card form-card form-success" role="status">
+            <div className="form-card form-success" role="status">
                 <div className="tick" aria-hidden="true">✓</div>
                 <h3 className="h3">{fill(t.thanks, {name: values.name.split(" ")[0]})}</h3>
                 <p>{t.sent}</p>
@@ -71,7 +71,7 @@ const ContactForm = ({t}: { t: Dictionary["form"] }) => {
     }
 
     return (
-        <form className="card form-card" onSubmit={onSubmit} noValidate>
+        <form className="form-card" onSubmit={onSubmit} noValidate>
             <div className="form-group">
                 <span className="form-label" id="interest-label">{t.interested}</span>
                 <div className="chips" role="group" aria-labelledby="interest-label">

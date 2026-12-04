@@ -39,7 +39,7 @@ export default function AboutPage({params}: Props) {
                     </div>
                     <div className="values">
                         {pg.values.map((v, i) => (
-                            <div className="card spot value reveal" key={v.title}>
+                            <div className="value reveal" key={v.title}>
                                 <span className={`value-icon vi-${i}`}>{String(i + 1).padStart(2, "0")}</span>
                                 <h3>{v.title}</h3>
                                 <p>{v.text}</p>
