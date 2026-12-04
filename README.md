@@ -57,3 +57,43 @@ The contact form needs `NODE_MAILER_EMAIL`, `NODE_MAILER_PASSWORD` and `NODE_MAI
 - Background glows are static gradients, looping animations pause when off-screen, and far-down sections
   are skipped by the browser until you scroll near them (`content-visibility`).
 - The Armenian font is only downloaded on pages that contain Armenian text.
+
+## SEO and AI search (Google, ChatGPT, Claude, Perplexity)
+
+Built in:
+
+| What | Where | Why |
+| --- | --- | --- |
+| Title, description, canonical URL and `hreflang` links (en/hy/ru + x-default) on every page | `src/lib/seo.ts` → `buildMetadata` | Each language version is indexed separately and linked together |
+| Structured data (JSON-LD): Organization, WebSite, Service, ItemList, FAQPage, BreadcrumbList | `src/lib/seo.ts`, `JsonLd.tsx` | Helps Google rich results and lets AI assistants read who you are and what you offer |
+| One page per service (`/en/services/agentic-ai-development` …) | `src/app/[lang]/services/[slug]` | Specific pages rank for specific searches ("agentic AI development company") |
+| `robots.txt` explicitly allowing Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot … | `src/app/robots.ts` | These crawlers decide whether you appear in AI search answers |
+| `sitemap.xml` with all 42 pages | `src/app/sitemap.ts` | Lets search engines discover every page |
+| `llms.txt` — plain summary of the company for AI assistants | `src/app/llms.txt/route.ts` | Generated from the English copy, always in sync |
+| Social preview image | `public/og.png` | Shown when links are shared and in some results |
+
+Set `NEXT_PUBLIC_SITE_URL` if the domain is not `https://www.diginnovain.com`.
+
+After deploying (these steps happen outside the code and matter most):
+
+1. Add the site to **Google Search Console** and **Bing Webmaster Tools**, and submit `/sitemap.xml` in both.
+2. Put your real LinkedIn and other profile links in `src/content/site.ts` (`socials`).
+3. Replace the sample case studies, stats and rating with real ones.
+4. Create or claim profiles on Clutch, GoodFirms and LinkedIn with the same name, description and website.
+5. Publish useful articles over time (e.g. "AI integration vs. agentic AI: which do you need?").
+
+## Book a call
+
+Visitors can book a 30-minute call from the header ("Book a call"), the mobile menu, the hero,
+the closing section, the contact page and every service page. Any link with a `data-book`
+attribute (or a URL ending in `#book`) opens the booking window.
+
+- **Availability** is set in `src/content/site.ts` → `booking` (time zone `Asia/Yerevan`,
+  Monday–Friday, 10:00–19:00, 30-minute slots, at least 12 hours' notice, up to 60 days ahead).
+  Visitors see the times converted to their own time zone.
+- **Booking** posts to `/api/calendar`, which checks the slot is valid and emails a calendar
+  invite (`.ics`) to the visitor and their guests, with a hidden copy to `NODE_MAILER_TO`.
+- **Environment variables** (`.env`): `NODE_MAILER_EMAIL`, `NODE_MAILER_PASSWORD` (Gmail app password),
+  `NODE_MAILER_TO`, and `GOOGLE_MEET_URL` (the meeting link put in every invite).
+- Bookings are not checked against your real calendar. If two people pick the same time,
+  reply to one of them to reschedule, or connect a scheduling service later.

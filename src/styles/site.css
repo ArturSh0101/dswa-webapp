@@ -4900,3 +4900,755 @@ html[lang="ru"] .svc-detail-title {
         margin-left: auto;
     }
 }
+
+/* =========================================================
+   v10 — service pages
+   ========================================================= */
+
+.crumbs {
+    position: relative;
+    z-index: 2;
+    padding-top: 110px;
+    margin-bottom: -150px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.crumbs a {
+    color: var(--muted);
+    display: inline-block;
+    padding: 8px 0;
+}
+
+.crumbs a:hover {
+    color: var(--primary);
+}
+
+.svc-page-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+}
+
+.svc-page-intro {
+    margin: 0;
+    font-size: clamp(19px, 1.7vw, 24px);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+}
+
+.svc-page-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.svc-page-label {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.svc-page-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.svc-page-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.svc-page-list li::before {
+    content: "→";
+    color: var(--primary);
+    margin-right: 10px;
+}
+
+.svc-compare {
+    margin-top: 64px;
+    padding: 36px 0 36px 32px;
+    border-left: 3px solid;
+    border-image: var(--grad) 1;
+}
+
+.svc-compare p {
+    margin: 0;
+    max-width: 760px;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+}
+
+.svc-page-actions {
+    margin-top: 56px;
+}
+
+.svc-more {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 15px;
+}
+
+.svc-detail-title a:hover {
+    color: var(--primary);
+}
+
+.svc-audience {
+    margin: 22px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.svc-audience b {
+    color: var(--text);
+}
+
+@media (max-width: 900px) {
+    .crumbs {
+        padding-top: 84px;
+        margin-bottom: -110px;
+    }
+
+    .svc-page-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding-top: 32px;
+    }
+
+    .svc-page-cols {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .svc-compare {
+        margin-top: 44px;
+        padding: 20px 0 20px 20px;
+    }
+
+    .svc-compare p {
+        font-size: 19px;
+    }
+
+    .svc-page-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .svc-page-intro {
+        font-size: 17px;
+    }
+
+    .svc-page-list li {
+        font-size: 15px;
+        padding: 12px 0;
+    }
+}
+
+/* =========================================================
+   v11 — FAQ toggle icon drawn with lines (no text glyph),
+   "+" when closed, "−" when open, always centred
+   ========================================================= */
+
+.faq summary::after,
+.faq details[open] summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 0;
+    color: var(--primary);
+    background-color: #eaf2ff;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    background-position: center, center;
+    background-repeat: no-repeat;
+    background-size: 14px 2px, 2px 14px;
+    transform: none;
+    transition: background-color 0.3s, color 0.3s, background-size 0.3s var(--ease), transform 0.4s var(--ease);
+}
+
+.faq details[open] summary::after {
+    color: #fff;
+    background-color: var(--primary);
+    background-size: 14px 2px, 2px 0;
+    transform: rotate(180deg);
+}
+
+.faq summary:hover::after {
+    background-color: #dbe8ff;
+}
+
+.faq details[open] summary:hover::after {
+    background-color: #0052d6;
+}
+
+@media (max-width: 640px) {
+    .faq summary::after,
+    .faq details[open] summary::after {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* =========================================================
+   v12 — Book a call
+   ========================================================= */
+
+.header-book {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.header-book:hover {
+    color: var(--primary);
+}
+
+@media (max-width: 1100px) {
+    .header-book svg {
+        display: none;
+    }
+}
+
+@media (max-width: 960px) {
+    .header-book {
+        display: none;
+    }
+}
+
+.mobile-actions {
+    margin-top: auto;
+    display: grid;
+    gap: 10px;
+}
+
+.mobile-actions .btn {
+    width: 100%;
+    margin: 0;
+}
+
+.hero-book {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.hero-book u {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+}
+
+.hero-book:hover u {
+    text-decoration-thickness: 2.5px;
+}
+
+.cta-mail {
+    margin-top: 22px;
+    font-size: 15px;
+}
+
+.cta-mail a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.contact-book {
+    margin-top: 36px;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}
+
+.contact-book p {
+    margin: 0 0 14px;
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.svc-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 640px) {
+    .hero-book {
+        display: block;
+        text-align: center;
+    }
+
+    .contact-book .btn,
+    .svc-page-actions .btn {
+        width: 100%;
+    }
+}
+
+/* ---- dialog ---- */
+.book-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(11, 27, 43, 0.5);
+    animation: bookFade 0.25s ease both;
+}
+
+@keyframes bookFade {
+    from {
+        opacity: 0;
+    }
+}
+
+.book-panel {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 40px 100px -30px rgba(11, 27, 43, 0.55);
+    animation: bookIn 0.35s var(--ease) both;
+}
+
+@keyframes bookIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+    }
+}
+
+.book-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.book-close:hover {
+    background: #f1f5f9;
+}
+
+.book-close span {
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    top: 21px;
+    height: 2px;
+    background: var(--text);
+    transform: rotate(45deg);
+}
+
+.book-close span + span {
+    transform: rotate(-45deg);
+}
+
+.book-aside {
+    padding: 36px 32px;
+    border-right: 1px solid var(--rule);
+    background: #f7fafd;
+}
+
+.book-logo {
+    height: 22px;
+    width: auto;
+    margin-bottom: 32px;
+}
+
+.book-title {
+    margin: 0 0 12px;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+}
+
+html[lang="hy"] .book-title,
+html[lang="ru"] .book-title {
+    font-size: 22px;
+    letter-spacing: -0.015em;
+}
+
+.book-intro {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.book-meta {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    font-size: 14.5px;
+    font-weight: 500;
+}
+
+.book-meta li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.book-ico {
+    flex-shrink: 0;
+    width: 20px;
+    color: var(--primary);
+    text-align: center;
+}
+
+.book-picked {
+    margin: 24px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.book-main {
+    padding: 36px 36px 32px;
+    min-height: 460px;
+}
+
+.book-step-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 16px;
+    min-height: 18px;
+}
+
+.book-pick {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 32px;
+}
+
+.book-month {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.book-month button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.book-month button:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.book-month button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px 4px;
+    text-align: center;
+}
+
+.book-wd {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-2);
+    padding: 4px 0;
+    text-transform: capitalize;
+}
+
+.book-day {
+    justify-self: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 0;
+    background: #eaf2ff;
+    color: var(--primary);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.book-day:hover:not(:disabled) {
+    background: #d4e4ff;
+}
+
+.book-day:disabled {
+    background: none;
+    color: #b8c4d1;
+    font-weight: 400;
+    cursor: default;
+}
+
+.book-day.is-selected {
+    background: var(--primary);
+    color: #fff;
+}
+
+.book-times {
+    min-width: 0;
+}
+
+.book-times .book-step-title {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.book-slot-list {
+    display: grid;
+    gap: 8px;
+    max-height: 330px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.book-slot {
+    height: 46px;
+    border: 1px solid #bcd3f5;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--primary);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.book-slot:hover,
+.book-slot.is-selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.book-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+}
+
+.book-msg {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff7e6;
+    color: #8a5a00;
+    font-size: 14px;
+}
+
+.book-back {
+    border: 0;
+    background: none;
+    padding: 6px 0;
+    margin-bottom: 14px;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.book-back:hover {
+    color: var(--primary);
+}
+
+.book-form .field {
+    margin-bottom: 10px;
+}
+
+.book-form textarea {
+    min-height: 90px;
+}
+
+.book-submit {
+    margin-top: 14px;
+    width: 100%;
+}
+
+.book-done {
+    text-align: center;
+    padding: 40px 10px;
+}
+
+.book-tick {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    color: #fff;
+    background: var(--grad);
+}
+
+.book-done p {
+    margin: 12px auto 28px;
+    max-width: 420px;
+    color: var(--muted);
+}
+
+.book-done-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+    .book-overlay {
+        padding: 0;
+    }
+
+    .book-panel {
+        max-height: 100%;
+        height: 100%;
+        border-radius: 0;
+        grid-template-columns: 1fr;
+        align-content: start;
+    }
+
+    .book-aside {
+        padding: 22px 18px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .book-logo {
+        margin-bottom: 16px;
+    }
+
+    .book-title {
+        font-size: 22px;
+        padding-right: 40px;
+    }
+
+    .book-intro {
+        margin-bottom: 14px;
+    }
+
+    .book-meta {
+        gap: 8px;
+        font-size: 13.5px;
+    }
+
+    .book-main {
+        padding: 22px 18px 32px;
+        min-height: 0;
+    }
+
+    .book-pick {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .book-day {
+        width: 40px;
+        height: 40px;
+    }
+
+    .book-slot-list {
+        grid-template-columns: repeat(3, 1fr);
+        max-height: none;
+    }
+
+    .book-done-actions .btn {
+        width: 100%;
+    }
+}
+
+/* booking form: labels sit above the fields (long labels never overlap the text) */
+.book-form .field {
+    display: flex;
+    flex-direction: column-reverse;
+    margin-bottom: 16px;
+}
+
+.book-form .field label,
+.book-form .field input:focus + label,
+.book-form .field input:not(:placeholder-shown) + label,
+.book-form .field textarea:focus + label,
+.book-form .field textarea:not(:placeholder-shown) + label {
+    position: static;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.book-form .field input:focus + label,
+.book-form .field textarea:focus + label {
+    color: var(--primary);
+}
+
+.book-form .field input,
+.book-form .field textarea {
+    padding: 8px 0 10px;
+}
+
+.book-form .field .error {
+    order: -1;
+}
+
+.book-day.is-selected,
+.book-day.is-selected:hover {
+    background: var(--primary);
+    color: #fff;
+}

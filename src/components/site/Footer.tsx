@@ -24,7 +24,7 @@ const Footer = ({lang, t}: { lang: Locale; t: Dictionary }) => {
                         <h4>{f.services}</h4>
                         <ul>
                             {t.services.items.slice(0, 5).map((s) => (
-                                <li key={s.id}><Link href={href(lang, `/services#${s.id}`)}>{s.title}</Link></li>
+                                <li key={s.id}><Link href={href(lang, `/services/${s.id}`)}>{s.title}</Link></li>
                             ))}
                         </ul>
                     </div>

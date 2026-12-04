@@ -2,16 +2,35 @@
  * Language-independent site data. All translatable text lives in src/i18n/dictionaries/*.ts
  */
 
+/** Public address of the site — used for canonical URLs, sitemap, structured data and llms.txt. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.diginnovain.com").replace(/\/$/, "");
+
 export const company = {
     name: "Diginnovain",
     legalName: "Diginnovain LLC",
     email: "hello@diginnovainllc.com",
     address: "8 The Green STE A, Dover, Delaware 19901, USA",
     rating: "4.9", // SAMPLE — replace with your real rating
+    // TODO: put your real profile URLs here — they are also used as "sameAs" in structured data,
+    // which helps Google and AI assistants connect these profiles to the company.
     socials: [
         {label: "LinkedIn", href: "https://www.linkedin.com/"},
         {label: "YouTube", href: "https://www.youtube.com/"},
     ],
+};
+
+/**
+ * "Book a call" settings. Times are in the company's time zone and shown to each
+ * visitor converted to their own time zone.
+ */
+export const booking = {
+    timeZone: "Asia/Yerevan",
+    days: [1, 2, 3, 4, 5], // Monday–Friday (0 = Sunday)
+    startHour: 10, // first slot starts 10:00
+    endHour: 19, // last slot ends 19:00
+    slotMinutes: 30,
+    minNoticeHours: 12, // earliest bookable time from now
+    daysAhead: 60, // how far ahead people can book
 };
 
 /** Visual settings for each case study, in the same order as `work.items` in the dictionaries. */
@@ -41,5 +60,5 @@ export const srcSet = (base: string, widths: number[]) => widths.map((w) => `${b
 
 export const techStack = [
     "React", "Next.js", "TypeScript", "Node.js", "Python", "Django", "Laravel", "Vue",
-    "PostgreSQL", "MongoDB", "AWS", "Google Cloud", "Docker", "Kubernetes", "Shopify", "OpenAI", "Figma",
+    "PostgreSQL", "MongoDB", "AWS", "Google Cloud", "Docker", "Kubernetes", "OpenAI", "Claude", "LangChain", "Figma",
 ];

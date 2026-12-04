@@ -1,13 +1,14 @@
 import type {Metadata} from "next";
 import {Cta, PageHero, WorkGrid} from "@/components/site/Sections";
 import {getDictionary} from "@/i18n";
+import {buildMetadata} from "@/lib/seo";
 import type {Locale} from "@/i18n/config";
 
 type Props = { params: { lang: Locale } };
 
 export function generateMetadata({params}: Props): Metadata {
     const t = getDictionary(params.lang).pages.work;
-    return {title: t.metaTitle, description: t.metaDescription};
+    return buildMetadata({lang: params.lang, path: "/work", title: t.metaTitle, description: t.metaDescription});
 }
 
 export default function WorkPage({params}: Props) {

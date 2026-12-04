@@ -8,7 +8,7 @@ import {href, Locale, localeNames, locales} from "@/i18n/config";
 import type {Dictionary} from "@/i18n";
 import {ArrowRight} from "./Icons";
 
-type Props = { lang: Locale; t: Dictionary["nav"] };
+type Props = { lang: Locale; t: Dictionary["nav"]; book: string };
 
 /** Same page in another language: /hy/services -> /ru/services */
 const swapLocale = (pathname: string, next: Locale) => {
@@ -72,7 +72,7 @@ const LanguageSwitcher = ({lang, label}: { lang: Locale; label: string }) => {
     );
 };
 
-const Header: React.FC<Props> = ({lang, t}) => {
+const Header: React.FC<Props> = ({lang, t, book}) => {
     const pathname = usePathname();
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
@@ -117,6 +117,13 @@ const Header: React.FC<Props> = ({lang, t}) => {
 
                 <div className="header-actions">
                     <LanguageSwitcher lang={lang} label={t.language}/>
+                    <a href={href(lang, "/contact#book")} className="header-book" data-book>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.8"/>
+                            <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+                        </svg>
+                        {book}
+                    </a>
                     <Link href={href(lang, "/contact")} className="btn btn-primary btn-sm header-cta magnetic">
                         {t.cta} <ArrowRight size={16}/>
                     </Link>
@@ -137,9 +144,15 @@ const Header: React.FC<Props> = ({lang, t}) => {
                         {item.label}
                     </Link>
                 ))}
-                <Link href={href(lang, "/contact")} className="btn btn-primary" tabIndex={open ? 0 : -1}>
-                    {t.startProject} <ArrowRight/>
-                </Link>
+                <div className="mobile-actions">
+                    <a href={href(lang, "/contact#book")} className="btn btn-ghost" data-book tabIndex={open ? 0 : -1}
+                       onClick={() => setOpen(false)}>
+                        {book}
+                    </a>
+                    <Link href={href(lang, "/contact")} className="btn btn-primary" tabIndex={open ? 0 : -1}>
+                        {t.startProject} <ArrowRight/>
+                    </Link>
+                </div>
         </div>
         </>
     );

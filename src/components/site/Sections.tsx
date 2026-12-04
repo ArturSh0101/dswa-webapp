@@ -28,7 +28,11 @@ const Words = ({text, start = 0}: { text: string; start?: number }) => (
 /** Section heading: "titleA" on the first line, "titleB" softly coloured on the second. */
 const Title = ({a, b, as = "h2"}: { a: string; b: string; as?: "h1" | "h2" }) => {
     const Tag = as;
-    return <Tag className={as === "h1" ? "display" : "h2"}>{a}<br/><span className="soft">{b}</span></Tag>;
+    return (
+        <Tag className={as === "h1" ? "display" : "h2"}>
+            {a}{b && <><br/><span className="soft">{b}</span></>}
+        </Tag>
+    );
 };
 
 /* ---------------- Hero ---------------- */
@@ -65,6 +69,9 @@ export const Hero = ({lang, t}: P) => {
                             </Link>
                             <Link href={href(lang, "/work")} className="btn btn-ghost">{h.secondary}</Link>
                         </div>
+                        <a href={href(lang, "/contact#book")} className="hero-book" data-book>
+                            {t.book.orWord} <u>{t.book.openLong.charAt(0).toLowerCase() + t.book.openLong.slice(1)}</u> →
+                        </a>
                         <div className="hero-trust">
                             <div className="avatars" aria-hidden="true">
                                 {["JM", "AK", "SR", "LT"].map((a, i) => (
@@ -145,7 +152,7 @@ export const Bento = ({lang, t}: P) => {
 
                 <div className="svc-list">
                     {sv.items.map((s, i) => (
-                        <Link href={href(lang, `/services#${s.id}`)} className="svc-row reveal" key={s.id}>
+                        <Link href={href(lang, `/services/${s.id}`)} className="svc-row reveal" key={s.id}>
                             <span className="svc-num">{String(i + 1).padStart(2, "0")}</span>
                             <h3 className="svc-title">{s.title}</h3>
                             <div className="svc-body">
@@ -333,7 +340,10 @@ export const Cta = ({lang, t}: P) => (
                     <Link href={href(lang, "/contact")} className="btn btn-light magnetic">
                         {t.cta.primary} <ArrowRight/>
                     </Link>
-                    <a href={`mailto:${company.email}`} className="btn btn-glass">{company.email}</a>
+                    <a href={href(lang, "/contact#book")} className="btn btn-glass" data-book>{t.book.openLong}</a>
+                </div>
+                <div className="cta-mail">
+                    <a href={`mailto:${company.email}`}>{company.email}</a>
                 </div>
             </div>
         </div>
