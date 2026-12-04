@@ -1,4 +1,4 @@
-import {company} from "@/content/site";
+import {company as site} from "@/content/site";
 import {createTransport, explainMailError, logMailFailure, missingEnv} from "@/lib/mailer";
 
 const escapeHtml = (value: unknown) =>
@@ -63,7 +63,7 @@ export async function POST(req: Request) {
             value ? `<tr><td style="padding:6px 16px 6px 0;color:#666">${label}</td><td style="padding:6px 0"><b>${escapeHtml(value)}</b></td></tr>` : '';
 
         await createTransport().sendMail({
-            from: `${company.name} <${process.env.NODE_MAILER_EMAIL}>`, // shows "Diginnovain" as the sender
+            from: `${site.name} <${process.env.NODE_MAILER_EMAIL}>`, // shows "Diginnovain" as the sender
             to: process.env.NODE_MAILER_TO,
             replyTo: String(email),
             subject: `New project enquiry from ${String(name).slice(0, 80)}`,

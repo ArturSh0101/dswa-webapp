@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- images are pre-sized WebP with srcset/lazy loading (and an art-directed <picture> in the hero), so next/image is not needed here */
 import React from "react";
 import Link from "next/link";
 import {caseVisuals, company, showreelImage, showreelMobileImage, srcSet, techStack} from "@/content/site";

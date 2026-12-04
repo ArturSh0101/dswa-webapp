@@ -6,14 +6,14 @@ function pickLocale(req: NextRequest) {
     const saved = req.cookies.get("NEXT_LOCALE")?.value;
     if (saved && isLocale(saved)) return saved;
 
-    const header = req.headers.get("accept-language") || "";
+    const header: string = req.headers.get("accept-language") || "";
     const preferred = header
         .split(",")
         .map((part) => {
             const [tag, q] = part.trim().split(";q=");
             return {lang: tag.toLowerCase().slice(0, 2), q: q ? parseFloat(q) : 1};
         })
-        .sort((a, b) => b.q - a.q);
+        .sort((a: { q: number }, b: { q: number }) => b.q - a.q);
     for (const p of preferred) {
         if (isLocale(p.lang)) return p.lang;
     }

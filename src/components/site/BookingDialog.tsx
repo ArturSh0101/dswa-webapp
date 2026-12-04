@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- images are pre-sized WebP with srcset/lazy loading (and an art-directed <picture> in the hero), so next/image is not needed here */
 
 import React, {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {booking, company} from "@/content/site";
@@ -177,14 +178,14 @@ const BookingDialog = ({lang, t, form}: Props) => {
     if (!open) return null;
 
     return (
-        <div className="book-overlay" onMouseDown={(e) => e.target === e.currentTarget && close()}>
+        <div className="book-overlay" onMouseDown={(e: React.MouseEvent<HTMLDivElement>) => e.target === e.currentTarget && close()}>
             <div className="book-panel" role="dialog" aria-modal="true" aria-labelledby="book-title" ref={panelRef}>
                 <button className="book-close" onClick={close} aria-label={t.close}>
                     <span/><span/>
                 </button>
 
                 <aside className="book-aside">
-                    <img src="/images/logo.svg" alt={company.name} width={138} height={26} className="book-logo"/>
+                    <img src="/images/logo-diginnovain.svg" alt={company.name} width={138} height={26} className="book-logo"/>
                     <h2 id="book-title" className="book-title">{t.title}</h2>
                     <p className="book-intro">{t.intro}</p>
                     <ul className="book-meta">
