@@ -58,9 +58,9 @@ const en = {
         text: "We believe great products come from *small senior teams,* honest communication and relentless attention to detail. We don't just write code — we take *ownership of your outcomes,* from the first idea to the *millionth user.*",
     },
     stats: [
-        {value: "120+", label: "Projects shipped"},
+        {value: "20+", label: "Projects shipped"},
         {value: "8", label: "Years building for the web"},
-        {value: "40+", label: "Engineers & designers"},
+        {value: "5+", label: "Engineers & designers"},
         {value: "4.9", label: "Average client rating"},
     ],
     services: {
