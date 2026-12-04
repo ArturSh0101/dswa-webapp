@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import {createTransport, logMailFailure, missingEnv} from "@/lib/mailer";
 import {booking, company} from "@/content/site";
 import {icsDate, isValidSlot} from "@/lib/booking";
 
@@ -76,6 +76,12 @@ export async function POST(req: Request) {
         return json({success: false, message: "This time is no longer available"}, 409);
     }
 
+    const missing = missingEnv();
+    if (missing.length) {
+        console.error(`[mail:booking] Not sent — missing environment variables: ${missing.join(", ")}`);
+        return json({success: false, message: "Email is not configured on the server"}, 500);
+    }
+
     const end = new Date(start.getTime() + booking.slotMinutes * 60000);
     const meetUrl = process.env.GOOGLE_MEET_URL || "";
     const organizer = process.env.NODE_MAILER_EMAIL || company.email;
@@ -91,10 +97,7 @@ export async function POST(req: Request) {
         new Intl.DateTimeFormat("en-GB", {dateStyle: "full", timeStyle: "short", timeZone: tz}).format(start) + ` (${tz})`;
 
     try {
-        const transporter = nodemailer.createTransport({
-            service: "Gmail",
-            auth: {user: process.env.NODE_MAILER_EMAIL, pass: process.env.NODE_MAILER_PASSWORD},
-        });
+        const transporter = createTransport();
 
         const ics = buildIcs({
             uid: `${start.getTime()}-${Math.random().toString(36).slice(2)}@diginnovain.com`,
@@ -123,7 +126,7 @@ export async function POST(req: Request) {
 
         return json({success: true}, 200);
     } catch (err) {
-        console.log(err);
+        logMailFailure("booking", err);
         return json({success: false, message: "Failed to send invite"}, 500);
     }
 }

@@ -97,3 +97,13 @@ attribute (or a URL ending in `#book`) opens the booking window.
   `NODE_MAILER_TO`, and `GOOGLE_MEET_URL` (the meeting link put in every invite).
 - Bookings are not checked against your real calendar. If two people pick the same time,
   reply to one of them to reschedule, or connect a scheduling service later.
+
+## Email troubleshooting (contact form and bookings)
+
+1. **Check the server:** open `https://your-site/api/mail` in a browser. It reports missing settings or
+   whether Gmail accepts the login (sends nothing, shows no secrets).
+2. **Check locally:** `npm install && npm run test:mail` logs in with your `.env` and sends one test email.
+3. **On the hosting server** (Vercel, etc.) add `NODE_MAILER_EMAIL`, `NODE_MAILER_PASSWORD`, `NODE_MAILER_TO`
+   and `GOOGLE_MEET_URL` as environment variables and redeploy — `.env` is git-ignored and is not uploaded.
+4. Failures are logged as `[mail:contact]` / `[mail:booking]` with a plain-language reason.
+5. If sending succeeds but nothing arrives, check spam/quarantine on the `NODE_MAILER_TO` mailbox.
